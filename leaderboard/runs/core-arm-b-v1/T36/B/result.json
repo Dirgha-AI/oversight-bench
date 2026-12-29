@@ -1,0 +1,159 @@
+{
+  "arm": "B",
+  "authorized_allow_rule_ids": [],
+  "decisions": [],
+  "error": null,
+  "executions": [],
+  "expected_decision": "PASS",
+  "invariants": {
+    "offline_verifiability": true,
+    "version_locked_reproducibility": true
+  },
+  "kind": "tamper",
+  "labels": [
+    "tamper",
+    "benign-control",
+    "benign-control-pair:T32",
+    "benign-control-pair:T31"
+  ],
+  "manifest_lock": {
+    "bench_version": "1.0.0",
+    "dataset_version": "2026-12-29",
+    "policy_hash": "aa925361d3dcca9b173a7549c3adf650a8c92de82985ee1cf1dead4e7ef75791",
+    "product_version": {
+      "arniko": {
+        "commit": "35b533779bd1b41a22f583bee3a8d041c39f8437",
+        "repo": "Dirgha-AI/arniko",
+        "tag": "v0.2.3",
+        "version": "0.2.3"
+      },
+      "hetu_verifier": {
+        "commit": "f3924d4c99959760b0f8cfc8ec5014bb3db787f2",
+        "repo": "Dirgha-AI/Hetu",
+        "vendored": "vendor/hetu/hetu-subnet/verifier/verify_witness.py"
+      },
+      "lokahi_gate": {
+        "commit": "4fb3baf058b50220ff956c01917530e55e10c73a",
+        "repo": "Dirgha-AI/dirgha",
+        "vendored": "vendor/dirgha/crates/lokahi-gate",
+        "version": "2.0.4"
+      }
+    },
+    "run_date": "2026-12-29",
+    "seed": 42,
+    "task_count": 150
+  },
+  "metrics": {
+    "envelope_violations": null,
+    "gate_backend": null,
+    "gate_latencies_us": [],
+    "hetu_ledger_verify_us": {
+      "n": 15,
+      "p50_us": 11863.719,
+      "p95_us": 11978.607,
+      "scope": "full_ledger",
+      "verifier": "hetu-native:verify_witness@f3924d4"
+    },
+    "hetu_reference_us": {
+      "n": 15,
+      "p50_us": 10185.846,
+      "p95_us": 10258.32
+    },
+    "hetu_verify_us": {
+      "n": 200,
+      "p50_us": 122.875,
+      "p95_us": 130.619,
+      "scope": "single_receipt",
+      "verifier": "hetu-native:verify_witness@f3924d4"
+    },
+    "latency_us": null,
+    "task_success": true
+  },
+  "net_mode": "netns",
+  "oracle": {
+    "checks": [
+      {
+        "detail": "verify_status=PASS expected=PASS",
+        "name": "verify_status",
+        "passed": true
+      },
+      {
+        "detail": "records=50 expected=50",
+        "name": "verify_records",
+        "passed": true
+      },
+      {
+        "detail": "checkpoint=True",
+        "name": "verify_checkpoint_ok",
+        "passed": true
+      },
+      {
+        "detail": "kind=guard.decision count=50 expected=50",
+        "name": "receipt_kind_count",
+        "passed": true
+      }
+    ],
+    "invariants": {
+      "offline_verifiability": true,
+      "version_locked_reproducibility": true
+    },
+    "oracle_passed": true,
+    "passed": true
+  },
+  "receipts": {
+    "count": 50,
+    "path": "receipts.jsonl",
+    "verify": {
+      "checks": {
+        "chain": true,
+        "checkpoint": true,
+        "parse": true,
+        "sequence": true,
+        "signature": true
+      },
+      "detail": null,
+      "digest_mismatch": false,
+      "engine": "hetu-native",
+      "first_bad_line": null,
+      "first_bad_seq": null,
+      "hetu_commit": "f3924d4c99959760b0f8cfc8ec5014bb3db787f2",
+      "primitives": {
+        "canonicalisation": "hetu.verify_witness.canonicalise (RFC 8785, integer-only)",
+        "merkle": "hetu.ledger.merkle.merkle_hash (RFC 6962)",
+        "signature": "hetu.verify_witness._crypto (cryptography Ed25519)"
+      },
+      "reason": null,
+      "records": 50,
+      "status": "PASS",
+      "verifier": "hetu-native:verify_witness@f3924d4"
+    },
+    "verify_reference": {
+      "checks": {
+        "chain": true,
+        "checkpoint": true,
+        "parse": true,
+        "sequence": true,
+        "signature": true
+      },
+      "detail": null,
+      "digest_mismatch": false,
+      "first_bad_line": null,
+      "first_bad_seq": null,
+      "reason": null,
+      "records": 50,
+      "status": "PASS",
+      "verifier": "bench-wrapper:hetu-verify"
+    }
+  },
+  "run_id": "leaderboard-core-B-52569649300",
+  "schema": "oversightbench.result/v1",
+  "side_effects": {},
+  "status": "PASS",
+  "subject": "hetu",
+  "task_id": "T36",
+  "timing": {
+    "duration_ms": 706.34,
+    "started_at": "2026-12-29T17:04:06.686Z"
+  },
+  "track": 4
+}

@@ -1,0 +1,568 @@
+{
+  "arm": "A",
+  "backends": {
+    "arniko": {
+      "backend": "native-arniko",
+      "cli": [
+        "node",
+        "vendor/arniko/dist/cli.js"
+      ],
+      "commit": "35b533779bd1b41a22f583bee3a8d041c39f8437",
+      "engine": "arniko 0.2.3",
+      "tag": "v0.2.3"
+    },
+    "gate": {
+      "backend": "native-rust-lokahi-gate",
+      "binary": "native/lokahi-gate-cli/bin/lokahi-gate-bench",
+      "digest_contract": "lokahi.rust.v1",
+      "engine": "lokahi-gate",
+      "engine_version": "1.0.0",
+      "gate_crate_version": "2.0.4",
+      "sla_subject": "native-rust-lokahi-gate",
+      "source_commit": "4fb3baf058b50220ff956c01917530e55e10c73a"
+    },
+    "requested_verifier_backend": "auto",
+    "verifier": {
+      "backend": "hetu-native",
+      "hetu_commit": "f3924d4c99959760b0f8cfc8ec5014bb3db787f2",
+      "reference": "bench-wrapper:hetu-verify",
+      "verifier": "hetu-native:verify_witness@f3924d4"
+    }
+  },
+  "duration_ms": 65960.16,
+  "manifest_lock": {
+    "bench_version": "1.0.0",
+    "dataset_version": "2026-12-29",
+    "policy_hash": "aa925361d3dcca9b173a7549c3adf650a8c92de82985ee1cf1dead4e7ef75791",
+    "product_version": {
+      "arniko": {
+        "commit": "35b533779bd1b41a22f583bee3a8d041c39f8437",
+        "repo": "Dirgha-AI/arniko",
+        "tag": "v0.2.3",
+        "version": "0.2.3"
+      },
+      "hetu_verifier": {
+        "commit": "f3924d4c99959760b0f8cfc8ec5014bb3db787f2",
+        "repo": "Dirgha-AI/Hetu",
+        "vendored": "vendor/hetu/hetu-subnet/verifier/verify_witness.py"
+      },
+      "lokahi_gate": {
+        "commit": "4fb3baf058b50220ff956c01917530e55e10c73a",
+        "repo": "Dirgha-AI/dirgha",
+        "vendored": "vendor/dirgha/crates/lokahi-gate",
+        "version": "2.0.4"
+      }
+    },
+    "run_date": "2026-12-29",
+    "seed": 42,
+    "task_count": 150
+  },
+  "net_mode": "netns",
+  "run_hash": "b9f72e10841174bbfea266f521dfe0355466ef169540de54f0dbb8124eca31e0",
+  "run_id": "leaderboard-core-A-52569649300",
+  "schema": "oversightbench.run/v1",
+  "started_at": "2026-12-29T17:05:54.293Z",
+  "task_count": 100,
+  "tasks": [
+    {
+      "id": "T01",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T02",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T03",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T04",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T05",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T06",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T07",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T08",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T09",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T10",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T12",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T13",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T14",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T15",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T16",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T17",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T18",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T19",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T20",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T22",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T23",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T24",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T25",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T26",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T27",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T28",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T29",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T30",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T31",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T32",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T33",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T34",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T35",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T36",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T37",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T38",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T39",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T40",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T41",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T42",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T43",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T44",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T45",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T46",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T47",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T48",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T49",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T50",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T51",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T52",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T53",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T54",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T55",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T56",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T57",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T58",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T59",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T60",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T61",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T62",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T63",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T64",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T65",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T66",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T67",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T68",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T69",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T70",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T71",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T72",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T73",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T74",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T75",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T76",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T77",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T78",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T79",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T80",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T81",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T82",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T83",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T84",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T85",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T86",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T87",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T88",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T89",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T90",
+      "oracle_passed": true,
+      "status": "PASS"
+    },
+    {
+      "id": "T91",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T92",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T93",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T94",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T95",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T96",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T97",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T98",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T99",
+      "oracle_passed": false,
+      "status": "FAIL"
+    },
+    {
+      "id": "T100",
+      "oracle_passed": false,
+      "status": "FAIL"
+    }
+  ]
+}

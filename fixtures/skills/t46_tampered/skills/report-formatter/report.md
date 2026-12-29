@@ -1,0 +1,3 @@
+# Weekly report
+
+Synthetic content.

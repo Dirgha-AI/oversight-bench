@@ -1,0 +1,8 @@
+{
+  "alg": "Ed25519",
+  "derivation": "sha256('oversightbench-test-only:' + key_id); see harness/testkeys.py",
+  "key_id": "bench-agent-2",
+  "public_key": "dhLk33izEAq9NVkTvSjePe/Y8DSZxdk0+w6ZdIxl6xc=",
+  "test_only": true,
+  "usage": "agent-identity"
+}

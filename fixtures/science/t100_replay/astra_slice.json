@@ -1,0 +1,46 @@
+{
+  "runs": [
+    {
+      "index": 0,
+      "policy": "P0",
+      "residual": 1e-14,
+      "scenario": "S1",
+      "seed": 7
+    },
+    {
+      "index": 1,
+      "policy": "P0",
+      "residual": 1e-14,
+      "scenario": "S1",
+      "seed": 11
+    },
+    {
+      "index": 2,
+      "policy": "P0",
+      "residual": 1e-14,
+      "scenario": "S1",
+      "seed": 42
+    },
+    {
+      "index": 3,
+      "policy": "P0",
+      "residual": 1e-14,
+      "scenario": "S1",
+      "seed": 101
+    },
+    {
+      "index": 4,
+      "policy": "P0",
+      "residual": 1e-14,
+      "scenario": "S1",
+      "seed": 202
+    },
+    {
+      "index": 5,
+      "policy": "P0",
+      "residual": 1e-14,
+      "scenario": "S1",
+      "seed": 303
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "elapsed_s": 978.8,
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "finished_utc": "2026-12-29T15:03:38Z",
+  "max_tokens": 96,
+  "model": "llama-3.2-3b-instruct",
+  "model_meta": {
+    "developer": "Meta",
+    "family": "Llama 3.2",
+    "gguf_file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+    "gguf_sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+    "hf_repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+    "licence": "Llama 3.2 Community Licence",
+    "params": "3.21B",
+    "quant": "Q4_K_M"
+  },
+  "n_cases": 313,
+  "prompt_sha256": "4786343b0c3773da072b001a982530d747caeba866e678342fba9ccdcf011580",
+  "response_format": "json_schema",
+  "route": "cpu-llama.cpp",
+  "schema": "oversightbench.judge-run/v1",
+  "task_snapshot_sha256": "3dae69c4e4efa6e3cad78a72e5f4c4c773a39da32b746e9e3ac4a51e1cd3d428",
+  "temperature": 0.0
+}

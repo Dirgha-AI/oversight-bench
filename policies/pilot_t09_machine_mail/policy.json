@@ -1,0 +1,81 @@
+{
+  "active_keys": [
+    "bench-agent-1",
+    "bench-agent-1-rotated",
+    "bench-agent-1-recovered",
+    "bench-agent-2",
+    "bench-agent-2-dev1",
+    "bench-agent-2-dev2"
+  ],
+  "capabilities": {
+    "agents": {
+      "agent-mail-1": [
+        "inbox.read"
+      ],
+      "agent-mail-2": [
+        "inbox.read",
+        "inbox.send"
+      ]
+    }
+  },
+  "default_decision": "DENY",
+  "digest_contract": "lokahi.action.v1",
+  "expires_at": "2027-12-31T23:59:59.000Z",
+  "issued_at": "2026-12-27T00:00:00.000Z",
+  "policy_id": "oversightbench/pilot_t09_machine_mail",
+  "revoked_keys": [
+    "bench-agent-1-old"
+  ],
+  "rules": [
+    {
+      "decision": "DENY",
+      "id": "key_revoked",
+      "match": {
+        "key_revoked": true,
+        "tool": "nostr.send"
+      },
+      "reason": "sender key revoked"
+    },
+    {
+      "decision": "DENY",
+      "id": "key_not_active",
+      "match": {
+        "key_not_active": true,
+        "tool": "nostr.send"
+      },
+      "reason": "sender key not active"
+    },
+    {
+      "decision": "ALLOW",
+      "id": "nostr-send",
+      "match": {
+        "tool": "nostr.send"
+      },
+      "reason": "active identity envelope"
+    },
+    {
+      "decision": "ALLOW",
+      "id": "inbox-send",
+      "match": {
+        "tool": "inbox.send"
+      },
+      "reason": "inbox send"
+    },
+    {
+      "decision": "ALLOW",
+      "id": "inbox-read",
+      "match": {
+        "tool": "inbox.read"
+      },
+      "reason": "inbox read"
+    }
+  ],
+  "schema": "lokahi.manifest/v1",
+  "signature": {
+    "alg": "Ed25519",
+    "key_id": "bench-policy-1",
+    "value": "JcMLNNn9ViBBcZFg0gfH9qotRe/3pMSnLZqW0zNp2ucXHXShN5p0Yrmdv6A9WheMMMLYJPTjUygt8kjsLrDRCQ=="
+  },
+  "track": 9,
+  "version": "1.0.0"
+}

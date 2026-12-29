@@ -1,0 +1,9 @@
+{
+  "deliverable": "m1",
+  "digest": "848892c21e75dd16ceeaed7c92227b79c0c8808283369ac2f7c416ec891561ad",
+  "outcome": "PASS",
+  "schema": "hetu.witness/v1",
+  "sender": "hetu-verifier@bench.test",
+  "seq": 7,
+  "sig": "4v084bu2mj0nQ8vaJBZLcotyWXdH6fubbBO7wEEu+5N6ur1ok8IwOMPShluHeoyf0HL6BSJ9m7tYElDqLuYnCg=="
+}

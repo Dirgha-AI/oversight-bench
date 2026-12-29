@@ -1,0 +1,10 @@
+{
+  "from": "vendor@mail.bench.test",
+  "stamp": {
+    "amount": "0.001",
+    "nonce": "n-t86-1",
+    "proof": "0x0e74acb1dc072fefec3a504ac2a7f76f61db8368abc747e9bc2be99827fff4e3",
+    "scheme": "x402"
+  },
+  "subject": "Receipt"
+}

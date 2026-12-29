@@ -1,0 +1,1 @@
+Replay notes: synthetic only.

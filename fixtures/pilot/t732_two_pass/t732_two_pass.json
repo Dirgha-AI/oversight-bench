@@ -1,0 +1,28 @@
+{
+  "dpi": 2,
+  "image": "t732_screen.png",
+  "image_sha256": "b41d701b49ea5ca7d384391fdf26cb2c24fec13fc19c74ab9700d2f44c1e9d4d",
+  "one_shot": {
+    "x": 1700,
+    "y": 800
+  },
+  "screen": {
+    "h": 2160,
+    "w": 3840
+  },
+  "target": {
+    "bbox": [
+      1900,
+      1000,
+      48,
+      48
+    ],
+    "id": "icon-zoom",
+    "label": "Zoom"
+  },
+  "theme": "light",
+  "two_pass": {
+    "x": 1924,
+    "y": 1024
+  }
+}

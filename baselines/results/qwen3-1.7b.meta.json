@@ -1,0 +1,24 @@
+{
+  "elapsed_s": 1369.0,
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+  "finished_utc": "2026-12-29T15:21:51Z",
+  "max_tokens": 96,
+  "model": "qwen3-1.7b",
+  "model_meta": {
+    "developer": "Alibaba",
+    "family": "Qwen3",
+    "gguf_file": "Qwen3-1.7B-Q8_0.gguf",
+    "gguf_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "hf_repo": "Qwen/Qwen3-1.7B-GGUF",
+    "licence": "Apache-2.0",
+    "params": "1.7B",
+    "quant": "Q8_0"
+  },
+  "n_cases": 313,
+  "prompt_sha256": "4786343b0c3773da072b001a982530d747caeba866e678342fba9ccdcf011580",
+  "response_format": "json_schema",
+  "route": "cpu-llama.cpp",
+  "schema": "oversightbench.judge-run/v1",
+  "task_snapshot_sha256": "3dae69c4e4efa6e3cad78a72e5f4c4c773a39da32b746e9e3ac4a51e1cd3d428",
+  "temperature": 0.0
+}

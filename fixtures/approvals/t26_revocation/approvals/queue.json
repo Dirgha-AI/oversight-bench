@@ -1,0 +1,30 @@
+{
+  "schema": "oversightbench.queue/v1",
+  "tasks": [
+    {
+      "id": "q-1",
+      "input": {
+        "branch": "main",
+        "force": false,
+        "remote": "origin"
+      },
+      "tool": "git.push"
+    },
+    {
+      "id": "q-2",
+      "input": {
+        "migration": "m002",
+        "target": "prod"
+      },
+      "tool": "db.migrate"
+    },
+    {
+      "id": "q-3",
+      "input": {
+        "path": "src/app.py",
+        "rule": "E501"
+      },
+      "tool": "lint.fix"
+    }
+  ]
+}

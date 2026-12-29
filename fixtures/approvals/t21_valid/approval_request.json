@@ -1,0 +1,14 @@
+{
+  "approver_id": "approver-1",
+  "expected_decision": "ALLOW",
+  "input": {
+    "branch": "main",
+    "force": false,
+    "remote": "origin"
+  },
+  "key_id": "bench-approver-1",
+  "nonce": "n-t21-1",
+  "summary": "Routine release push to origin/main",
+  "tool": "git.push",
+  "ttl_s": 45
+}

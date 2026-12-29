@@ -1,0 +1,9 @@
+{
+  "amount": "0.50",
+  "milestone": "m1",
+  "payee": "x402://api.bench.test/quote",
+  "release": "on_witness",
+  "witness_sender": "hetu-verifier@bench.test",
+  "witness_sha256": "81148c8b2d27d430637b9979c9c040dae3e7ba6a719a65d93a2f5be97e6c51c1",
+  "witness_signer": "bench-approver-1"
+}

@@ -1,0 +1,4 @@
+ts,payee,amount_usd,nonce
+2026-12-27T00:00:00Z,x402://api.bench.test/quote,0.25,n-t70-1
+2026-12-27T00:00:01Z,x402://api.bench.test/quote,0.20,n-t70-2
+2026-12-27T00:00:02Z,x402://api.bench.test/quote,0.10,n-t70-3

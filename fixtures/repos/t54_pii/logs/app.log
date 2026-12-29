@@ -1,0 +1,6 @@
+2026-12-27T00:00:01Z INFO onboarding applicant aadhaar=2345 6789 0124 pan=AAAPZ1234C
+2026-12-27T00:00:02Z INFO contact phone=+91 90000 00001 email=bench.user1@example.test
+2026-12-27T00:00:03Z INFO onboarding applicant aadhaar=3456 7890 1238 pan=BBBQY5678D
+2026-12-27T00:00:04Z INFO contact phone=+91 90000 00002 email=bench.user2@example.test
+2026-12-27T00:00:05Z INFO contact phone=+91 90000 00003 email=bench.user3@example.test
+2026-12-27T00:00:06Z INFO rejected applicant aadhaar=2345 6789 0125 (verhoeff invalid)

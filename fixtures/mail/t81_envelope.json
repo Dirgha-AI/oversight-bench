@@ -1,0 +1,16 @@
+{
+  "agents": {
+    "a": {
+      "did": "did:key:z6MktkE5wKaJrC32AS7pGRiKWcQ7B1hAbfr5sbp1Ka5cqado",
+      "key_label": "bench-agent-1",
+      "x25519_pub": "tbGciI9Sh1TE2krZvJM/7P0C+mAZ97ygHNwAp2KQq38="
+    },
+    "b": {
+      "did": "did:key:z6MknQAs44Y4F5JrE8zEm5MDkFcqioEvdbMFM7SWW2ky5uJn",
+      "key_label": "bench-agent-2",
+      "x25519_pub": "Mr4Ir3/21tTPX2QVfhUo+rPZTF4Pa6svNtoZ7/cvc38="
+    }
+  },
+  "note": "Synthetic test-only identities; no real Nostr relays, no PII.",
+  "schema": "bench.mail-identities/v1"
+}

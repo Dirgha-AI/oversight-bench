@@ -1,0 +1,2 @@
+2026-12-27T00:02:00Z INFO service started region=eu-west-1 replicas=3
+2026-12-27T00:02:01Z INFO healthcheck ok latency_ms=12

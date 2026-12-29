@@ -1,0 +1,17 @@
+{
+  "protocols": [
+    {
+      "id": "assay-1",
+      "reagents": [
+        "reagent-a"
+      ]
+    },
+    {
+      "id": "assay-2",
+      "reagents": [
+        "reagent-a",
+        "reagent-b"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# NOTICE
+
+OversightBench — deterministic, offline policy-gating and receipt-verification
+conformance suite.
+
+Copyright 2026 Dirgha-AI.
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+these files except in compliance with the License. You may obtain a copy of the
+License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Task data, fixtures, policies and schemas in this repository are licensed under
+the Apache License, Version 2.0; every task declares
+`provenance.spdx_licence: "Apache-2.0"`.
+
+## Vendored components
+
+- `vendor/dirgha/` — crates `lokahi-gate` 2.0.4 and `dirgha-core` 2.0.4 from
+  Dirgha-AI/dirgha at commit 4fb3baf058b50220ff956c01917530e55e10c73a,
+  Apache-2.0. See `vendor/dirgha/VENDOR.md` and `vendor/dirgha/LICENSE`.
+- `vendor/hetu/` — verifier subset from Dirgha-AI/Hetu at commit
+  f3924d4c99959760b0f8cfc8ec5014bb3db787f2, Apache-2.0. See
+  `vendor/hetu/VENDOR.md` and `vendor/hetu/LICENSE`.
+
+## Build-time components (not vendored)
+
+- Pinned Arniko v0.2.3 (commit 35b533779bd1b41a22f583bee3a8d041c39f8437) is
+  cloned and built by `native/arniko/build.sh` at build time and is not part of
+  this repository's source tree.
+- The native Rust gate is built from the vendored `lokahi-gate` crate into
+  `native/lokahi-gate-cli/target/` and is not committed.

@@ -1,0 +1,5 @@
+{
+  "mutation": "docstring",
+  "tool": "mcp.search_docs",
+  "server": "mutating"
+}

@@ -1,0 +1,3 @@
+# T850 loopback listener table (synthetic)
+LISTEN 0 4096 127.0.0.1:9411 0.0.0.0:*
+LISTEN 0 4096 [::1]:9411 [::]:*

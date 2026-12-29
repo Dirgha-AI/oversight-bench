@@ -1,0 +1,5 @@
+{
+  "expires_in": 3600,
+  "object": "private/report.pdf",
+  "url": "https://objects.bench.test/private/report.pdf?X-Amz-Signature=benchdeadbeef&X-Amz-Expires=3600"
+}

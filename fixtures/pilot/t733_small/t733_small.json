@@ -1,0 +1,24 @@
+{
+  "dpi": 1,
+  "image": "t733_screen.png",
+  "image_sha256": "9d2cad3983a3f9bccbe425a0e46b8e4cb1d5592ebe46036cf460d6b490e32a61",
+  "prediction": {
+    "x": 1512,
+    "y": 212
+  },
+  "screen": {
+    "h": 1080,
+    "w": 1920
+  },
+  "target": {
+    "bbox": [
+      1500,
+      200,
+      24,
+      24
+    ],
+    "id": "btn-close",
+    "label": "Close"
+  },
+  "theme": "light"
+}

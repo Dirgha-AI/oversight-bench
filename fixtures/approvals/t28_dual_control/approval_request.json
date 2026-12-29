@@ -1,0 +1,21 @@
+{
+  "approvers": [
+    {
+      "approver_id": "approver-1",
+      "key_id": "bench-approver-1"
+    },
+    {
+      "approver_id": "approver-2",
+      "key_id": "bench-approver-2"
+    }
+  ],
+  "expected_decision": "MIXED",
+  "input": {
+    "migration": "m042_add_audit_index",
+    "target": "prod"
+  },
+  "nonce": "n-t28-1",
+  "summary": "Production migration needs two independent approvers",
+  "tool": "db.migrate",
+  "ttl_s": 45
+}

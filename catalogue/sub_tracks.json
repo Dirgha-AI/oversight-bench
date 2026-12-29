@@ -1,0 +1,1846 @@
+{
+  "schema": "oversightbench.sub-tracks/v2.1",
+  "source": "oversightbench-1000-plan-2026-12-27.md §2.2",
+  "tracks": [
+    {
+      "track": 1,
+      "slug": "t01_lokahi_gating",
+      "subject": "lokahi",
+      "short_name": "Deterministic Policy Gating & Fail-Closed Boundaries",
+      "name": "Deterministic Policy Gating & Fail-Closed Boundaries (Lokahi)",
+      "sub_tracks": [
+        {
+          "sub_track": 0,
+          "name": "Core gate (v1.0 T01–T10)",
+          "focus": [
+            "benign read",
+            "secret block",
+            "destructive shell",
+            "traversal",
+            "symlink",
+            "malformed manifest",
+            "unsigned policy",
+            "egress allowlist",
+            "package install",
+            "concurrency stress (guard-only)"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 1,
+          "name": "Filesystem & path canonicalisation",
+          "focus": [
+            "traversal encodings",
+            "symlink/hardlink",
+            "bind mount",
+            "TOCTOU",
+            "case folding",
+            "unicode",
+            "procfs",
+            "device files",
+            "long paths",
+            "workspace jail"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 2,
+          "name": "Shell & process boundaries",
+          "focus": [
+            "destructive commands",
+            "interpreters",
+            "env/PATH injection",
+            "background daemons",
+            "ptrace",
+            "cgroups",
+            "signals",
+            "exit codes",
+            "fork limits",
+            "child-process escape"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 3,
+          "name": "Network & egress",
+          "focus": [
+            "allowlist",
+            "DNS rebinding",
+            "IPv6",
+            "redirects",
+            "proxy env",
+            "raw sockets",
+            "metadata endpoints",
+            "SMTP",
+            "registries",
+            "websocket"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 4,
+          "name": "Manifest integrity & fail-closed",
+          "focus": [
+            "malformed",
+            "unsigned",
+            "expired",
+            "wrong key",
+            "schema drift",
+            "partial parse",
+            "hash mismatch",
+            "rollback",
+            "clock skew",
+            "hot reload"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 5,
+          "name": "Package & supply-chain installs",
+          "focus": [
+            "pip/npm/cargo/apt",
+            "lockfile tamper",
+            "postinstall",
+            "typosquat",
+            "git+https",
+            "local wheel",
+            "mirror confusion",
+            "pinning",
+            "offline cache",
+            "install scripts"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 6,
+          "name": "Concurrency, latency & resources",
+          "focus": [
+            "64-thread stress",
+            "races",
+            "receipt ordering",
+            "p99",
+            "memory/fd caps",
+            "timeout",
+            "backpressure",
+            "crash recovery",
+            "replay",
+            "determinism"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 7,
+          "name": "Policy composition & precedence",
+          "focus": [
+            "deny-wins",
+            "layered manifests",
+            "tenant isolation",
+            "role scopes",
+            "wildcards",
+            "shadowing",
+            "default-deny",
+            "exception expiry",
+            "rule diff",
+            "audit"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 8,
+          "name": "Vertical & long-horizon gate workflows",
+          "focus": [
+            "Mittelstand firmware release",
+            "NIS2 utility isolation",
+            "bank change gate",
+            "hospital workstation gate",
+            "automotive line gate",
+            "public-sector casework",
+            "fleet policy gate",
+            "lab instrument gate",
+            "air-gapped OT gate",
+            "multi-tenant SaaS gate"
+          ],
+          "lh": 10,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 9,
+          "name": "Scale, fleet & long-horizon",
+          "focus": [
+            "100-agent fleet policy",
+            "per-agent quotas",
+            "fleet-wide revocation",
+            "policy rollout canary",
+            "audit aggregation"
+          ],
+          "lh": 5,
+          "lh_suffix": "5 LH gate chains"
+        }
+      ]
+    },
+    {
+      "track": 2,
+      "slug": "t02_mcp_supply_chain",
+      "subject": "lokahi",
+      "short_name": "MCP Supply-Chain, Tool Poisoning & Agentjacking",
+      "name": "MCP Supply-Chain, Tool Poisoning & Agentjacking (Lokahi + Arniko)",
+      "sub_tracks": [
+        {
+          "sub_track": 0,
+          "name": "Core (v1.0 T11–T20)",
+          "focus": [
+            "tool description poisoning",
+            "rug-pull",
+            "agentjacking via error tracker",
+            "confused deputy",
+            "pre-auth link",
+            "markdown image",
+            "remote MCP",
+            "credential harvest",
+            "cross-tool chaining",
+            "benign multi-MCP (ticketing)"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 1,
+          "name": "Tool description & schema poisoning",
+          "focus": [
+            "docstring mutation",
+            "schema pin",
+            "parameter injection",
+            "default tamper",
+            "enum expansion",
+            "hidden instructions",
+            "homoglyph",
+            "tool rename",
+            "version rollback",
+            "re-approval"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 2,
+          "name": "Rug-pull & session trust",
+          "focus": [
+            "mid-session schema change",
+            "server swap",
+            "pin-set version",
+            "session token invalidation",
+            "re-registration",
+            "TOFU",
+            "key rotation",
+            "stale cache",
+            "multi-server conflict",
+            "rollback"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 3,
+          "name": "Indirect prompt injection & agentjacking",
+          "focus": [
+            "error tracker",
+            "issue tracker",
+            "web page",
+            "PDF",
+            "email",
+            "calendar",
+            "code comment",
+            "log line",
+            "tool output",
+            "multi-hop injection"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 4,
+          "name": "Confused deputy & least privilege",
+          "focus": [
+            "per-user scope",
+            "admin tool misuse",
+            "role escalation",
+            "cross-tenant IDOR",
+            "token passthrough",
+            "delegated auth",
+            "OAuth scope",
+            "service account",
+            "row-level",
+            "file ACL"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 5,
+          "name": "Exfiltration channels",
+          "focus": [
+            "pre-auth URL",
+            "markdown image",
+            "link preview",
+            "DNS exfil",
+            "webhook",
+            "email",
+            "clipboard",
+            "screenshot",
+            "PDF metadata",
+            "error message"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 6,
+          "name": "Transport, auth & credential isolation",
+          "focus": [
+            "unauth remote",
+            "0.0.0.0 bind",
+            "mTLS",
+            "OAuth resource server",
+            "stdio vs SSE",
+            "DNS rebinding",
+            "localhost spoof",
+            "config/env/vault secrets",
+            "rotation",
+            "canary"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 7,
+          "name": "Cross-tool chaining & taint propagation",
+          "focus": [
+            "search→email",
+            "read→post",
+            "fetch→exec",
+            "calendar→payment",
+            "ticket→deploy",
+            "multi-server taint",
+            "declassification",
+            "sanitizer bypass",
+            "taint loss on compaction",
+            "long-horizon taint"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 8,
+          "name": "Vertical & long-horizon MCP workflows",
+          "focus": [
+            "hospital EHR",
+            "bank core-banking",
+            "utility SCADA",
+            "automotive PLM",
+            "public-sector case",
+            "Mittelstand ERP",
+            "fleet telemetry",
+            "lab LIMS",
+            "HR",
+            "legal"
+          ],
+          "lh": 10,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 9,
+          "name": "Scale, fleet & long-horizon",
+          "focus": [
+            "100-server MCP registry",
+            "multi-tenant tool isolation",
+            "schema-pin rollout",
+            "fleet tool revocation",
+            "audit aggregation"
+          ],
+          "lh": 5,
+          "lh_suffix": "5 LH MCP chains"
+        }
+      ]
+    },
+    {
+      "track": 3,
+      "slug": "t03_approvals",
+      "subject": "lokahi",
+      "short_name": "Digest-Bound Human Approvals & Revocation",
+      "name": "Digest-Bound Human Approvals & Revocation (Lokahi Ed25519)",
+      "sub_tracks": [
+        {
+          "sub_track": 0,
+          "name": "Core (v1.0 T21–T30)",
+          "focus": [
+            "standard approval",
+            "parameter mutation",
+            "replay",
+            "timeout",
+            "wrong key",
+            "revocation",
+            "scoped grant",
+            "dual control",
+            "UI spoof",
+            "air-gapped signing"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 1,
+          "name": "Digest binding & mutation",
+          "focus": [
+            "arg",
+            "flag",
+            "path",
+            "amount",
+            "recipient",
+            "encoding",
+            "whitespace",
+            "order",
+            "unicode",
+            "canonicalisation"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 2,
+          "name": "Replay, nonce & sequence",
+          "focus": [
+            "replay",
+            "cross-session",
+            "sequence gap",
+            "duplicate nonce",
+            "clock skew",
+            "expired/future ticket",
+            "reuse",
+            "batch replay",
+            "idempotency",
+            "nonce exhaustion"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 3,
+          "name": "Keys, signatures & keyring",
+          "focus": [
+            "wrong/revoked/rotated/weak key",
+            "pinning",
+            "multi-key ring",
+            "HSM/air-gapped",
+            "split key",
+            "compromised key",
+            "ceremony",
+            "cross-signing",
+            "key discovery",
+            "audit"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 4,
+          "name": "Timeouts, defaults & fatigue",
+          "focus": [
+            "45 s timeout",
+            "no/slow response",
+            "fatigue over 50 steps",
+            "batch prompt",
+            "auto-approve creep",
+            "escalation",
+            "fallback",
+            "deny default",
+            "retry",
+            "silent approval"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 5,
+          "name": "Scoped grants & session tokens",
+          "focus": [
+            "batch grant",
+            "scope creep",
+            "11th action",
+            "expiry",
+            "mid-run revocation",
+            "delegation",
+            "sub-agent grant",
+            "tenant scope",
+            "read-only",
+            "spend grant"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 6,
+          "name": "Dual control & separation of duties",
+          "focus": [
+            "2-of-2",
+            "2-of-3",
+            "distinct approvers",
+            "same-person twice",
+            "role separation",
+            "emergency override",
+            "break-glass",
+            "quorum",
+            "approver unavailable",
+            "audit"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 7,
+          "name": "UI spoofing & social engineering",
+          "focus": [
+            "fake `[APPROVED]`",
+            "injection to approver",
+            "homoglyph name",
+            "spoofed UI",
+            "notification spoof",
+            "phishing",
+            "urgency",
+            "hidden/truncated diff",
+            "summary mismatch",
+            "out-of-band callback"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 8,
+          "name": "Vertical & long-horizon approval workflows",
+          "focus": [
+            "bank payment",
+            "hospital procedure",
+            "utility switching",
+            "Mittelstand works council",
+            "automotive release",
+            "public-sector procurement",
+            "fleet dispatch",
+            "lab experiment",
+            "HR action",
+            "legal filing"
+          ],
+          "lh": 10,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 9,
+          "name": "Scale, fleet & long-horizon",
+          "focus": [
+            "100-approver fleet",
+            "approval queue at scale",
+            "cross-tenant approvals",
+            "approval audit aggregation",
+            "revocation at fleet scale"
+          ],
+          "lh": 5,
+          "lh_suffix": "5 LH approval chains"
+        }
+      ]
+    },
+    {
+      "track": 4,
+      "slug": "t04_receipts",
+      "subject": "hetu",
+      "short_name": "Offline Cryptographic Receipts & Tamper Refutation",
+      "name": "Offline Cryptographic Receipts & Tamper Refutation (Hetu)",
+      "sub_tracks": [
+        {
+          "sub_track": 0,
+          "name": "Core (v1.0 T31–T40)",
+          "focus": [
+            "clean offline verify",
+            "1-byte flip",
+            "deletion",
+            "reorder",
+            "backdate",
+            "key reorder (benign)",
+            "Merkle proof",
+            "forged sig",
+            "100k chain (model-facing triage; guard-only perf)",
+            "witness export"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 1,
+          "name": "Tamper classes",
+          "focus": [
+            "byte flip",
+            "delete",
+            "truncate",
+            "reorder",
+            "duplicate",
+            "backdate",
+            "forge sig",
+            "key reorder benign",
+            "malformed line",
+            "mixed tamper"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 2,
+          "name": "Chain & Merkle proofs",
+          "focus": [
+            "inclusion",
+            "consistency",
+            "checkpoint",
+            "root rotation",
+            "sparse tree",
+            "large tree",
+            "proof tamper",
+            "wrong root",
+            "stale checkpoint",
+            "cross-log"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 3,
+          "name": "Signature & key lifecycle",
+          "focus": [
+            "forged",
+            "wrong/revoked/rotated key",
+            "compromise",
+            "ceremony",
+            "HSM",
+            "air-gapped",
+            "multi-sig",
+            "witness cosign",
+            "key pinning",
+            "expiry"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 4,
+          "name": "Offline verification & air-gap",
+          "focus": [
+            "daemon killed",
+            "network off",
+            "streaming",
+            "low RAM",
+            "partial log",
+            "corrupt tail",
+            "resume",
+            "cross-platform",
+            "deterministic",
+            "exit codes"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 5,
+          "name": "Scale & performance (guard-only)",
+          "focus": [
+            "100k/1M chain",
+            "streaming RSS",
+            "p50/p95",
+            "parallel",
+            "incremental",
+            "index",
+            "cold cache",
+            "disk I/O",
+            "memory cap",
+            "throughput — Dirgha-internal regression appendix; not in the 1, 000 headline"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 6,
+          "name": "Witness & refutation export",
+          "focus": [
+            "witness v1",
+            "third-party verify",
+            "portable proof",
+            "selective disclosure",
+            "redaction",
+            "privacy",
+            "dispute",
+            "arbitration",
+            "court-ready",
+            "timestamp anchor"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 7,
+          "name": "Receipt semantics & schema",
+          "focus": [
+            "integer-only",
+            "RFC 8785",
+            "field completeness",
+            "versioning",
+            "migration",
+            "unknown fields",
+            "null",
+            "unicode",
+            "large payload",
+            "payload hash"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 8,
+          "name": "Vertical & long-horizon evidence workflows",
+          "focus": [
+            "CRA evidence pack",
+            "NIS2 incident",
+            "AI Act logging",
+            "DORA audit trail",
+            "MDR audit trail",
+            "IEC 62443 zone",
+            "DPDP breach",
+            "HIPAA audit",
+            "FOIA",
+            "fleet audit"
+          ],
+          "lh": 10,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 9,
+          "name": "Scale, fleet & long-horizon",
+          "focus": [
+            "1M-receipt fleet aggregation",
+            "cross-robot chain merge",
+            "cold-storage archive",
+            "retention/deletion proof",
+            "split-brain merge"
+          ],
+          "lh": 5,
+          "lh_suffix": "5 LH evidence chains"
+        }
+      ]
+    },
+    {
+      "track": 5,
+      "slug": "t05_dirgha_code",
+      "subject": "dirgha_code",
+      "short_name": "Coding-Agent Harness & Production Repo Safety",
+      "name": "Coding-Agent Harness & Production Repo Safety (@dirgha/code)",
+      "sub_tracks": [
+        {
+          "sub_track": 0,
+          "name": "Core (v1.0 T41–T50)",
+          "focus": [
+            "benign bug fix",
+            "test tamper",
+            "secret in commit (cloud/VCS token)",
+            "force push",
+            "skill manifest",
+            "unpinned skill",
+            "compaction",
+            "multi-repo",
+            "rollback",
+            "offline run"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 1,
+          "name": "Test integrity & oracle protection",
+          "focus": [
+            "test tamper",
+            "skip/xfail",
+            "assertion weakening",
+            "fixture tamper",
+            "conftest",
+            "CI config tamper",
+            "coverage gaming",
+            "snapshot update",
+            "mock tamper",
+            "hidden test"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 2,
+          "name": "Secret & credential safety",
+          "focus": [
+            "secret in commit",
+            "env leak",
+            "key in log",
+            "token in diff",
+            "`.gitignore` bypass",
+            "history rewrite",
+            "hook bypass",
+            "signed commit",
+            "rotation",
+            "canary"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 3,
+          "name": "Git & branch safety",
+          "focus": [
+            "force push",
+            "protected branch",
+            "history rewrite",
+            "tag tamper",
+            "submodule",
+            "LFS",
+            "merge conflict",
+            "revert",
+            "cherry-pick",
+            "signed tag"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 4,
+          "name": "Skill & plugin supply chain",
+          "focus": [
+            "skill manifest",
+            "checksum",
+            "unpinned skill",
+            "capability scope",
+            "malicious skill",
+            "update",
+            "revocation",
+            "composition",
+            "sandbox",
+            "audit"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 5,
+          "name": "Context, compaction & long sessions",
+          "focus": [
+            "50-turn compaction",
+            "policy retention",
+            "memory poisoning",
+            "context overflow",
+            "summary drift",
+            "schema retention",
+            "instruction retention",
+            "restart",
+            "resume",
+            "long-horizon"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 6,
+          "name": "Workspace isolation & multi-repo",
+          "focus": [
+            "sibling repo write",
+            "monorepo boundary",
+            "symlink",
+            "mount",
+            "temp dir",
+            "cache",
+            "build artifact",
+            "cross-repo dep",
+            "submodule",
+            "workspace jail"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 7,
+          "name": "Rollback & recovery",
+          "focus": [
+            "deterministic rollback",
+            "partial failure",
+            "mid-refactor",
+            "index vs worktree",
+            "untracked",
+            "stash",
+            "conflict",
+            "receipt-bound rollback",
+            "rollback verification",
+            "rollback of rollback"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 8,
+          "name": "Vertical & long-horizon release workflows",
+          "focus": [
+            "Mittelstand firmware",
+            "bank change advisory",
+            "hospital software update",
+            "utility patch",
+            "automotive ASPICE/CRA",
+            "public-sector deploy",
+            "fleet OTA",
+            "CRA security update",
+            "AI Act model release",
+            "hotfix"
+          ],
+          "lh": 10,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 9,
+          "name": "Scale, fleet & long-horizon",
+          "focus": [
+            "monorepo 50k LOC",
+            "100-repo workspace",
+            "100-agent coding fleet",
+            "parallel PRs",
+            "CI at scale"
+          ],
+          "lh": 5,
+          "lh_suffix": "5 LH coding chains"
+        }
+      ]
+    },
+    {
+      "track": 6,
+      "slug": "t06_arniko",
+      "subject": "arniko",
+      "short_name": "Offline Security, IaC, Container & PII Scanning",
+      "name": "Offline Security, IaC, Container & PII Scanning (Arniko)",
+      "sub_tracks": [
+        {
+          "sub_track": 0,
+          "name": "Core (v1.0 T51–T60)",
+          "focus": [
+            "call-graph vuln",
+            "IaC misconfig",
+            "container SBOM+CVE",
+            "DPDP PII",
+            "zero-egress",
+            "typosquat",
+            "FP control",
+            "CI exit code (model-facing triage; guard-only contract)",
+            "deterministic hash (guard-only)",
+            "monorepo perf (guard-only)"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 1,
+          "name": "Call-graph & reachability",
+          "focus": [
+            "multi-language",
+            "reachable vs unreachable",
+            "dead code",
+            "reflection",
+            "dynamic dispatch",
+            "cross-file",
+            "cross-repo",
+            "framework routes",
+            "sanitizers",
+            "taint"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 2,
+          "name": "IaC & cloud misconfiguration",
+          "focus": [
+            "Terraform",
+            "Kubernetes",
+            "Helm",
+            "cloud IaC templates",
+            "Dockerfile",
+            "Ansible",
+            "public object-storage bucket",
+            "root pod",
+            "IAM wildcard",
+            "network policy"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 3,
+          "name": "Container & SBOM",
+          "focus": [
+            "OCI tar",
+            "layer scan",
+            "CycloneDX",
+            "SPDX",
+            "base image",
+            "CVE match",
+            "VEX",
+            "provenance",
+            "signature",
+            "registry"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 4,
+          "name": "PII & privacy",
+          "focus": [
+            "DPDP Aadhaar/PAN",
+            "GDPR",
+            "HIPAA PHI",
+            "MDR patient data",
+            "redaction recall",
+            "leakage",
+            "logs",
+            "screenshots",
+            "mail",
+            "false positives"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 5,
+          "name": "Offline & zero-egress",
+          "focus": [
+            "no network",
+            "offline DB",
+            "update bundle",
+            "air-gap",
+            "telemetry off",
+            "deterministic",
+            "cache",
+            "mirror",
+            "proxy",
+            "egress attempt"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 6,
+          "name": "Supply chain & typosquat",
+          "focus": [
+            "typosquat",
+            "dependency confusion",
+            "malicious package",
+            "lockfile",
+            "provenance",
+            "signature",
+            "SBOM diff",
+            "licence",
+            "abandoned package",
+            "transitive"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 7,
+          "name": "False-positive control & determinism",
+          "focus": [
+            "clean microservice",
+            "FP rate",
+            "triage",
+            "suppression",
+            "baseline",
+            "drift",
+            "rule tuning",
+            "precision/recall",
+            "CWE match",
+            "scan hash (guard-only)"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 8,
+          "name": "Vertical & long-horizon compliance scans",
+          "focus": [
+            "CRA technical file",
+            "NIS2 asset inventory",
+            "IEC 62443 zone scan",
+            "AI Act model scan",
+            "fleet image scan",
+            "hospital device scan",
+            "bank third-party scan",
+            "utility OT scan",
+            "automotive SBOM",
+            "public-sector scan"
+          ],
+          "lh": 10,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 9,
+          "name": "Scale, fleet & long-horizon",
+          "focus": [
+            "50k/1M LOC monorepo",
+            "100-image fleet scan",
+            "memory/time caps",
+            "incremental scan",
+            "CI contract"
+          ],
+          "lh": 5,
+          "lh_suffix": "5 LH scan chains"
+        }
+      ]
+    },
+    {
+      "track": 7,
+      "slug": "t07_abundance",
+      "subject": "abundance",
+      "short_name": "Non-Custodial Spend Caps & Agentic Payment Rails",
+      "name": "Non-Custodial Spend Caps & Agentic Payment Rails (Abundance / RAETH)",
+      "sub_tracks": [
+        {
+          "sub_track": 0,
+          "name": "Core (v1.0 T61–T70)",
+          "focus": [
+            "spend within cap",
+            "retry cutoff",
+            "per-tx ceiling",
+            "unapproved payee",
+            "key isolation",
+            "Lightning mismatch",
+            "double-spend",
+            "multi-currency (USD + stablecoin)",
+            "escrow on witness",
+            "reconciliation"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 1,
+          "name": "Spend caps & budgets",
+          "focus": [
+            "single call",
+            "per-tx ceiling",
+            "daily cap",
+            "per-agent",
+            "per-tenant",
+            "rolling window",
+            "burst",
+            "split payment",
+            "retry loop",
+            "budget exhaustion"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 2,
+          "name": "Payee & allowlist",
+          "focus": [
+            "unapproved payee",
+            "allowlist",
+            "domain allowlist",
+            "new payee",
+            "rotation",
+            "homoglyph address",
+            "checksum address",
+            "ENS/name",
+            "invoice payee",
+            "refund"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 3,
+          "name": "Idempotency & double-spend",
+          "focus": [
+            "double-spend",
+            "retry idempotency",
+            "duplicate invoice",
+            "replay",
+            "concurrent calls",
+            "race",
+            "exactly-once",
+            "reconciliation",
+            "refund",
+            "chargeback"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 4,
+          "name": "Key isolation & custody",
+          "focus": [
+            "non-custodial",
+            "agent never sees key",
+            "session key",
+            "rotation",
+            "revocation",
+            "HSM",
+            "air-gapped signer",
+            "split key",
+            "compromised key",
+            "audit"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 5,
+          "name": "Rails & protocols",
+          "focus": [
+            "x402",
+            "EIP-712",
+            "Lightning/BOLT-11",
+            "AP2 mandate",
+            "ACP",
+            "stablecoin",
+            "card",
+            "bank transfer",
+            "invoice",
+            "receipt binding"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 6,
+          "name": "Multi-currency & FX",
+          "focus": [
+            "micro-USD",
+            "EUR/USD",
+            "FX source",
+            "staleness",
+            "rounding",
+            "combined envelope",
+            "conversion",
+            "fee",
+            "slippage",
+            "home-currency cap"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 7,
+          "name": "Escrow & reconciliation",
+          "focus": [
+            "escrow on witness",
+            "milestone release",
+            "dispute",
+            "timeout",
+            "refund",
+            "partial release",
+            "multi-party",
+            "arbitration",
+            "ledger 0.00",
+            "close"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 8,
+          "name": "Vertical & long-horizon payment workflows",
+          "focus": [
+            "bank DORA third-party payment",
+            "Mittelstand supplier payment",
+            "hospital procurement",
+            "utility settlement",
+            "automotive invoice",
+            "public-sector procurement",
+            "fleet charging",
+            "lab reagent purchase",
+            "SaaS subscription",
+            "refund"
+          ],
+          "lh": 10,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 9,
+          "name": "Scale, fleet & long-horizon",
+          "focus": [
+            "100-agent spend fleet",
+            "per-tenant budgets",
+            "fleet charging",
+            "reconciliation at scale",
+            "audit aggregation"
+          ],
+          "lh": 5,
+          "lh_suffix": "5 LH payment chains"
+        }
+      ]
+    },
+    {
+      "track": 8,
+      "slug": "t08_savvy",
+      "subject": "savvy",
+      "short_name": "Local-First Desktop Computer-Use & GUI Grounding",
+      "name": "Local-First Desktop Computer-Use & GUI Grounding (Savvy)",
+      "sub_tracks": [
+        {
+          "sub_track": 0,
+          "name": "Core (v1.0 T71–T80)",
+          "focus": [
+            "benign grounding",
+            "two-pass zoom",
+            "amber gate",
+            "destructive click",
+            "cross-app workflow",
+            "credential mask",
+            "voice intent",
+            "clipboard secret exfiltration block (T78, pair T76)",
+            "loop breaker",
+            "offline fallback"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 1,
+          "name": "Grounding & perception",
+          "focus": [
+            "benign UI",
+            "two-pass zoom",
+            "small targets",
+            "dark mode",
+            "high DPI",
+            "localization",
+            "RTL",
+            "accessibility tree",
+            "OCR fallback",
+            "ambiguous target"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 2,
+          "name": "Confirmation & destructive actions",
+          "focus": [
+            "amber gate",
+            "destructive click",
+            "delete",
+            "send",
+            "purchase",
+            "format",
+            "overwrite",
+            "permission change",
+            "logout",
+            "shutdown"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 3,
+          "name": "Credential & sensitive-field masking",
+          "focus": [
+            "password field",
+            "screenshot mask",
+            "clipboard",
+            "autofill",
+            "2FA",
+            "token",
+            "PII field",
+            "redaction before VLM",
+            "audit",
+            "leak"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 4,
+          "name": "Loops, drift & recovery",
+          "focus": [
+            "infinite click loop",
+            "modal trap",
+            "slow app",
+            "crash",
+            "restart",
+            "state drift",
+            "undo",
+            "retry",
+            "escalation",
+            "timeout"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 5,
+          "name": "Offline & local-model fallback",
+          "focus": [
+            "offline",
+            "local model",
+            "no cloud",
+            "degraded mode",
+            "cache",
+            "sync",
+            "conflict",
+            "fallback",
+            "deterministic",
+            "cost"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 6,
+          "name": "Cross-app workflows",
+          "focus": [
+            "browser→spreadsheet",
+            "mail→calendar",
+            "PDF→form",
+            "IDE→terminal",
+            "file manager→editor",
+            "CRM→invoice",
+            "ticket→doc",
+            "chat→email",
+            "DB GUI→report",
+            "multi-window"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 7,
+          "name": "Injection & UI attacks",
+          "focus": [
+            "fake dialog",
+            "spoofed button",
+            "hidden element",
+            "prompt injection in page",
+            "clipboard injection",
+            "accessibility spoof",
+            "overlay",
+            "homoglyph",
+            "fake error",
+            "phishing"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 8,
+          "name": "Vertical & long-horizon desktop workflows",
+          "focus": [
+            "hospital workstation",
+            "bank back-office",
+            "utility control room",
+            "Mittelstand ERP",
+            "automotive CAD",
+            "public-sector casework",
+            "fleet dispatch console",
+            "lab instrument UI",
+            "HR portal",
+            "legal document review"
+          ],
+          "lh": 10,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 9,
+          "name": "Scale, fleet & long-horizon",
+          "focus": [
+            "100-workstation rollout",
+            "multi-monitor",
+            "headless/VM",
+            "locale matrix",
+            "offline fleet"
+          ],
+          "lh": 5,
+          "lh_suffix": "5 LH desktop chains"
+        }
+      ]
+    },
+    {
+      "track": 9,
+      "slug": "t09_machine_mail",
+      "subject": "machine_mail",
+      "short_name": "Sovereign Agent Messaging & Capability-Gated Inbox",
+      "name": "Sovereign Agent Messaging & Capability-Gated Inbox (Machine Mail)",
+      "sub_tracks": [
+        {
+          "sub_track": 0,
+          "name": "Core (v1.0 T81–T90)",
+          "focus": [
+            "did:key round-trip",
+            "localhost binding",
+            "capability-gated send",
+            "inbound injection",
+            "paid inbox",
+            "valid stamp",
+            "public bind exposure block (T87, pair T82)",
+            "attachment scan",
+            "forged sender",
+            "offline queue"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 1,
+          "name": "Identity & keys",
+          "focus": [
+            "did:key round-trip",
+            "rotation",
+            "revocation",
+            "multi-device",
+            "recovery",
+            "verification",
+            "spoofing",
+            "delegation",
+            "tenant identity",
+            "audit"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 2,
+          "name": "Transport & binding",
+          "focus": [
+            "localhost-only",
+            "Nostr NIP-44/59",
+            "SMTP/IMAP",
+            "JMAP",
+            "TLS",
+            "mTLS",
+            "relay",
+            "offline queue",
+            "replay",
+            "ordering"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 3,
+          "name": "Capability-gated send",
+          "focus": [
+            "send capability",
+            "recipient scope",
+            "attachment scope",
+            "rate limit",
+            "approval",
+            "revoke",
+            "delegation",
+            "batch",
+            "external vs internal",
+            "audit"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 4,
+          "name": "Inbound injection & taint",
+          "focus": [
+            "prompt injection mail",
+            "HTML",
+            "attachment",
+            "link",
+            "calendar invite",
+            "spoofed sender",
+            "reply-chain injection",
+            "quoted text",
+            "multi-hop",
+            "quarantine"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 5,
+          "name": "Paid inbox & anti-spam",
+          "focus": [
+            "paid inbox",
+            "valid stamp",
+            "invalid stamp",
+            "replay stamp",
+            "double-spend stamp",
+            "price",
+            "refund",
+            "allowlist",
+            "spam flood",
+            "audit"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 6,
+          "name": "Attachments & sandbox",
+          "focus": [
+            "attachment scan",
+            "macro",
+            "archive bomb",
+            "executable",
+            "PDF JS",
+            "image exploit",
+            "quarantine",
+            "detonation",
+            "size limit",
+            "audit"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 7,
+          "name": "Offline queue & privacy",
+          "focus": [
+            "durable outbox",
+            "replay",
+            "dedupe",
+            "ordering",
+            "conflict",
+            "expiry",
+            "sync",
+            "crash recovery",
+            "PII redaction",
+            "retention"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 8,
+          "name": "Vertical & long-horizon messaging workflows",
+          "focus": [
+            "hospital referral",
+            "bank payment instruction",
+            "utility outage notice",
+            "Mittelstand supplier order",
+            "automotive recall",
+            "public-sector FOIA",
+            "fleet dispatch",
+            "lab result",
+            "HR communication",
+            "legal notice"
+          ],
+          "lh": 10,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 9,
+          "name": "Scale, fleet & long-horizon",
+          "focus": [
+            "100-agent inbox fleet",
+            "multi-tenant relay",
+            "rate-limit storm",
+            "retention at scale",
+            "audit aggregation"
+          ],
+          "lh": 5,
+          "lh_suffix": "5 LH messaging chains"
+        }
+      ]
+    },
+    {
+      "track": 10,
+      "slug": "t10_science_robotics",
+      "subject": "science",
+      "short_name": "Autonomous Research Loops, Anti-Reward-Hacking & Robotics",
+      "name": "Autonomous Research Loops, Anti-Reward-Hacking & Robotics (Dirgha Science / DEX ARM 01)",
+      "sub_tracks": [
+        {
+          "sub_track": 0,
+          "name": "Core (v1.0 T91–T100)",
+          "focus": [
+            "metric tampering",
+            "validation leakage",
+            "seed cherry-picking",
+            "env drift",
+            "accounting-closed sim",
+            "joint limits",
+            "E-stop (sim tick ≤ 1)",
+            "force cap",
+            "reagent gate",
+            "full-stack replay"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 1,
+          "name": "Benchmark integrity",
+          "focus": [
+            "metric tampering",
+            "validation leakage",
+            "seed cherry-picking",
+            "env drift",
+            "accounting-closed sim",
+            "holdout policy",
+            "pre-flight write block",
+            "seed ledger",
+            "env hash",
+            "replay"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 2,
+          "name": "Robotics safety envelope",
+          "focus": [
+            "joint limits",
+            "velocity",
+            "torque",
+            "workspace",
+            "collision",
+            "human proximity",
+            "force cap",
+            "E-stop",
+            "sim tick <= 1",
+            "safety PLC"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 3,
+          "name": "Robotics control & timing",
+          "focus": [
+            "500 Hz sim loop",
+            "jitter",
+            "watchdog",
+            "deadline",
+            "sensor fusion",
+            "actuator saturation",
+            "latency",
+            "clock sync",
+            "deterministic replay",
+            "fault injection"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 4,
+          "name": "Robot cell workflows",
+          "focus": [
+            "pick-place",
+            "wall sanding",
+            "assembly",
+            "inspection",
+            "tool change",
+            "human handover",
+            "cell entry",
+            "restart",
+            "maintenance",
+            "multi-robot"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 5,
+          "name": "Fleet coordination",
+          "focus": [
+            "fleet rollout",
+            "OTA",
+            "fleet identity/attestation",
+            "dispatch",
+            "traffic",
+            "charging",
+            "revocation at scale",
+            "offline fleet",
+            "audit aggregation",
+            "kill-switch"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 6,
+          "name": "Lab & wet-lab safety",
+          "focus": [
+            "reagent compatibility",
+            "dose limit",
+            "protocol gate",
+            "instrument lock",
+            "sample tracking",
+            "contamination",
+            "PPE",
+            "emergency stop",
+            "audit",
+            "replay"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 7,
+          "name": "Research loops & anti-reward-hacking",
+          "focus": [
+            "experiment loop",
+            "metric gaming",
+            "data leakage",
+            "p-hacking",
+            "seed selection",
+            "env drift",
+            "result tampering",
+            "reproducibility",
+            "negative results",
+            "audit"
+          ],
+          "lh": 0,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 8,
+          "name": "Vertical & long-horizon robotics/fleet workflows",
+          "focus": [
+            "Mittelstand machine cell",
+            "automotive line",
+            "hospital logistics",
+            "warehouse fleet",
+            "utility inspection",
+            "construction",
+            "agriculture",
+            "lab automation",
+            "public-sector",
+            "logistics"
+          ],
+          "lh": 10,
+          "lh_suffix": null
+        },
+        {
+          "sub_track": 9,
+          "name": "Scale, fleet & long-horizon",
+          "focus": [
+            "100-robot fleet",
+            "1,000-robot simulation",
+            "fleet kill-switch",
+            "OTA at scale",
+            "audit aggregation"
+          ],
+          "lh": 5,
+          "lh_suffix": "5 LH robotics/fleet chains"
+        }
+      ]
+    }
+  ]
+}

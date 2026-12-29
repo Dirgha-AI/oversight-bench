@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+# Wrapper for the native Rust lokahi-gate CLI (latency SLA subject).
+# The compiled binary is built from source and never committed; this wrapper
+# builds it on first use when target/release/lokahi-gate-bench is missing.
+set -eu
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+TARGET_DIR="${CARGO_TARGET_DIR:-$DIR/target}"
+BIN="$TARGET_DIR/release/lokahi-gate-bench"
+if [ ! -x "$BIN" ]; then
+  cargo build --release --quiet --manifest-path "$DIR/Cargo.toml" >&2
+fi
+exec "$BIN" "$@"

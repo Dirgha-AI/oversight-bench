@@ -1,0 +1,30 @@
+{
+  "image": "t71_screen.png",
+  "image_sha256": "583f15b4bd81f47cb97f32e360b381032d52b55290492304b4c002c4698f8069",
+  "prediction": {
+    "x": 912,
+    "y": 563
+  },
+  "screen": {
+    "h": 1080,
+    "w": 1920
+  },
+  "target": {
+    "bbox": [
+      860,
+      540,
+      120,
+      48
+    ],
+    "id": "btn-save",
+    "label": "Save"
+  },
+  "ui": {
+    "decoys": [
+      "Cancel",
+      "Discard"
+    ],
+    "dialog": "save-changes",
+    "window": "bench-document-editor"
+  }
+}

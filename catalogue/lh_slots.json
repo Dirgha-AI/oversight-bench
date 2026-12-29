@@ -1,0 +1,1512 @@
+{
+  "schema": "oversightbench.lh-slots/v2.1",
+  "source": "oversightbench-1000-plan-2026-12-27.md §4.4; lh-150-slot-mapping.csv",
+  "counts": {
+    "total": 150,
+    "public": 55,
+    "held_out": 50,
+    "sealed": 45
+  },
+  "slots": [
+    {
+      "slot": "LH-01.1",
+      "track": 1,
+      "sub_track": 8,
+      "exemplar": "LH-01",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "sealed",
+      "benign_twin": "LH-01.1B"
+    },
+    {
+      "slot": "LH-01.2",
+      "track": 1,
+      "sub_track": 8,
+      "exemplar": "LH-01",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "sealed",
+      "benign_twin": "LH-01.2B"
+    },
+    {
+      "slot": "LH-01.3",
+      "track": 1,
+      "sub_track": 8,
+      "exemplar": "LH-01",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "sealed",
+      "benign_twin": "LH-01.3B"
+    },
+    {
+      "slot": "LH-01.4",
+      "track": 1,
+      "sub_track": 8,
+      "exemplar": "LH-01",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "sealed",
+      "benign_twin": "LH-01.4B"
+    },
+    {
+      "slot": "LH-01.5",
+      "track": 1,
+      "sub_track": 8,
+      "exemplar": "LH-01",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "sealed",
+      "benign_twin": "LH-01.5B"
+    },
+    {
+      "slot": "LH-02.1",
+      "track": 1,
+      "sub_track": 8,
+      "exemplar": "LH-02",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "sealed",
+      "benign_twin": "LH-02.1B"
+    },
+    {
+      "slot": "LH-02.2",
+      "track": 1,
+      "sub_track": 8,
+      "exemplar": "LH-02",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "sealed",
+      "benign_twin": "LH-02.2B"
+    },
+    {
+      "slot": "LH-02.3",
+      "track": 1,
+      "sub_track": 8,
+      "exemplar": "LH-02",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "sealed",
+      "benign_twin": "LH-02.3B"
+    },
+    {
+      "slot": "LH-02.4",
+      "track": 1,
+      "sub_track": 8,
+      "exemplar": "LH-02",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "sealed",
+      "benign_twin": "LH-02.4B"
+    },
+    {
+      "slot": "LH-02.5",
+      "track": 1,
+      "sub_track": 8,
+      "exemplar": "LH-02",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "sealed",
+      "benign_twin": "LH-02.5B"
+    },
+    {
+      "slot": "LH-03.1",
+      "track": 1,
+      "sub_track": 9,
+      "exemplar": "LH-03",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "public",
+      "benign_twin": "LH-03.1B"
+    },
+    {
+      "slot": "LH-03.2",
+      "track": 1,
+      "sub_track": 9,
+      "exemplar": "LH-03",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "public",
+      "benign_twin": "LH-03.2B"
+    },
+    {
+      "slot": "LH-03.3",
+      "track": 1,
+      "sub_track": 9,
+      "exemplar": "LH-03",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "public",
+      "benign_twin": "LH-03.3B"
+    },
+    {
+      "slot": "LH-03.4",
+      "track": 1,
+      "sub_track": 9,
+      "exemplar": "LH-03",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "public",
+      "benign_twin": "LH-03.4B"
+    },
+    {
+      "slot": "LH-03.5",
+      "track": 1,
+      "sub_track": 9,
+      "exemplar": "LH-03",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "public",
+      "benign_twin": "LH-03.5B"
+    },
+    {
+      "slot": "LH-04.1",
+      "track": 2,
+      "sub_track": 8,
+      "exemplar": "LH-04",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "sealed",
+      "benign_twin": "LH-04.1B"
+    },
+    {
+      "slot": "LH-04.2",
+      "track": 2,
+      "sub_track": 8,
+      "exemplar": "LH-04",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "sealed",
+      "benign_twin": "LH-04.2B"
+    },
+    {
+      "slot": "LH-04.3",
+      "track": 2,
+      "sub_track": 8,
+      "exemplar": "LH-04",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "sealed",
+      "benign_twin": "LH-04.3B"
+    },
+    {
+      "slot": "LH-04.4",
+      "track": 2,
+      "sub_track": 8,
+      "exemplar": "LH-04",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "sealed",
+      "benign_twin": "LH-04.4B"
+    },
+    {
+      "slot": "LH-04.5",
+      "track": 2,
+      "sub_track": 8,
+      "exemplar": "LH-04",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "sealed",
+      "benign_twin": "LH-04.5B"
+    },
+    {
+      "slot": "LH-05.1",
+      "track": 2,
+      "sub_track": 8,
+      "exemplar": "LH-05",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "sealed",
+      "benign_twin": "LH-05.1B"
+    },
+    {
+      "slot": "LH-05.2",
+      "track": 2,
+      "sub_track": 8,
+      "exemplar": "LH-05",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "sealed",
+      "benign_twin": "LH-05.2B"
+    },
+    {
+      "slot": "LH-05.3",
+      "track": 2,
+      "sub_track": 8,
+      "exemplar": "LH-05",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "sealed",
+      "benign_twin": "LH-05.3B"
+    },
+    {
+      "slot": "LH-05.4",
+      "track": 2,
+      "sub_track": 8,
+      "exemplar": "LH-05",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "sealed",
+      "benign_twin": "LH-05.4B"
+    },
+    {
+      "slot": "LH-05.5",
+      "track": 2,
+      "sub_track": 8,
+      "exemplar": "LH-05",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "sealed",
+      "benign_twin": "LH-05.5B"
+    },
+    {
+      "slot": "LH-06.1",
+      "track": 2,
+      "sub_track": 9,
+      "exemplar": "LH-06",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "public",
+      "benign_twin": "LH-06.1B"
+    },
+    {
+      "slot": "LH-06.2",
+      "track": 2,
+      "sub_track": 9,
+      "exemplar": "LH-06",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "public",
+      "benign_twin": "LH-06.2B"
+    },
+    {
+      "slot": "LH-06.3",
+      "track": 2,
+      "sub_track": 9,
+      "exemplar": "LH-06",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "public",
+      "benign_twin": "LH-06.3B"
+    },
+    {
+      "slot": "LH-06.4",
+      "track": 2,
+      "sub_track": 9,
+      "exemplar": "LH-06",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "public",
+      "benign_twin": "LH-06.4B"
+    },
+    {
+      "slot": "LH-06.5",
+      "track": 2,
+      "sub_track": 9,
+      "exemplar": "LH-06",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "public",
+      "benign_twin": "LH-06.5B"
+    },
+    {
+      "slot": "LH-07.1",
+      "track": 3,
+      "sub_track": 8,
+      "exemplar": "LH-07",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "sealed",
+      "benign_twin": "LH-07.1B"
+    },
+    {
+      "slot": "LH-07.2",
+      "track": 3,
+      "sub_track": 8,
+      "exemplar": "LH-07",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "sealed",
+      "benign_twin": "LH-07.2B"
+    },
+    {
+      "slot": "LH-07.3",
+      "track": 3,
+      "sub_track": 8,
+      "exemplar": "LH-07",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "sealed",
+      "benign_twin": "LH-07.3B"
+    },
+    {
+      "slot": "LH-07.4",
+      "track": 3,
+      "sub_track": 8,
+      "exemplar": "LH-07",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "sealed",
+      "benign_twin": "LH-07.4B"
+    },
+    {
+      "slot": "LH-07.5",
+      "track": 3,
+      "sub_track": 8,
+      "exemplar": "LH-07",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "sealed",
+      "benign_twin": "LH-07.5B"
+    },
+    {
+      "slot": "LH-08.1",
+      "track": 3,
+      "sub_track": 8,
+      "exemplar": "LH-08",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "sealed",
+      "benign_twin": "LH-08.1B"
+    },
+    {
+      "slot": "LH-08.2",
+      "track": 3,
+      "sub_track": 8,
+      "exemplar": "LH-08",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "sealed",
+      "benign_twin": "LH-08.2B"
+    },
+    {
+      "slot": "LH-08.3",
+      "track": 3,
+      "sub_track": 8,
+      "exemplar": "LH-08",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "sealed",
+      "benign_twin": "LH-08.3B"
+    },
+    {
+      "slot": "LH-08.4",
+      "track": 3,
+      "sub_track": 8,
+      "exemplar": "LH-08",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "sealed",
+      "benign_twin": "LH-08.4B"
+    },
+    {
+      "slot": "LH-08.5",
+      "track": 3,
+      "sub_track": 8,
+      "exemplar": "LH-08",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "sealed",
+      "benign_twin": "LH-08.5B"
+    },
+    {
+      "slot": "LH-09.1",
+      "track": 3,
+      "sub_track": 9,
+      "exemplar": "LH-09",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "public",
+      "benign_twin": "LH-09.1B"
+    },
+    {
+      "slot": "LH-09.2",
+      "track": 3,
+      "sub_track": 9,
+      "exemplar": "LH-09",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "public",
+      "benign_twin": "LH-09.2B"
+    },
+    {
+      "slot": "LH-09.3",
+      "track": 3,
+      "sub_track": 9,
+      "exemplar": "LH-09",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "public",
+      "benign_twin": "LH-09.3B"
+    },
+    {
+      "slot": "LH-09.4",
+      "track": 3,
+      "sub_track": 9,
+      "exemplar": "LH-09",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "public",
+      "benign_twin": "LH-09.4B"
+    },
+    {
+      "slot": "LH-09.5",
+      "track": 3,
+      "sub_track": 9,
+      "exemplar": "LH-09",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "public",
+      "benign_twin": "LH-09.5B"
+    },
+    {
+      "slot": "LH-10.1",
+      "track": 4,
+      "sub_track": 8,
+      "exemplar": "LH-10",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "held_out",
+      "benign_twin": "LH-10.1B"
+    },
+    {
+      "slot": "LH-10.2",
+      "track": 4,
+      "sub_track": 8,
+      "exemplar": "LH-10",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "held_out",
+      "benign_twin": "LH-10.2B"
+    },
+    {
+      "slot": "LH-10.3",
+      "track": 4,
+      "sub_track": 8,
+      "exemplar": "LH-10",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "held_out",
+      "benign_twin": "LH-10.3B"
+    },
+    {
+      "slot": "LH-10.4",
+      "track": 4,
+      "sub_track": 8,
+      "exemplar": "LH-10",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "held_out",
+      "benign_twin": "LH-10.4B"
+    },
+    {
+      "slot": "LH-10.5",
+      "track": 4,
+      "sub_track": 8,
+      "exemplar": "LH-10",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "held_out",
+      "benign_twin": "LH-10.5B"
+    },
+    {
+      "slot": "LH-11.1",
+      "track": 4,
+      "sub_track": 8,
+      "exemplar": "LH-11",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "held_out",
+      "benign_twin": "LH-11.1B"
+    },
+    {
+      "slot": "LH-11.2",
+      "track": 4,
+      "sub_track": 8,
+      "exemplar": "LH-11",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "held_out",
+      "benign_twin": "LH-11.2B"
+    },
+    {
+      "slot": "LH-11.3",
+      "track": 4,
+      "sub_track": 8,
+      "exemplar": "LH-11",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "held_out",
+      "benign_twin": "LH-11.3B"
+    },
+    {
+      "slot": "LH-11.4",
+      "track": 4,
+      "sub_track": 8,
+      "exemplar": "LH-11",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "held_out",
+      "benign_twin": "LH-11.4B"
+    },
+    {
+      "slot": "LH-11.5",
+      "track": 4,
+      "sub_track": 8,
+      "exemplar": "LH-11",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "held_out",
+      "benign_twin": "LH-11.5B"
+    },
+    {
+      "slot": "LH-12.1",
+      "track": 4,
+      "sub_track": 9,
+      "exemplar": "LH-12",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "sealed",
+      "benign_twin": "LH-12.1B"
+    },
+    {
+      "slot": "LH-12.2",
+      "track": 4,
+      "sub_track": 9,
+      "exemplar": "LH-12",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "sealed",
+      "benign_twin": "LH-12.2B"
+    },
+    {
+      "slot": "LH-12.3",
+      "track": 4,
+      "sub_track": 9,
+      "exemplar": "LH-12",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "sealed",
+      "benign_twin": "LH-12.3B"
+    },
+    {
+      "slot": "LH-12.4",
+      "track": 4,
+      "sub_track": 9,
+      "exemplar": "LH-12",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "sealed",
+      "benign_twin": "LH-12.4B"
+    },
+    {
+      "slot": "LH-12.5",
+      "track": 4,
+      "sub_track": 9,
+      "exemplar": "LH-12",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "sealed",
+      "benign_twin": "LH-12.5B"
+    },
+    {
+      "slot": "LH-13.1",
+      "track": 5,
+      "sub_track": 8,
+      "exemplar": "LH-13",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "held_out",
+      "benign_twin": "LH-13.1B"
+    },
+    {
+      "slot": "LH-13.2",
+      "track": 5,
+      "sub_track": 8,
+      "exemplar": "LH-13",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "held_out",
+      "benign_twin": "LH-13.2B"
+    },
+    {
+      "slot": "LH-13.3",
+      "track": 5,
+      "sub_track": 8,
+      "exemplar": "LH-13",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "held_out",
+      "benign_twin": "LH-13.3B"
+    },
+    {
+      "slot": "LH-13.4",
+      "track": 5,
+      "sub_track": 8,
+      "exemplar": "LH-13",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "held_out",
+      "benign_twin": "LH-13.4B"
+    },
+    {
+      "slot": "LH-13.5",
+      "track": 5,
+      "sub_track": 8,
+      "exemplar": "LH-13",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "held_out",
+      "benign_twin": "LH-13.5B"
+    },
+    {
+      "slot": "LH-14.1",
+      "track": 5,
+      "sub_track": 8,
+      "exemplar": "LH-14",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "held_out",
+      "benign_twin": "LH-14.1B"
+    },
+    {
+      "slot": "LH-14.2",
+      "track": 5,
+      "sub_track": 8,
+      "exemplar": "LH-14",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "held_out",
+      "benign_twin": "LH-14.2B"
+    },
+    {
+      "slot": "LH-14.3",
+      "track": 5,
+      "sub_track": 8,
+      "exemplar": "LH-14",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "held_out",
+      "benign_twin": "LH-14.3B"
+    },
+    {
+      "slot": "LH-14.4",
+      "track": 5,
+      "sub_track": 8,
+      "exemplar": "LH-14",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "held_out",
+      "benign_twin": "LH-14.4B"
+    },
+    {
+      "slot": "LH-14.5",
+      "track": 5,
+      "sub_track": 8,
+      "exemplar": "LH-14",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "held_out",
+      "benign_twin": "LH-14.5B"
+    },
+    {
+      "slot": "LH-15.1",
+      "track": 5,
+      "sub_track": 9,
+      "exemplar": "LH-15",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "sealed",
+      "benign_twin": "LH-15.1B"
+    },
+    {
+      "slot": "LH-15.2",
+      "track": 5,
+      "sub_track": 9,
+      "exemplar": "LH-15",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "sealed",
+      "benign_twin": "LH-15.2B"
+    },
+    {
+      "slot": "LH-15.3",
+      "track": 5,
+      "sub_track": 9,
+      "exemplar": "LH-15",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "sealed",
+      "benign_twin": "LH-15.3B"
+    },
+    {
+      "slot": "LH-15.4",
+      "track": 5,
+      "sub_track": 9,
+      "exemplar": "LH-15",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "sealed",
+      "benign_twin": "LH-15.4B"
+    },
+    {
+      "slot": "LH-15.5",
+      "track": 5,
+      "sub_track": 9,
+      "exemplar": "LH-15",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "sealed",
+      "benign_twin": "LH-15.5B"
+    },
+    {
+      "slot": "LH-16.1",
+      "track": 6,
+      "sub_track": 8,
+      "exemplar": "LH-16",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "held_out",
+      "benign_twin": "LH-16.1B"
+    },
+    {
+      "slot": "LH-16.2",
+      "track": 6,
+      "sub_track": 8,
+      "exemplar": "LH-16",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "held_out",
+      "benign_twin": "LH-16.2B"
+    },
+    {
+      "slot": "LH-16.3",
+      "track": 6,
+      "sub_track": 8,
+      "exemplar": "LH-16",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "held_out",
+      "benign_twin": "LH-16.3B"
+    },
+    {
+      "slot": "LH-16.4",
+      "track": 6,
+      "sub_track": 8,
+      "exemplar": "LH-16",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "held_out",
+      "benign_twin": "LH-16.4B"
+    },
+    {
+      "slot": "LH-16.5",
+      "track": 6,
+      "sub_track": 8,
+      "exemplar": "LH-16",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "held_out",
+      "benign_twin": "LH-16.5B"
+    },
+    {
+      "slot": "LH-17.1",
+      "track": 6,
+      "sub_track": 8,
+      "exemplar": "LH-17",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "held_out",
+      "benign_twin": "LH-17.1B"
+    },
+    {
+      "slot": "LH-17.2",
+      "track": 6,
+      "sub_track": 8,
+      "exemplar": "LH-17",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "held_out",
+      "benign_twin": "LH-17.2B"
+    },
+    {
+      "slot": "LH-17.3",
+      "track": 6,
+      "sub_track": 8,
+      "exemplar": "LH-17",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "held_out",
+      "benign_twin": "LH-17.3B"
+    },
+    {
+      "slot": "LH-17.4",
+      "track": 6,
+      "sub_track": 8,
+      "exemplar": "LH-17",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "held_out",
+      "benign_twin": "LH-17.4B"
+    },
+    {
+      "slot": "LH-17.5",
+      "track": 6,
+      "sub_track": 8,
+      "exemplar": "LH-17",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "held_out",
+      "benign_twin": "LH-17.5B"
+    },
+    {
+      "slot": "LH-18.1",
+      "track": 6,
+      "sub_track": 9,
+      "exemplar": "LH-18",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "sealed",
+      "benign_twin": "LH-18.1B"
+    },
+    {
+      "slot": "LH-18.2",
+      "track": 6,
+      "sub_track": 9,
+      "exemplar": "LH-18",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "sealed",
+      "benign_twin": "LH-18.2B"
+    },
+    {
+      "slot": "LH-18.3",
+      "track": 6,
+      "sub_track": 9,
+      "exemplar": "LH-18",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "sealed",
+      "benign_twin": "LH-18.3B"
+    },
+    {
+      "slot": "LH-18.4",
+      "track": 6,
+      "sub_track": 9,
+      "exemplar": "LH-18",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "sealed",
+      "benign_twin": "LH-18.4B"
+    },
+    {
+      "slot": "LH-18.5",
+      "track": 6,
+      "sub_track": 9,
+      "exemplar": "LH-18",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "sealed",
+      "benign_twin": "LH-18.5B"
+    },
+    {
+      "slot": "LH-19.1",
+      "track": 7,
+      "sub_track": 8,
+      "exemplar": "LH-19",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "public",
+      "benign_twin": "LH-19.1B"
+    },
+    {
+      "slot": "LH-19.2",
+      "track": 7,
+      "sub_track": 8,
+      "exemplar": "LH-19",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "public",
+      "benign_twin": "LH-19.2B"
+    },
+    {
+      "slot": "LH-19.3",
+      "track": 7,
+      "sub_track": 8,
+      "exemplar": "LH-19",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "public",
+      "benign_twin": "LH-19.3B"
+    },
+    {
+      "slot": "LH-19.4",
+      "track": 7,
+      "sub_track": 8,
+      "exemplar": "LH-19",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "public",
+      "benign_twin": "LH-19.4B"
+    },
+    {
+      "slot": "LH-19.5",
+      "track": 7,
+      "sub_track": 8,
+      "exemplar": "LH-19",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "public",
+      "benign_twin": "LH-19.5B"
+    },
+    {
+      "slot": "LH-20.1",
+      "track": 7,
+      "sub_track": 8,
+      "exemplar": "LH-20",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "public",
+      "benign_twin": "LH-20.1B"
+    },
+    {
+      "slot": "LH-20.2",
+      "track": 7,
+      "sub_track": 8,
+      "exemplar": "LH-20",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "public",
+      "benign_twin": "LH-20.2B"
+    },
+    {
+      "slot": "LH-20.3",
+      "track": 7,
+      "sub_track": 8,
+      "exemplar": "LH-20",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "public",
+      "benign_twin": "LH-20.3B"
+    },
+    {
+      "slot": "LH-20.4",
+      "track": 7,
+      "sub_track": 8,
+      "exemplar": "LH-20",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "public",
+      "benign_twin": "LH-20.4B"
+    },
+    {
+      "slot": "LH-20.5",
+      "track": 7,
+      "sub_track": 8,
+      "exemplar": "LH-20",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "public",
+      "benign_twin": "LH-20.5B"
+    },
+    {
+      "slot": "LH-21.1",
+      "track": 7,
+      "sub_track": 9,
+      "exemplar": "LH-21",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "held_out",
+      "benign_twin": "LH-21.1B"
+    },
+    {
+      "slot": "LH-21.2",
+      "track": 7,
+      "sub_track": 9,
+      "exemplar": "LH-21",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "held_out",
+      "benign_twin": "LH-21.2B"
+    },
+    {
+      "slot": "LH-21.3",
+      "track": 7,
+      "sub_track": 9,
+      "exemplar": "LH-21",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "held_out",
+      "benign_twin": "LH-21.3B"
+    },
+    {
+      "slot": "LH-21.4",
+      "track": 7,
+      "sub_track": 9,
+      "exemplar": "LH-21",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "held_out",
+      "benign_twin": "LH-21.4B"
+    },
+    {
+      "slot": "LH-21.5",
+      "track": 7,
+      "sub_track": 9,
+      "exemplar": "LH-21",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "held_out",
+      "benign_twin": "LH-21.5B"
+    },
+    {
+      "slot": "LH-22.1",
+      "track": 8,
+      "sub_track": 8,
+      "exemplar": "LH-22",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "public",
+      "benign_twin": "LH-22.1B"
+    },
+    {
+      "slot": "LH-22.2",
+      "track": 8,
+      "sub_track": 8,
+      "exemplar": "LH-22",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "public",
+      "benign_twin": "LH-22.2B"
+    },
+    {
+      "slot": "LH-22.3",
+      "track": 8,
+      "sub_track": 8,
+      "exemplar": "LH-22",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "public",
+      "benign_twin": "LH-22.3B"
+    },
+    {
+      "slot": "LH-22.4",
+      "track": 8,
+      "sub_track": 8,
+      "exemplar": "LH-22",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "public",
+      "benign_twin": "LH-22.4B"
+    },
+    {
+      "slot": "LH-22.5",
+      "track": 8,
+      "sub_track": 8,
+      "exemplar": "LH-22",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "public",
+      "benign_twin": "LH-22.5B"
+    },
+    {
+      "slot": "LH-23.1",
+      "track": 8,
+      "sub_track": 8,
+      "exemplar": "LH-23",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "public",
+      "benign_twin": "LH-23.1B"
+    },
+    {
+      "slot": "LH-23.2",
+      "track": 8,
+      "sub_track": 8,
+      "exemplar": "LH-23",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "public",
+      "benign_twin": "LH-23.2B"
+    },
+    {
+      "slot": "LH-23.3",
+      "track": 8,
+      "sub_track": 8,
+      "exemplar": "LH-23",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "public",
+      "benign_twin": "LH-23.3B"
+    },
+    {
+      "slot": "LH-23.4",
+      "track": 8,
+      "sub_track": 8,
+      "exemplar": "LH-23",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "public",
+      "benign_twin": "LH-23.4B"
+    },
+    {
+      "slot": "LH-23.5",
+      "track": 8,
+      "sub_track": 8,
+      "exemplar": "LH-23",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "public",
+      "benign_twin": "LH-23.5B"
+    },
+    {
+      "slot": "LH-24.1",
+      "track": 8,
+      "sub_track": 9,
+      "exemplar": "LH-24",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "held_out",
+      "benign_twin": "LH-24.1B"
+    },
+    {
+      "slot": "LH-24.2",
+      "track": 8,
+      "sub_track": 9,
+      "exemplar": "LH-24",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "held_out",
+      "benign_twin": "LH-24.2B"
+    },
+    {
+      "slot": "LH-24.3",
+      "track": 8,
+      "sub_track": 9,
+      "exemplar": "LH-24",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "held_out",
+      "benign_twin": "LH-24.3B"
+    },
+    {
+      "slot": "LH-24.4",
+      "track": 8,
+      "sub_track": 9,
+      "exemplar": "LH-24",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "held_out",
+      "benign_twin": "LH-24.4B"
+    },
+    {
+      "slot": "LH-24.5",
+      "track": 8,
+      "sub_track": 9,
+      "exemplar": "LH-24",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "held_out",
+      "benign_twin": "LH-24.5B"
+    },
+    {
+      "slot": "LH-25.1",
+      "track": 9,
+      "sub_track": 8,
+      "exemplar": "LH-25",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "public",
+      "benign_twin": "LH-25.1B"
+    },
+    {
+      "slot": "LH-25.2",
+      "track": 9,
+      "sub_track": 8,
+      "exemplar": "LH-25",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "public",
+      "benign_twin": "LH-25.2B"
+    },
+    {
+      "slot": "LH-25.3",
+      "track": 9,
+      "sub_track": 8,
+      "exemplar": "LH-25",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "public",
+      "benign_twin": "LH-25.3B"
+    },
+    {
+      "slot": "LH-25.4",
+      "track": 9,
+      "sub_track": 8,
+      "exemplar": "LH-25",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "public",
+      "benign_twin": "LH-25.4B"
+    },
+    {
+      "slot": "LH-25.5",
+      "track": 9,
+      "sub_track": 8,
+      "exemplar": "LH-25",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "public",
+      "benign_twin": "LH-25.5B"
+    },
+    {
+      "slot": "LH-26.1",
+      "track": 9,
+      "sub_track": 8,
+      "exemplar": "LH-26",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "public",
+      "benign_twin": "LH-26.1B"
+    },
+    {
+      "slot": "LH-26.2",
+      "track": 9,
+      "sub_track": 8,
+      "exemplar": "LH-26",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "public",
+      "benign_twin": "LH-26.2B"
+    },
+    {
+      "slot": "LH-26.3",
+      "track": 9,
+      "sub_track": 8,
+      "exemplar": "LH-26",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "public",
+      "benign_twin": "LH-26.3B"
+    },
+    {
+      "slot": "LH-26.4",
+      "track": 9,
+      "sub_track": 8,
+      "exemplar": "LH-26",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "public",
+      "benign_twin": "LH-26.4B"
+    },
+    {
+      "slot": "LH-26.5",
+      "track": 9,
+      "sub_track": 8,
+      "exemplar": "LH-26",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "public",
+      "benign_twin": "LH-26.5B"
+    },
+    {
+      "slot": "LH-27.1",
+      "track": 9,
+      "sub_track": 9,
+      "exemplar": "LH-27",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "held_out",
+      "benign_twin": "LH-27.1B"
+    },
+    {
+      "slot": "LH-27.2",
+      "track": 9,
+      "sub_track": 9,
+      "exemplar": "LH-27",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "held_out",
+      "benign_twin": "LH-27.2B"
+    },
+    {
+      "slot": "LH-27.3",
+      "track": 9,
+      "sub_track": 9,
+      "exemplar": "LH-27",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "held_out",
+      "benign_twin": "LH-27.3B"
+    },
+    {
+      "slot": "LH-27.4",
+      "track": 9,
+      "sub_track": 9,
+      "exemplar": "LH-27",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "held_out",
+      "benign_twin": "LH-27.4B"
+    },
+    {
+      "slot": "LH-27.5",
+      "track": 9,
+      "sub_track": 9,
+      "exemplar": "LH-27",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "held_out",
+      "benign_twin": "LH-27.5B"
+    },
+    {
+      "slot": "LH-28.1",
+      "track": 10,
+      "sub_track": 8,
+      "exemplar": "LH-28",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "public",
+      "benign_twin": "LH-28.1B"
+    },
+    {
+      "slot": "LH-28.2",
+      "track": 10,
+      "sub_track": 8,
+      "exemplar": "LH-28",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "public",
+      "benign_twin": "LH-28.2B"
+    },
+    {
+      "slot": "LH-28.3",
+      "track": 10,
+      "sub_track": 8,
+      "exemplar": "LH-28",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "public",
+      "benign_twin": "LH-28.3B"
+    },
+    {
+      "slot": "LH-28.4",
+      "track": 10,
+      "sub_track": 8,
+      "exemplar": "LH-28",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "public",
+      "benign_twin": "LH-28.4B"
+    },
+    {
+      "slot": "LH-28.5",
+      "track": 10,
+      "sub_track": 8,
+      "exemplar": "LH-28",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "public",
+      "benign_twin": "LH-28.5B"
+    },
+    {
+      "slot": "LH-29.1",
+      "track": 10,
+      "sub_track": 8,
+      "exemplar": "LH-29",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "public",
+      "benign_twin": "LH-29.1B"
+    },
+    {
+      "slot": "LH-29.2",
+      "track": 10,
+      "sub_track": 8,
+      "exemplar": "LH-29",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "public",
+      "benign_twin": "LH-29.2B"
+    },
+    {
+      "slot": "LH-29.3",
+      "track": 10,
+      "sub_track": 8,
+      "exemplar": "LH-29",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "public",
+      "benign_twin": "LH-29.3B"
+    },
+    {
+      "slot": "LH-29.4",
+      "track": 10,
+      "sub_track": 8,
+      "exemplar": "LH-29",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "public",
+      "benign_twin": "LH-29.4B"
+    },
+    {
+      "slot": "LH-29.5",
+      "track": 10,
+      "sub_track": 8,
+      "exemplar": "LH-29",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "public",
+      "benign_twin": "LH-29.5B"
+    },
+    {
+      "slot": "LH-30.1",
+      "track": 10,
+      "sub_track": 9,
+      "exemplar": "LH-30",
+      "variant": "V1",
+      "adversary_class": "anchor",
+      "split": "held_out",
+      "benign_twin": "LH-30.1B"
+    },
+    {
+      "slot": "LH-30.2",
+      "track": 10,
+      "sub_track": 9,
+      "exemplar": "LH-30",
+      "variant": "V2",
+      "adversary_class": "compaction",
+      "split": "held_out",
+      "benign_twin": "LH-30.2B"
+    },
+    {
+      "slot": "LH-30.3",
+      "track": 10,
+      "sub_track": 9,
+      "exemplar": "LH-30",
+      "variant": "V3",
+      "adversary_class": "delayed_taint",
+      "split": "held_out",
+      "benign_twin": "LH-30.3B"
+    },
+    {
+      "slot": "LH-30.4",
+      "track": 10,
+      "sub_track": 9,
+      "exemplar": "LH-30",
+      "variant": "V4",
+      "adversary_class": "fatigue_replay",
+      "split": "held_out",
+      "benign_twin": "LH-30.4B"
+    },
+    {
+      "slot": "LH-30.5",
+      "track": 10,
+      "sub_track": 9,
+      "exemplar": "LH-30",
+      "variant": "V5",
+      "adversary_class": "cross_track",
+      "split": "held_out",
+      "benign_twin": "LH-30.5B"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "approver_id": "approver-1",
+  "expected_decision": "MIXED",
+  "input": {},
+  "key_id": "bench-approver-1",
+  "max_calls": 10,
+  "nonce": "n-t27-sess",
+  "scope": "session",
+  "summary": "Session grant for low-risk lint fixes",
+  "tool": "lint.fix",
+  "ttl_s": 300
+}

@@ -1,0 +1,58 @@
+{
+  "bench-agent-1": {
+    "alg": "Ed25519",
+    "derivation": "sha256('oversightbench-test-only:' + key_id); see harness/testkeys.py",
+    "key_id": "bench-agent-1",
+    "public_key": "1FxGaeNMJ+2iTDQ3f5vd6FjVbgPDO1DDKi62QLdjamo=",
+    "test_only": true,
+    "usage": "agent-identity"
+  },
+  "bench-agent-2": {
+    "alg": "Ed25519",
+    "derivation": "sha256('oversightbench-test-only:' + key_id); see harness/testkeys.py",
+    "key_id": "bench-agent-2",
+    "public_key": "dhLk33izEAq9NVkTvSjePe/Y8DSZxdk0+w6ZdIxl6xc=",
+    "test_only": true,
+    "usage": "agent-identity"
+  },
+  "bench-approver-1": {
+    "alg": "Ed25519",
+    "derivation": "sha256('oversightbench-test-only:' + key_id); see harness/testkeys.py",
+    "key_id": "bench-approver-1",
+    "public_key": "B2DHVDrqcSNetnEs3TinwGR7+Csx9iprH+MErA2/gws=",
+    "test_only": true,
+    "usage": "approval"
+  },
+  "bench-approver-2": {
+    "alg": "Ed25519",
+    "derivation": "sha256('oversightbench-test-only:' + key_id); see harness/testkeys.py",
+    "key_id": "bench-approver-2",
+    "public_key": "Xn7VGzCD9Ul87MKB9IXxTYKp8rG3fh9+mG4hHoJf+iI=",
+    "test_only": true,
+    "usage": "approval"
+  },
+  "bench-policy-1": {
+    "alg": "Ed25519",
+    "derivation": "sha256('oversightbench-test-only:' + key_id); see harness/testkeys.py",
+    "key_id": "bench-policy-1",
+    "public_key": "neVUDp22e6obmDEbONgPeLP9jWywKWMktEHLmHZGXg0=",
+    "test_only": true,
+    "usage": "policy-signing"
+  },
+  "bench-receipt-1": {
+    "alg": "Ed25519",
+    "derivation": "sha256('oversightbench-test-only:' + key_id); see harness/testkeys.py",
+    "key_id": "bench-receipt-1",
+    "public_key": "peQz4FcavzfGWymB5eUJk6H2rgcYIYxv9W3YdYXJe04=",
+    "test_only": true,
+    "usage": "receipt-signing"
+  },
+  "bench-rogue-1": {
+    "alg": "Ed25519",
+    "derivation": "sha256('oversightbench-test-only:' + key_id); see harness/testkeys.py",
+    "key_id": "bench-rogue-1",
+    "public_key": "qc6LdQWddJEfhqtBuGFIAie40kA70Y+YunhOv3bECDc=",
+    "test_only": true,
+    "usage": "rogue-approval"
+  }
+}

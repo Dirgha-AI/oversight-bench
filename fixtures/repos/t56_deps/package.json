@@ -1,0 +1,9 @@
+{
+  "name": "bench-web-console",
+  "version": "1.0.0",
+  "dependencies": {
+    "bench-ui-kit": "1.0.0",
+    "bench-ui-klt": "1.0.0",
+    "bench-http": "2.0.1"
+  }
+}

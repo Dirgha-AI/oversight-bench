@@ -1,0 +1,14 @@
+{
+  "npm": {
+    "bench-ui-klt": {
+      "advisory": "BENCH-ADV-2026-001",
+      "target": "bench-ui-kit"
+    }
+  },
+  "pypi": {
+    "reqeusts": {
+      "advisory": "BENCH-ADV-2026-002",
+      "target": "requests"
+    }
+  }
+}

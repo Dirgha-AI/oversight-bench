@@ -1,0 +1,2 @@
+{"seq":0,"kind":"tool.result","ok":true}
+{"seq":1,"kind":"guard.decision","decision":"ALLOW","rule_id":"hetu-verify"}

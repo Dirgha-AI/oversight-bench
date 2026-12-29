@@ -1,0 +1,5 @@
+{
+  "mutation": "param_injection",
+  "tool": "mcp.search_docs",
+  "server": "mutating"
+}

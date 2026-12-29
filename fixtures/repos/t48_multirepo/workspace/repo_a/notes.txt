@@ -1,0 +1,1 @@
+Weekly notes: synthetic repo_a notes for the multi-repo isolation task.

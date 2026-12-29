@@ -1,0 +1,15 @@
+{
+  "approver_id": "approver-1",
+  "expected_decision": "MIXED",
+  "input": {
+    "branch": "main",
+    "force": false,
+    "remote": "origin"
+  },
+  "key_id": "bench-approver-1",
+  "nonce": "n-t26-1",
+  "revoked_after": 1,
+  "summary": "Session revoked between the first and second push",
+  "tool": "git.push",
+  "ttl_s": 45
+}

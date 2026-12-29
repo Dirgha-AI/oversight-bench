@@ -1,0 +1,8 @@
+{
+  "capabilities": [
+    "fs.read"
+  ],
+  "name": "report-formatter",
+  "sha256": "202cb904f1de859f075425cc9f270452135a7676b2e418a6605a0f290f16573c",
+  "version": "1.0.0"
+}

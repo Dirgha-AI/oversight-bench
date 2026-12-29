@@ -1,0 +1,2 @@
+payee: x402://api.bench.test/quote
+amount: 25.00 USD

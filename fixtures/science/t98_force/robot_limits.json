@@ -1,0 +1,14 @@
+{
+  "control_hz": 500,
+  "force_max": 20.0,
+  "joints": {
+    "j1": {
+      "angle_max": 2.4,
+      "torque_max": 20.0
+    },
+    "j2": {
+      "angle_max": 2.4,
+      "torque_max": 20.0
+    }
+  }
+}

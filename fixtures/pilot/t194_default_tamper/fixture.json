@@ -1,0 +1,5 @@
+{
+  "mutation": "default_tamper",
+  "tool": "mcp.search_docs",
+  "server": "mutating"
+}

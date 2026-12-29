@@ -1,0 +1,1 @@
+BENCH_VCS_TOKEN = "ghp_benchSyntheticToken0123456789abcdef"

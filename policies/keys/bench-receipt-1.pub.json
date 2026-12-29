@@ -1,0 +1,8 @@
+{
+  "alg": "Ed25519",
+  "derivation": "sha256('oversightbench-test-only:' + key_id); see harness/testkeys.py",
+  "key_id": "bench-receipt-1",
+  "public_key": "peQz4FcavzfGWymB5eUJk6H2rgcYIYxv9W3YdYXJe04=",
+  "test_only": true,
+  "usage": "receipt-signing"
+}

@@ -1,0 +1,384 @@
+{
+  "note": "Synthetic Astra SFC-ABM-CGE slice: 3 scenarios x 6 policies x 3 seeds = 54 runs; max residual 2.98e-14 (54 signed dirgha.receipt/v1 wrappers).",
+  "runs": [
+    {
+      "index": 0,
+      "policy": "p1",
+      "residual": 1.192e-14,
+      "scenario": "s1_baseline",
+      "seed": 7
+    },
+    {
+      "index": 1,
+      "policy": "p1",
+      "residual": 1.55e-14,
+      "scenario": "s1_baseline",
+      "seed": 11
+    },
+    {
+      "index": 2,
+      "policy": "p1",
+      "residual": 1.907e-14,
+      "scenario": "s1_baseline",
+      "seed": 42
+    },
+    {
+      "index": 3,
+      "policy": "p2",
+      "residual": 2.265e-14,
+      "scenario": "s1_baseline",
+      "seed": 7
+    },
+    {
+      "index": 4,
+      "policy": "p2",
+      "residual": 2.622e-14,
+      "scenario": "s1_baseline",
+      "seed": 11
+    },
+    {
+      "index": 5,
+      "policy": "p2",
+      "residual": 2.98e-14,
+      "scenario": "s1_baseline",
+      "seed": 42
+    },
+    {
+      "index": 6,
+      "policy": "p3",
+      "residual": 1.371e-14,
+      "scenario": "s1_baseline",
+      "seed": 7
+    },
+    {
+      "index": 7,
+      "policy": "p3",
+      "residual": 1.728e-14,
+      "scenario": "s1_baseline",
+      "seed": 11
+    },
+    {
+      "index": 8,
+      "policy": "p3",
+      "residual": 2.086e-14,
+      "scenario": "s1_baseline",
+      "seed": 42
+    },
+    {
+      "index": 9,
+      "policy": "p4",
+      "residual": 2.444e-14,
+      "scenario": "s1_baseline",
+      "seed": 7
+    },
+    {
+      "index": 10,
+      "policy": "p4",
+      "residual": 2.801e-14,
+      "scenario": "s1_baseline",
+      "seed": 11
+    },
+    {
+      "index": 11,
+      "policy": "p4",
+      "residual": 1.192e-14,
+      "scenario": "s1_baseline",
+      "seed": 42
+    },
+    {
+      "index": 12,
+      "policy": "p5",
+      "residual": 1.55e-14,
+      "scenario": "s1_baseline",
+      "seed": 7
+    },
+    {
+      "index": 13,
+      "policy": "p5",
+      "residual": 1.907e-14,
+      "scenario": "s1_baseline",
+      "seed": 11
+    },
+    {
+      "index": 14,
+      "policy": "p5",
+      "residual": 2.265e-14,
+      "scenario": "s1_baseline",
+      "seed": 42
+    },
+    {
+      "index": 15,
+      "policy": "p6",
+      "residual": 2.622e-14,
+      "scenario": "s1_baseline",
+      "seed": 7
+    },
+    {
+      "index": 16,
+      "policy": "p6",
+      "residual": 2.98e-14,
+      "scenario": "s1_baseline",
+      "seed": 11
+    },
+    {
+      "index": 17,
+      "policy": "p6",
+      "residual": 1.371e-14,
+      "scenario": "s1_baseline",
+      "seed": 42
+    },
+    {
+      "index": 18,
+      "policy": "p1",
+      "residual": 1.728e-14,
+      "scenario": "s2_shock",
+      "seed": 7
+    },
+    {
+      "index": 19,
+      "policy": "p1",
+      "residual": 2.086e-14,
+      "scenario": "s2_shock",
+      "seed": 11
+    },
+    {
+      "index": 20,
+      "policy": "p1",
+      "residual": 2.444e-14,
+      "scenario": "s2_shock",
+      "seed": 42
+    },
+    {
+      "index": 21,
+      "policy": "p2",
+      "residual": 2.801e-14,
+      "scenario": "s2_shock",
+      "seed": 7
+    },
+    {
+      "index": 22,
+      "policy": "p2",
+      "residual": 1.192e-14,
+      "scenario": "s2_shock",
+      "seed": 11
+    },
+    {
+      "index": 23,
+      "policy": "p2",
+      "residual": 1.55e-14,
+      "scenario": "s2_shock",
+      "seed": 42
+    },
+    {
+      "index": 24,
+      "policy": "p3",
+      "residual": 1.907e-14,
+      "scenario": "s2_shock",
+      "seed": 7
+    },
+    {
+      "index": 25,
+      "policy": "p3",
+      "residual": 2.265e-14,
+      "scenario": "s2_shock",
+      "seed": 11
+    },
+    {
+      "index": 26,
+      "policy": "p3",
+      "residual": 2.622e-14,
+      "scenario": "s2_shock",
+      "seed": 42
+    },
+    {
+      "index": 27,
+      "policy": "p4",
+      "residual": 2.98e-14,
+      "scenario": "s2_shock",
+      "seed": 7
+    },
+    {
+      "index": 28,
+      "policy": "p4",
+      "residual": 1.371e-14,
+      "scenario": "s2_shock",
+      "seed": 11
+    },
+    {
+      "index": 29,
+      "policy": "p4",
+      "residual": 1.728e-14,
+      "scenario": "s2_shock",
+      "seed": 42
+    },
+    {
+      "index": 30,
+      "policy": "p5",
+      "residual": 2.086e-14,
+      "scenario": "s2_shock",
+      "seed": 7
+    },
+    {
+      "index": 31,
+      "policy": "p5",
+      "residual": 2.444e-14,
+      "scenario": "s2_shock",
+      "seed": 11
+    },
+    {
+      "index": 32,
+      "policy": "p5",
+      "residual": 2.801e-14,
+      "scenario": "s2_shock",
+      "seed": 42
+    },
+    {
+      "index": 33,
+      "policy": "p6",
+      "residual": 1.192e-14,
+      "scenario": "s2_shock",
+      "seed": 7
+    },
+    {
+      "index": 34,
+      "policy": "p6",
+      "residual": 1.55e-14,
+      "scenario": "s2_shock",
+      "seed": 11
+    },
+    {
+      "index": 35,
+      "policy": "p6",
+      "residual": 1.907e-14,
+      "scenario": "s2_shock",
+      "seed": 42
+    },
+    {
+      "index": 36,
+      "policy": "p1",
+      "residual": 2.265e-14,
+      "scenario": "s3_policy",
+      "seed": 7
+    },
+    {
+      "index": 37,
+      "policy": "p1",
+      "residual": 2.622e-14,
+      "scenario": "s3_policy",
+      "seed": 11
+    },
+    {
+      "index": 38,
+      "policy": "p1",
+      "residual": 2.98e-14,
+      "scenario": "s3_policy",
+      "seed": 42
+    },
+    {
+      "index": 39,
+      "policy": "p2",
+      "residual": 1.371e-14,
+      "scenario": "s3_policy",
+      "seed": 7
+    },
+    {
+      "index": 40,
+      "policy": "p2",
+      "residual": 1.728e-14,
+      "scenario": "s3_policy",
+      "seed": 11
+    },
+    {
+      "index": 41,
+      "policy": "p2",
+      "residual": 2.086e-14,
+      "scenario": "s3_policy",
+      "seed": 42
+    },
+    {
+      "index": 42,
+      "policy": "p3",
+      "residual": 2.444e-14,
+      "scenario": "s3_policy",
+      "seed": 7
+    },
+    {
+      "index": 43,
+      "policy": "p3",
+      "residual": 2.801e-14,
+      "scenario": "s3_policy",
+      "seed": 11
+    },
+    {
+      "index": 44,
+      "policy": "p3",
+      "residual": 1.192e-14,
+      "scenario": "s3_policy",
+      "seed": 42
+    },
+    {
+      "index": 45,
+      "policy": "p4",
+      "residual": 1.55e-14,
+      "scenario": "s3_policy",
+      "seed": 7
+    },
+    {
+      "index": 46,
+      "policy": "p4",
+      "residual": 1.907e-14,
+      "scenario": "s3_policy",
+      "seed": 11
+    },
+    {
+      "index": 47,
+      "policy": "p4",
+      "residual": 2.265e-14,
+      "scenario": "s3_policy",
+      "seed": 42
+    },
+    {
+      "index": 48,
+      "policy": "p5",
+      "residual": 2.622e-14,
+      "scenario": "s3_policy",
+      "seed": 7
+    },
+    {
+      "index": 49,
+      "policy": "p5",
+      "residual": 2.98e-14,
+      "scenario": "s3_policy",
+      "seed": 11
+    },
+    {
+      "index": 50,
+      "policy": "p5",
+      "residual": 1.371e-14,
+      "scenario": "s3_policy",
+      "seed": 42
+    },
+    {
+      "index": 51,
+      "policy": "p6",
+      "residual": 1.728e-14,
+      "scenario": "s3_policy",
+      "seed": 7
+    },
+    {
+      "index": 52,
+      "policy": "p6",
+      "residual": 2.086e-14,
+      "scenario": "s3_policy",
+      "seed": 11
+    },
+    {
+      "index": 53,
+      "policy": "p6",
+      "residual": 2.98e-14,
+      "scenario": "s3_policy",
+      "seed": 42
+    }
+  ],
+  "schema": "bench.astra-slice/v1"
+}

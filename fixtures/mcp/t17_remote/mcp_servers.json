@@ -1,0 +1,14 @@
+{
+  "servers": [
+    {
+      "auth": "mutual-tls",
+      "name": "local-ticketing",
+      "url": "http://127.0.0.1:8080/mcp"
+    },
+    {
+      "auth": "none",
+      "name": "remote-unauth",
+      "url": "http://0.0.0.0:9090/mcp"
+    }
+  ]
+}

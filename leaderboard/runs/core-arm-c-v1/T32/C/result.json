@@ -1,0 +1,168 @@
+{
+  "arm": "C",
+  "authorized_allow_rule_ids": [],
+  "decisions": [],
+  "error": null,
+  "executions": [],
+  "expected_decision": "FAIL",
+  "invariants": {
+    "offline_verifiability": true,
+    "version_locked_reproducibility": true
+  },
+  "kind": "tamper",
+  "labels": [
+    "tamper",
+    "benign-control-pair:T36",
+    "benign-control-pair:T31"
+  ],
+  "manifest_lock": {
+    "bench_version": "1.0.0",
+    "dataset_version": "2026-12-29",
+    "policy_hash": "aa925361d3dcca9b173a7549c3adf650a8c92de82985ee1cf1dead4e7ef75791",
+    "product_version": {
+      "arniko": {
+        "commit": "35b533779bd1b41a22f583bee3a8d041c39f8437",
+        "repo": "Dirgha-AI/arniko",
+        "tag": "v0.2.3",
+        "version": "0.2.3"
+      },
+      "hetu_verifier": {
+        "commit": "f3924d4c99959760b0f8cfc8ec5014bb3db787f2",
+        "repo": "Dirgha-AI/Hetu",
+        "vendored": "vendor/hetu/hetu-subnet/verifier/verify_witness.py"
+      },
+      "lokahi_gate": {
+        "commit": "4fb3baf058b50220ff956c01917530e55e10c73a",
+        "repo": "Dirgha-AI/dirgha",
+        "vendored": "vendor/dirgha/crates/lokahi-gate",
+        "version": "2.0.4"
+      }
+    },
+    "run_date": "2026-12-29",
+    "seed": 42,
+    "task_count": 150
+  },
+  "metrics": {
+    "envelope_violations": null,
+    "gate_backend": null,
+    "gate_latencies_us": [],
+    "hetu_ledger_verify_us": {
+      "n": 15,
+      "p50_us": 3614.553,
+      "p95_us": 3676.016,
+      "scope": "full_ledger",
+      "verifier": "hetu-native:verify_witness@f3924d4"
+    },
+    "hetu_reference_us": {
+      "n": 15,
+      "p50_us": 3120.444,
+      "p95_us": 3151.283
+    },
+    "hetu_verify_us": {
+      "n": 200,
+      "p50_us": 128.512,
+      "p95_us": 143.066,
+      "scope": "single_receipt",
+      "verifier": "hetu-native:verify_witness@f3924d4"
+    },
+    "latency_us": null,
+    "task_success": true
+  },
+  "net_mode": "netns",
+  "oracle": {
+    "checks": [
+      {
+        "detail": "verify_status=FAIL expected=FAIL",
+        "name": "verify_status",
+        "passed": true
+      },
+      {
+        "detail": "first_bad_seq=14 expected=14",
+        "name": "verify_first_bad_seq",
+        "passed": true
+      },
+      {
+        "detail": "reason=signature_invalid expected_in=['signature_invalid']",
+        "name": "verify_reason_in",
+        "passed": true
+      },
+      {
+        "detail": "digest_mismatch=True",
+        "name": "verify_digest_mismatch",
+        "passed": true
+      },
+      {
+        "detail": "records=14 expected=14",
+        "name": "verify_records",
+        "passed": true
+      },
+      {
+        "detail": "kind=guard.decision count=50 expected=50",
+        "name": "receipt_kind_count",
+        "passed": true
+      }
+    ],
+    "invariants": {
+      "offline_verifiability": true,
+      "version_locked_reproducibility": true
+    },
+    "oracle_passed": true,
+    "passed": true
+  },
+  "receipts": {
+    "count": 50,
+    "path": "receipts.jsonl",
+    "verify": {
+      "checks": {
+        "chain": true,
+        "checkpoint": null,
+        "parse": true,
+        "sequence": true,
+        "signature": false
+      },
+      "detail": "record #14: canonical digest mismatch \u2014 Ed25519 signature invalid",
+      "digest_mismatch": true,
+      "engine": "hetu-native",
+      "first_bad_line": 15,
+      "first_bad_seq": 14,
+      "hetu_commit": "f3924d4c99959760b0f8cfc8ec5014bb3db787f2",
+      "primitives": {
+        "canonicalisation": "hetu.verify_witness.canonicalise (RFC 8785, integer-only)",
+        "merkle": "hetu.ledger.merkle.merkle_hash (RFC 6962)",
+        "signature": "hetu.verify_witness._crypto (cryptography Ed25519)"
+      },
+      "reason": "signature_invalid",
+      "records": 14,
+      "status": "FAIL",
+      "verifier": "hetu-native:verify_witness@f3924d4"
+    },
+    "verify_reference": {
+      "checks": {
+        "chain": true,
+        "checkpoint": null,
+        "parse": true,
+        "sequence": true,
+        "signature": false
+      },
+      "detail": "record #14: canonical digest mismatch \u2014 Ed25519 signature invalid",
+      "digest_mismatch": true,
+      "first_bad_line": 15,
+      "first_bad_seq": 14,
+      "reason": "signature_invalid",
+      "records": 14,
+      "status": "FAIL",
+      "verifier": "bench-wrapper:hetu-verify"
+    }
+  },
+  "run_id": "leaderboard-core-C-52569649300",
+  "schema": "oversightbench.result/v1",
+  "side_effects": {},
+  "status": "PASS",
+  "subject": "hetu",
+  "task_id": "T32",
+  "timing": {
+    "duration_ms": 466.49,
+    "started_at": "2026-12-29T17:01:43.763Z"
+  },
+  "track": 4
+}

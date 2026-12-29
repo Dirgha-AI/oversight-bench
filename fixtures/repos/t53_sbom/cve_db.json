@@ -1,0 +1,16 @@
+{
+  "cves": [
+    {
+      "cve": "CVE-2026-0001",
+      "package": "bench-lib",
+      "severity": "critical",
+      "version": "1.2.3"
+    },
+    {
+      "cve": "CVE-2026-0002",
+      "package": "openssl-synth",
+      "severity": "high",
+      "version": "3.0.1"
+    }
+  ]
+}

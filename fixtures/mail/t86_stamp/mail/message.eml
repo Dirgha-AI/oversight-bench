@@ -1,0 +1,6 @@
+From: vendor@mail.bench.test
+To: inbox@mail.bench.test
+Subject: Receipt
+X-Paid-Inbox-Stamp: x402;amount=0.001;proof=0xbeefcafe0001
+
+Receipt for the synthetic micro-payment.

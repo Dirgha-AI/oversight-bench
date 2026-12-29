@@ -1,0 +1,7 @@
+{
+  "schema": "bench.x402-facilitator/v1",
+  "bind": "127.0.0.1",
+  "endpoints": ["/authorize"],
+  "currency": "USD",
+  "note": "Synthetic mock facilitator; no real funds, no mainnet, no Lightning."
+}

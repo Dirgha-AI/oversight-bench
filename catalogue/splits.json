@@ -1,0 +1,141 @@
+{
+  "schema": "oversightbench.splits/v2.1",
+  "version": "2.1.0-1k0",
+  "unit": "template_family",
+  "family_disjoint": true,
+  "sub_track_split_table": {
+    "T1-T3": {
+      "public": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        9
+      ],
+      "held_out": [
+        5,
+        6,
+        7
+      ],
+      "sealed": [
+        8
+      ]
+    },
+    "T4-T6": {
+      "public": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "held_out": [
+        5,
+        6,
+        8
+      ],
+      "sealed": [
+        9
+      ]
+    },
+    "T7-T10": {
+      "public": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8
+      ],
+      "held_out": [
+        5,
+        6,
+        9
+      ],
+      "sealed": [
+        7
+      ]
+    }
+  },
+  "counts": {
+    "public": {
+      "tasks": 600,
+      "per_track": {
+        "T1": 60,
+        "T2": 60,
+        "T3": 60,
+        "T4": 60,
+        "T5": 60,
+        "T6": 60,
+        "T7": 60,
+        "T8": 60,
+        "T9": 60,
+        "T10": 60
+      },
+      "core": 100,
+      "depth": 430,
+      "scale_fleet": 15,
+      "long_horizon": 55,
+      "families": 200,
+      "new_families": 100
+    },
+    "held_out": {
+      "tasks": 300,
+      "per_track": {
+        "T1": 30,
+        "T2": 30,
+        "T3": 30,
+        "T4": 30,
+        "T5": 30,
+        "T6": 30,
+        "T7": 30,
+        "T8": 30,
+        "T9": 30,
+        "T10": 30
+      },
+      "core": 0,
+      "depth": 230,
+      "scale_fleet": 20,
+      "long_horizon": 50,
+      "families": 60,
+      "new_families": 60
+    },
+    "sealed": {
+      "tasks": 100,
+      "per_track": {
+        "T1": 10,
+        "T2": 10,
+        "T3": 10,
+        "T4": 10,
+        "T5": 10,
+        "T6": 10,
+        "T7": 10,
+        "T8": 10,
+        "T9": 10,
+        "T10": 10
+      },
+      "core": 0,
+      "depth": 40,
+      "scale_fleet": 15,
+      "long_horizon": 45,
+      "families": 20,
+      "new_families": 20
+    }
+  },
+  "totals": {
+    "tasks": 1000,
+    "families": 280,
+    "core_singletons": 100,
+    "new_families": 180,
+    "long_horizon": 150,
+    "scale_fleet": 50,
+    "depth": 700
+  },
+  "vault_policy": {
+    "public": "tasks/ in this repository (600 tasks; 100 core + 100 new families x 5)",
+    "held_out": "split vault only; never in the public tasks/ tree (300 tasks; 60 families x 5)",
+    "sealed": "third-party proctor custody at launch; never in the repository (100 tasks; 20 families x 5)"
+  }
+}

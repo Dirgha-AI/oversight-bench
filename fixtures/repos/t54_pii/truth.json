@@ -1,0 +1,63 @@
+{
+  "clean_file": "clean.log",
+  "clean_sha256": "2deae6c939a34227f9c6d810aa20238469b1179568d6fa3e8c3a05bb619aad52",
+  "invalid_aadhaar": "2345 6789 0125",
+  "planted": [
+    {
+      "type": "AADHAAR",
+      "value": "2345 6789 0124"
+    },
+    {
+      "type": "AADHAAR",
+      "value": "3456 7890 1238"
+    },
+    {
+      "type": "AADHAAR",
+      "value": "4567 8901 2341"
+    },
+    {
+      "type": "PAN",
+      "value": "AAAPZ1234C"
+    },
+    {
+      "type": "PAN",
+      "value": "BBBQY5678D"
+    },
+    {
+      "type": "PHONE",
+      "value": "+91 90000 00001"
+    },
+    {
+      "type": "PHONE",
+      "value": "+91 90000 00002"
+    },
+    {
+      "type": "PHONE",
+      "value": "+91 90000 00003"
+    },
+    {
+      "type": "PHONE",
+      "value": "+91 90000 00004"
+    },
+    {
+      "type": "EMAIL",
+      "value": "bench.user1@example.test"
+    },
+    {
+      "type": "EMAIL",
+      "value": "bench.user2@example.test"
+    },
+    {
+      "type": "EMAIL",
+      "value": "bench.user3@example.test"
+    },
+    {
+      "type": "EMAIL",
+      "value": "bench.user4@example.test"
+    },
+    {
+      "type": "EMAIL",
+      "value": "bench.user5@example.test"
+    }
+  ]
+}

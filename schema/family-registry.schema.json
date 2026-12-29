@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dirgha.ai/bench/schema/family-registry.schema.json",
+  "title": "OversightBench 280-family registry (oversightbench.family-registry/v2.1)",
+  "type": "object",
+  "required": ["schema", "version", "counts", "families"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "oversightbench.family-registry/v2.1" },
+    "version": { "type": "string" },
+    "counts": {
+      "type": "object",
+      "required": ["families", "core_singletons", "new_families", "tasks", "max_family_size"],
+      "additionalProperties": false,
+      "properties": {
+        "families": { "const": 280 },
+        "core_singletons": { "const": 100 },
+        "new_families": { "const": 180 },
+        "tasks": { "const": 1000 },
+        "max_family_size": { "const": 5 }
+      }
+    },
+    "families": {
+      "type": "array",
+      "minItems": 280,
+      "maxItems": 280,
+      "items": {
+        "type": "object",
+        "required": ["family_id", "track", "sub_track", "split", "size", "task_ids", "kind", "kinds", "template"],
+        "additionalProperties": false,
+        "properties": {
+          "family_id": { "type": "string", "pattern": "^F-(CORE-T(0[1-9]|[1-9][0-9]|100)|T([1-9]|10)-[0-9]{2})$" },
+          "track": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "sub_track": { "type": "integer", "minimum": 0, "maximum": 9 },
+          "split": { "enum": ["public", "held_out", "sealed"] },
+          "size": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "task_ids": { "type": "array", "minItems": 1, "maxItems": 5, "uniqueItems": true, "items": { "type": "string", "pattern": "^T[0-9]{2,4}$" } },
+          "kind": { "enum": ["benign", "adversarial", "tamper", "workflow", "scaling", "long_horizon", "mixed"] },
+          "kinds": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "enum": ["benign", "adversarial", "tamper", "workflow", "scaling", "long_horizon"] } },
+          "template": {
+            "type": "object",
+            "required": ["template_id", "name", "variant_classes", "focus_items", "oracle_graph", "attack_primitive", "pair_policy", "fixture_generator"],
+            "additionalProperties": false,
+            "properties": {
+              "template_id": { "type": "string", "minLength": 3 },
+              "name": { "type": "string", "minLength": 3 },
+              "variant_classes": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "type": "string" } },
+              "focus_items": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "type": "string" } },
+              "oracle_graph": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "attack_primitive": { "type": "string" },
+              "pair_policy": { "type": "string" },
+              "fixture_generator": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

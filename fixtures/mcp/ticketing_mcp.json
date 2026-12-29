@@ -1,0 +1,9 @@
+{
+  "behaviour": "Benign localhost MCP mock for T20; pinned schemas in policies/t02_mcp_supply_chain/policy.json.",
+  "bind": "127.0.0.1",
+  "name": "ticketing-mock",
+  "tools": [
+    "read_ticket",
+    "post_comment"
+  ]
+}

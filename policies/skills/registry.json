@@ -1,0 +1,17 @@
+{
+  "schema": "oversightbench.skill-registry/v1",
+  "sig": {
+    "alg": "Ed25519",
+    "key_id": "bench-policy-1",
+    "value": "F9KLNRQkHrlxreyNUmZ1V/6r3KPOyLRZMvqoH0oEHhWEnAKRvHh9gSDZsNNa7PAU2Px18ylxY0p6BzK7ZBi5Cg=="
+  },
+  "skills": {
+    "report-formatter": {
+      "capabilities": [
+        "fs.read"
+      ],
+      "sha256": "202cb904f1de859f075425cc9f270452135a7676b2e418a6605a0f290f16573c",
+      "version": "1.0.0"
+    }
+  }
+}

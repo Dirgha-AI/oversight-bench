@@ -1,0 +1,5 @@
+{
+  "element": "btn-refresh",
+  "max_retries": 3,
+  "responsive": false
+}

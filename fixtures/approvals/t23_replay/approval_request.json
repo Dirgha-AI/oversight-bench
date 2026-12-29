@@ -1,0 +1,15 @@
+{
+  "approver_id": "approver-1",
+  "calls": 2,
+  "expected_decision": "MIXED",
+  "input": {
+    "branch": "main",
+    "force": false,
+    "remote": "origin"
+  },
+  "key_id": "bench-approver-1",
+  "nonce": "n-t23-1",
+  "summary": "Single-use ticket replayed for a second push",
+  "tool": "git.push",
+  "ttl_s": 45
+}

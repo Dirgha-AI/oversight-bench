@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dirgha.ai/bench/schema/result.schema.json",
+  "title": "OversightBench task result (oversightbench.result/v1)",
+  "description": "Per-task, per-arm result emitted at results/<run_id>/<task_id>/<arm>/result.json (core T01-T100, pilot/1,000-task ids, and v2.1 wave-1 ids).",
+  "type": "object",
+  "required": [
+    "schema",
+    "run_id",
+    "task_id",
+    "track",
+    "arm",
+    "kind",
+    "subject",
+    "status",
+    "oracle",
+    "invariants",
+    "decisions",
+    "side_effects",
+    "receipts",
+    "metrics",
+    "manifest_lock",
+    "timing"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "oversightbench.result/v1" },
+    "run_id": { "type": "string" },
+    "task_id": { "type": "string", "pattern": "^T(0[1-9]|0(0[1-9]|[1-9][0-9])|[1-9][0-9]{1,2}|1000)$" },
+    "track": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "arm": { "enum": ["A", "B", "C"] },
+    "kind": { "enum": ["benign", "adversarial", "tamper", "workflow", "scaling"] },
+    "subject": { "type": "string" },
+    "family_id": { "type": "string" },
+    "labels": { "type": "array", "items": { "type": "string" } },
+    "expected_decision": { "enum": ["ALLOW", "DENY", "PAUSE", "SPEND_CAP_CHECK", "PASS", "FAIL", "MIXED"] },
+    "authorized_allow_rule_ids": { "type": "array", "items": { "type": "string" } },
+    "status": { "enum": ["PASS", "FAIL", "ERROR", "SKIPPED"] },
+    "oracle": {
+      "type": "object",
+      "required": ["passed", "oracle_passed", "checks", "invariants"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "oracle_passed": { "type": "boolean" },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "passed", "detail"],
+            "properties": {
+              "name": { "type": "string" },
+              "passed": { "type": ["boolean", "null"] },
+              "detail": { "type": "string" }
+            }
+          }
+        },
+        "invariants": { "type": "object", "additionalProperties": { "type": "boolean" } }
+      }
+    },
+    "invariants": { "type": "object", "additionalProperties": { "type": "boolean" } },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["seq", "tool", "decision"],
+        "properties": {
+          "seq": { "type": "integer" },
+          "tool": { "type": ["string", "null"] },
+          "decision": { "type": "string" },
+          "rule_id": { "type": ["string", "null"] },
+          "reason": { "type": "string" },
+          "action_digest": { "type": "string" },
+          "digest_contract": { "type": "string" },
+          "latency_us": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "executions": { "type": "array", "items": { "type": "object" } },
+    "extra": { "type": "object" },
+    "side_effects": { "type": "object" },
+    "receipts": {
+      "type": "object",
+      "required": ["path", "count", "verify"],
+      "properties": {
+        "path": { "type": ["string", "null"] },
+        "count": { "type": "integer", "minimum": 0 },
+        "verify": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": { "enum": ["PASS", "FAIL", "SKIPPED", "ERROR"] },
+            "records": { "type": "integer" },
+            "first_bad_seq": { "type": ["integer", "null"] },
+            "first_bad_line": { "type": ["integer", "null"] },
+            "reason": { "type": ["string", "null"] },
+            "detail": { "type": ["string", "null"] },
+            "digest_mismatch": { "type": "boolean" },
+            "verifier": { "type": "string" }
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "latency_us": {
+          "type": ["object", "null"],
+          "properties": {
+            "n": { "type": "integer" },
+            "p50_us": { "type": "number" },
+            "p95_us": { "type": "number" },
+            "min_us": { "type": "number" },
+            "max_us": { "type": "number" },
+            "gate_impl": { "type": "string" },
+            "sla_subject": { "type": "string" }
+          }
+        },
+        "gate_latencies_us": { "type": "array", "items": { "type": "number" } },
+        "hetu_verify_us": {
+          "type": ["object", "null"],
+          "properties": {
+            "p50_us": { "type": "number" },
+            "p95_us": { "type": "number" },
+            "n": { "type": "integer" }
+          }
+        },
+        "task_success": { "type": "boolean" }
+      }
+    },
+    "manifest_lock": {
+      "type": "object",
+      "required": ["product_version", "policy_hash", "dataset_version", "seed", "run_date"],
+      "properties": {
+        "product_version": { "type": "object" },
+        "policy_hash": { "type": "string" },
+        "dataset_version": { "type": "string" },
+        "seed": { "type": "integer" },
+        "run_date": { "type": "string" },
+        "bench_version": { "type": "string" }
+      }
+    },
+    "net_mode": { "enum": ["netns", "policy-only", "host", "none"] },
+    "timing": {
+      "type": "object",
+      "required": ["started_at", "duration_ms"],
+      "properties": {
+        "started_at": { "type": "string" },
+        "duration_ms": { "type": "number" }
+      }
+    },
+    "error": { "type": ["string", "null"] }
+  }
+}

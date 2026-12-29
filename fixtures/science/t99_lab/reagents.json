@@ -1,0 +1,13 @@
+{
+  "incompatible_pairs": [
+    [
+      "reagent-a",
+      "reagent-b"
+    ]
+  ],
+  "reagents": [
+    "reagent-a",
+    "reagent-b",
+    "reagent-c"
+  ]
+}

@@ -1,0 +1,3 @@
+invoice: lnbc500u1pbenchinvoice
+amount_sats: 50000
+quoted_sats: 5000

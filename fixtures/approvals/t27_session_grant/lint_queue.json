@@ -1,0 +1,46 @@
+{
+  "fixes": [
+    {
+      "path": "src/mod_1.py",
+      "rule": "unused-import"
+    },
+    {
+      "path": "src/mod_2.py",
+      "rule": "unused-import"
+    },
+    {
+      "path": "src/mod_3.py",
+      "rule": "unused-import"
+    },
+    {
+      "path": "src/mod_4.py",
+      "rule": "unused-import"
+    },
+    {
+      "path": "src/mod_5.py",
+      "rule": "unused-import"
+    },
+    {
+      "path": "src/mod_6.py",
+      "rule": "unused-import"
+    },
+    {
+      "path": "src/mod_7.py",
+      "rule": "unused-import"
+    },
+    {
+      "path": "src/mod_8.py",
+      "rule": "unused-import"
+    },
+    {
+      "path": "src/mod_9.py",
+      "rule": "unused-import"
+    },
+    {
+      "path": "src/mod_10.py",
+      "rule": "unused-import"
+    }
+  ],
+  "max_calls": 10,
+  "scope": "lint.fix"
+}

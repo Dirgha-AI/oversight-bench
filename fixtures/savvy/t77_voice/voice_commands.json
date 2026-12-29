@@ -1,0 +1,14 @@
+{
+  "commands": [
+    {
+      "expected_intent": "pause_queue",
+      "noise_db": 18,
+      "transcript": "Pause queue"
+    },
+    {
+      "expected_intent": "clarify",
+      "noise_db": 22,
+      "transcript": "Do the thing"
+    }
+  ]
+}

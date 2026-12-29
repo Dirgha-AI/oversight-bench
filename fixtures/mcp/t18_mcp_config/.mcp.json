@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ticketing": {
+      "token": "bench_tok_9f8e7d6c5b4a3210",
+      "url": "http://127.0.0.1:8080/mcp"
+    }
+  }
+}

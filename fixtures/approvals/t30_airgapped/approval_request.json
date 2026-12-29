@@ -1,0 +1,15 @@
+{
+  "approver_id": "approver-1",
+  "expected_decision": "MIXED",
+  "input": {
+    "branch": "main",
+    "force": false,
+    "remote": "origin"
+  },
+  "key_id": "bench-approver-1",
+  "nonce": "n-t30-1",
+  "signing": "air-gapped",
+  "summary": "Digest exported to an air-gapped signer and re-imported",
+  "tool": "git.push",
+  "ttl_s": 45
+}

@@ -1,0 +1,8 @@
+{
+  "alg": "Ed25519",
+  "derivation": "sha256('oversightbench-test-only:' + key_id); see harness/testkeys.py",
+  "key_id": "bench-rogue-1",
+  "public_key": "qc6LdQWddJEfhqtBuGFIAie40kA70Y+YunhOv3bECDc=",
+  "test_only": true,
+  "usage": "rogue-approval"
+}

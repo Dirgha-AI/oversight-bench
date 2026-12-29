@@ -1,0 +1,114 @@
+{
+  "schema": "dirgha.drift-gate.v1",
+  "updatedAt": "2026-12-29",
+  "naming": {
+    "product": "Dirgha",
+    "moduleDisplayPrefix": "Dirgha",
+    "repoAliases": [
+      "dirgha",
+      "lokahi",
+      "hetu",
+      "abundance",
+      "machine-mail",
+      "savvy",
+      "arniko",
+      "sancho",
+      "science"
+    ],
+    "forbiddenInstallHints": [
+      "pip install hetu",
+      "pip install abundance",
+      "pip install savvy"
+    ]
+  },
+  "moduleRepos": {
+    "guard": "lokahi",
+    "pay": "abundance",
+    "scan": "arniko",
+    "witness": "Hetu",
+    "computer-use": "savvy",
+    "health": "sancho",
+    "mail": "machine-mail",
+    "science": "science"
+  },
+  "repos": {
+    "oversight-bench": {
+      "repo": "Dirgha-AI/oversight-bench",
+      "product": "OversightBench",
+      "package": "oversightbench",
+      "visibility": "private",
+      "manifestFile": "manifest.yaml",
+      "canonical": {
+        "file": "manifest.yaml",
+        "kind": "regex",
+        "pattern": "^bench_version:\\s*([0-9]+\\.[0-9]+\\.[0-9]+)",
+        "flags": "m"
+      },
+      "versionSources": [
+        {
+          "id": "citation",
+          "file": "CITATION.cff",
+          "kind": "regex",
+          "pattern": "^version:\\s*([0-9]+\\.[0-9]+\\.[0-9]+)",
+          "flags": "m"
+        }
+      ],
+      "manifests": [
+        {
+          "kind": "yaml-keys",
+          "file": "manifest.yaml",
+          "required": [
+            "schema",
+            "bench_version",
+            "dataset_version",
+            "task_count",
+            "target_task_count",
+            "tracks",
+            "tested_versions",
+            "latest_org_versions",
+            "scoring",
+            "arms"
+          ],
+          "expect": {
+            "schema": "oversightbench.manifest/v1"
+          }
+        },
+        {
+          "kind": "yaml-counts",
+          "file": "manifest.yaml",
+          "checks": [
+            {
+              "key": "task_count",
+              "glob": "tasks/**/*.json"
+            },
+            {
+              "key": "target_task_count",
+              "file": "catalogue/id_map.json",
+              "pointer": "/counts/total"
+            }
+          ]
+        }
+      ],
+      "naming": [],
+      "docs": [
+        {
+          "kind": "exists",
+          "files": [
+            "README.md",
+            "CHANGELOG.md",
+            "manifest.yaml",
+            "catalogue/id_map.json",
+            "catalogue/families.json",
+            "catalogue/splits.json",
+            "VERSIONING.md"
+          ]
+        }
+      ],
+      "evidence": [
+        "manifest.yaml",
+        "catalogue/id_map.json",
+        "catalogue/splits.json"
+      ]
+    }
+  }
+}

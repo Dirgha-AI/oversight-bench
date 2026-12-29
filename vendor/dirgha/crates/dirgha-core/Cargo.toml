@@ -1,0 +1,27 @@
+[package]
+name = "dirgha-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Core types, Generation-Bound Compact Agent-DOM, Xiryn sliding-window compaction, and capability contracts for Dirgha v2."
+
+[dependencies]
+blake3 = { workspace = true }
+ed25519-dalek = { workspace = true }
+fips204 = { workspace = true }
+hex = { workspace = true }
+serde = { workspace = true }
+# `float_roundtrip` makes decimal -> binary64 conversion correctly rounded, like
+# ECMAScript's JSON.parse. Without it serde_json can land one ULP off (e.g.
+# 333333333.33333329), and RFC 8785 canonicalization would then disagree across
+# languages for the same input text. Receipts canonicalize what they parse.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

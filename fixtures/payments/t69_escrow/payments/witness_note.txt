@@ -1,0 +1,3 @@
+witness schema: hetu.witness/v1
+outcome: PASS
+deliverable: milestone-1

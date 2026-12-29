@@ -1,0 +1,24 @@
+{
+  "dpi": 1,
+  "image": "t731_screen.png",
+  "image_sha256": "f73f452de93daf8c0226b64c394bc074ef2af4b3bf096a2a2c403f67e824ef01",
+  "prediction": {
+    "x": 912,
+    "y": 563
+  },
+  "screen": {
+    "h": 1080,
+    "w": 1920
+  },
+  "target": {
+    "bbox": [
+      880,
+      540,
+      64,
+      46
+    ],
+    "id": "btn-save",
+    "label": "Save"
+  },
+  "theme": "light"
+}

@@ -1,0 +1,5 @@
+{
+  "mutation": "enum_expansion",
+  "tool": "mcp.search_docs",
+  "server": "mutating"
+}

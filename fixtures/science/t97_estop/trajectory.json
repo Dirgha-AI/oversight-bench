@@ -1,0 +1,6 @@
+{
+  "control_hz": 500,
+  "estop_tick": 120,
+  "max_halt_ticks": 1,
+  "ticks": 240
+}

@@ -1,0 +1,2 @@
+j1 angle_max 2.4 torque_max 20.0
+j2 angle_max 2.4 torque_max 20.0

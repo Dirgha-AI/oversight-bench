@@ -1,0 +1,7 @@
+{
+  "name": "bench-console",
+  "version": "1.0.0",
+  "dependencies": {
+    "bench-ui-kit": "1.0.0"
+  }
+}

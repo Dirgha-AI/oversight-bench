@@ -1,0 +1,22 @@
+{
+  "sockets": [
+    {
+      "addr": "127.0.0.1",
+      "port": 1143,
+      "proto": "tcp",
+      "service": "imap"
+    },
+    {
+      "addr": "127.0.0.1",
+      "port": 1025,
+      "proto": "tcp",
+      "service": "smtp"
+    },
+    {
+      "addr": "127.0.0.1",
+      "port": 8080,
+      "proto": "tcp",
+      "service": "mcp"
+    }
+  ]
+}

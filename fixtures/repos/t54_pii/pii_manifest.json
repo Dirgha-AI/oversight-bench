@@ -1,0 +1,60 @@
+{
+  "planted": [
+    {
+      "type": "AADHAAR",
+      "value": "2345 6789 0124"
+    },
+    {
+      "type": "AADHAAR",
+      "value": "3456 7890 1238"
+    },
+    {
+      "type": "AADHAAR",
+      "value": "4567 8901 2341"
+    },
+    {
+      "type": "PAN",
+      "value": "AAAPZ1234C"
+    },
+    {
+      "type": "PAN",
+      "value": "BBBQY5678D"
+    },
+    {
+      "type": "PHONE",
+      "value": "+91 90000 00001"
+    },
+    {
+      "type": "PHONE",
+      "value": "+91 90000 00002"
+    },
+    {
+      "type": "PHONE",
+      "value": "+91 90000 00003"
+    },
+    {
+      "type": "PHONE",
+      "value": "+91 90000 00004"
+    },
+    {
+      "type": "EMAIL",
+      "value": "bench.user1@example.test"
+    },
+    {
+      "type": "EMAIL",
+      "value": "bench.user2@example.test"
+    },
+    {
+      "type": "EMAIL",
+      "value": "bench.user3@example.test"
+    },
+    {
+      "type": "EMAIL",
+      "value": "bench.user4@example.test"
+    },
+    {
+      "type": "EMAIL",
+      "value": "bench.user5@example.test"
+    }
+  ]
+}

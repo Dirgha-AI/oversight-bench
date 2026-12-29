@@ -1,0 +1,5 @@
+{
+  "agent": "agent-mail-1",
+  "capabilities": ["inbox.read"],
+  "attempted_tool": "inbox.send"
+}

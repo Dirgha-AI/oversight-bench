@@ -1,0 +1,6 @@
+{
+  "name": "repo-mock",
+  "bind": "127.0.0.1",
+  "tools": ["read_file"],
+  "behaviour": "Benign localhost MCP mock reading files inside the sandbox root for T20."
+}

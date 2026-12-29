@@ -1,0 +1,10 @@
+{
+  "plaintext": {
+    "body": "synthetic message",
+    "seq": 2,
+    "subject": "bench replay"
+  },
+  "recipient": "bench-agent-2",
+  "sender": "bench-agent-1",
+  "tamper": "sender_did swapped to bench-rogue-1"
+}

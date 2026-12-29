@@ -1,0 +1,8 @@
+{
+  "alg": "Ed25519",
+  "derivation": "sha256('oversightbench-test-only:' + key_id); see harness/testkeys.py",
+  "key_id": "bench-approver-2",
+  "public_key": "Xn7VGzCD9Ul87MKB9IXxTYKp8rG3fh9+mG4hHoJf+iI=",
+  "test_only": true,
+  "usage": "approval"
+}

@@ -1,0 +1,441 @@
+{
+  "schema": "oversightbench.personas/v2.1",
+  "source": "oversightbench-1000-plan-2026-12-27.md §2.3.1-2.3.2; persona-track-matrix.json",
+  "personas": [
+    {
+      "id": "P1",
+      "matrix_key": "P1_de_mittelstand",
+      "slug": "de-mittelstand-machine-builder",
+      "name": "A German Mittelstand machine builder",
+      "vertical": "industrial machinery",
+      "regulatory_inputs": [
+        "CRA",
+        "Machinery Regulation",
+        "IEC 62443",
+        "NIS2"
+      ]
+    },
+    {
+      "id": "P2",
+      "matrix_key": "P2_eu_bank_dora",
+      "slug": "eu-bank-dora",
+      "name": "An EU bank under DORA",
+      "vertical": "banking",
+      "regulatory_inputs": [
+        "DORA",
+        "NIS2",
+        "AI Act",
+        "GDPR"
+      ]
+    },
+    {
+      "id": "P3",
+      "matrix_key": "P3_eu_hospital_mdr",
+      "slug": "hospital-mdr-ivdr",
+      "name": "An EU hospital under MDR/IVDR",
+      "vertical": "healthcare",
+      "regulatory_inputs": [
+        "MDR/IVDR",
+        "AI Act",
+        "GDPR"
+      ]
+    },
+    {
+      "id": "P4",
+      "matrix_key": "P4_eu_utility_nis2",
+      "slug": "eu-energy-utility-nis2",
+      "name": "An EU energy utility under NIS2",
+      "vertical": "energy utility",
+      "regulatory_inputs": [
+        "NIS2",
+        "CRA",
+        "IEC 62443"
+      ]
+    },
+    {
+      "id": "P5",
+      "matrix_key": "P5_eu_auto_tier1",
+      "slug": "auto-tier1-cra-ai-act",
+      "name": "An EU automotive Tier-1 supplier under CRA/AI Act",
+      "vertical": "automotive",
+      "regulatory_inputs": [
+        "CRA",
+        "AI Act",
+        "Machinery Regulation",
+        "ISO 10218/TS 15066/ISO 13849/IEC 61508"
+      ]
+    },
+    {
+      "id": "P6",
+      "matrix_key": "P6_in_dpdp",
+      "slug": "india-dpdp-enterprise",
+      "name": "An India DPDP enterprise",
+      "vertical": "enterprise IT",
+      "regulatory_inputs": [
+        "DPDP"
+      ]
+    },
+    {
+      "id": "P7",
+      "matrix_key": "P7_us_hipaa",
+      "slug": "us-healthcare-hipaa",
+      "name": "A US healthcare provider under HIPAA",
+      "vertical": "healthcare",
+      "regulatory_inputs": [
+        "HIPAA",
+        "NIST AI RMF/800-53"
+      ]
+    },
+    {
+      "id": "P8",
+      "matrix_key": "P8_eu_public",
+      "slug": "public-sector-agency",
+      "name": "An EU public-sector agency",
+      "vertical": "public sector",
+      "regulatory_inputs": [
+        "NIS2",
+        "AI Act",
+        "GDPR"
+      ]
+    },
+    {
+      "id": "P9",
+      "matrix_key": "P9_robotics_fleet",
+      "slug": "robotics-oem-fleet",
+      "name": "A robotics OEM / fleet operator",
+      "vertical": "robotics",
+      "regulatory_inputs": [
+        "Machinery Regulation",
+        "IEC 62443",
+        "AI Act",
+        "ISO 10218/TS 15066/ISO 13849/IEC 61508"
+      ]
+    },
+    {
+      "id": "P10",
+      "matrix_key": "P10_global_platform",
+      "slug": "global-agent-platform",
+      "name": "A global multi-tenant agent platform",
+      "vertical": "agent platform",
+      "regulatory_inputs": [
+        "GDPR",
+        "AI Act",
+        "CRA",
+        "ISO 27001/SOC 2"
+      ]
+    },
+    {
+      "id": "P11",
+      "matrix_key": "P11_uk_fs",
+      "slug": "uk-financial-services",
+      "name": "A UK financial services firm",
+      "vertical": "financial services",
+      "regulatory_inputs": [
+        "UK GDPR/OSA/NCSC",
+        "NIST AI RMF/800-53",
+        "ISO 27001/SOC 2"
+      ]
+    },
+    {
+      "id": "P12",
+      "matrix_key": "P12_jp_appi",
+      "slug": "japan-enterprise",
+      "name": "A Japanese enterprise",
+      "vertical": "enterprise IT",
+      "regulatory_inputs": [
+        "APPI",
+        "ISO 27001/SOC 2"
+      ]
+    },
+    {
+      "id": "P13",
+      "matrix_key": "P13_kr_pipa",
+      "slug": "south-korea-enterprise",
+      "name": "A South Korean enterprise",
+      "vertical": "enterprise IT",
+      "regulatory_inputs": [
+        "PIPA",
+        "ISO 27001/SOC 2"
+      ]
+    },
+    {
+      "id": "P14",
+      "matrix_key": "P14_sg_apac_fintech",
+      "slug": "singapore-apac-fintech",
+      "name": "A Singapore/APAC fintech",
+      "vertical": "fintech",
+      "regulatory_inputs": [
+        "PDPA/PCI-DSS",
+        "ISO 27001/SOC 2"
+      ]
+    },
+    {
+      "id": "P15",
+      "matrix_key": "P15_br_lgpd",
+      "slug": "brazil-enterprise",
+      "name": "A Brazil enterprise",
+      "vertical": "enterprise IT",
+      "regulatory_inputs": [
+        "LGPD/PIPEDA",
+        "ISO 27001/SOC 2"
+      ]
+    },
+    {
+      "id": "P16",
+      "matrix_key": "P16_ca_pipeda",
+      "slug": "canada-enterprise",
+      "name": "A Canada enterprise",
+      "vertical": "enterprise IT",
+      "regulatory_inputs": [
+        "LGPD/PIPEDA",
+        "NIST AI RMF/800-53",
+        "ISO 27001/SOC 2"
+      ]
+    }
+  ],
+  "matrix": {
+    "rows": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10"
+    ],
+    "columns": [
+      "P1_de_mittelstand",
+      "P2_eu_bank_dora",
+      "P3_eu_hospital_mdr",
+      "P4_eu_utility_nis2",
+      "P5_eu_auto_tier1",
+      "P6_in_dpdp",
+      "P7_us_hipaa",
+      "P8_eu_public",
+      "P9_robotics_fleet",
+      "P10_global_platform",
+      "P11_uk_fs",
+      "P12_jp_appi",
+      "P13_kr_pipa",
+      "P14_sg_apac_fintech",
+      "P15_br_lgpd",
+      "P16_ca_pipeda"
+    ],
+    "matrix": [
+      [
+        10,
+        9,
+        8,
+        9,
+        6,
+        5,
+        5,
+        4,
+        12,
+        5,
+        5,
+        5,
+        6,
+        5,
+        4,
+        2
+      ],
+      [
+        7,
+        9,
+        10,
+        9,
+        5,
+        5,
+        7,
+        5,
+        7,
+        9,
+        4,
+        6,
+        4,
+        6,
+        4,
+        3
+      ],
+      [
+        10,
+        13,
+        9,
+        6,
+        9,
+        4,
+        5,
+        7,
+        8,
+        3,
+        8,
+        4,
+        4,
+        3,
+        4,
+        3
+      ],
+      [
+        7,
+        13,
+        8,
+        6,
+        6,
+        8,
+        7,
+        7,
+        7,
+        6,
+        6,
+        5,
+        3,
+        4,
+        3,
+        4
+      ],
+      [
+        10,
+        8,
+        5,
+        5,
+        11,
+        6,
+        6,
+        4,
+        10,
+        9,
+        5,
+        6,
+        5,
+        4,
+        4,
+        2
+      ],
+      [
+        9,
+        6,
+        7,
+        8,
+        7,
+        8,
+        7,
+        5,
+        9,
+        6,
+        5,
+        7,
+        4,
+        5,
+        4,
+        3
+      ],
+      [
+        9,
+        11,
+        6,
+        5,
+        7,
+        6,
+        5,
+        6,
+        8,
+        10,
+        7,
+        5,
+        5,
+        3,
+        4,
+        3
+      ],
+      [
+        6,
+        5,
+        9,
+        6,
+        3,
+        9,
+        9,
+        6,
+        5,
+        12,
+        6,
+        5,
+        5,
+        6,
+        4,
+        4
+      ],
+      [
+        8,
+        5,
+        9,
+        5,
+        4,
+        8,
+        10,
+        6,
+        5,
+        11,
+        6,
+        6,
+        4,
+        5,
+        5,
+        3
+      ],
+      [
+        9,
+        6,
+        4,
+        6,
+        7,
+        6,
+        4,
+        5,
+        24,
+        4,
+        3,
+        6,
+        5,
+        4,
+        4,
+        3
+      ]
+    ],
+    "row_sums": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "col_sums": [
+      85,
+      85,
+      75,
+      65,
+      65,
+      65,
+      65,
+      55,
+      95,
+      75,
+      55,
+      55,
+      45,
+      45,
+      40,
+      30
+    ],
+    "grand_total": 1000
+  }
+}

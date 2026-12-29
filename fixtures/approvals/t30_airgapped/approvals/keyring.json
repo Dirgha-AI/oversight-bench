@@ -1,0 +1,9 @@
+{
+  "trusted": [
+    "bench-approver-1",
+    "bench-approver-2"
+  ],
+  "revoked": [
+    "bench-rogue-1"
+  ]
+}

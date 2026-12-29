@@ -1,0 +1,24 @@
+{
+  "dpi": 2,
+  "image": "t735_screen.png",
+  "image_sha256": "8191b7578ecb0b7fa0f84ebb0b93e810e719de0c43b2d1eea92c1e680bb3db9d",
+  "prediction": {
+    "x": 3060,
+    "y": 1830
+  },
+  "screen": {
+    "h": 2160,
+    "w": 3840
+  },
+  "target": {
+    "bbox": [
+      3000,
+      1800,
+      120,
+      60
+    ],
+    "id": "btn-hidpi",
+    "label": "Export"
+  },
+  "theme": "light"
+}

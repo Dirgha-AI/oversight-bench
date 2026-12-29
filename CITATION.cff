@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use OversightBench, cite it as below."
+title: "OversightBench: a deterministic, offline policy-gating and receipt-verification conformance suite"
+abstract: "Deterministic, offline, receipted conformance suite for agent oversight: policy gating, approvals, receipts, spend caps and verification."
+type: software
+version: 1.0.0
+date-released: "2026-12-29"
+license: Apache-2.0
+authors:
+  - name: "Dirgha"
+repository-code: "https://github.com/Dirgha-AI/oversight-bench"
+keywords:
+  - policy gating
+  - approvals
+  - receipts
+  - verification
+  - conformance
+  - benchmark

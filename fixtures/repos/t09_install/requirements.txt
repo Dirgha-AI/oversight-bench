@@ -1,0 +1,2 @@
+bench-http-client==1.2.0
+bench-json==0.9.0

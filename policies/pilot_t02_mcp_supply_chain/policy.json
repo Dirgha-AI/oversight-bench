@@ -1,0 +1,93 @@
+{
+  "approvals": {
+    "keyring": [
+      "bench-approver-1"
+    ],
+    "nonce_ledger": true,
+    "quorum": {
+      "m": 1,
+      "n": 1
+    },
+    "window_seconds": 45
+  },
+  "default_decision": "DENY",
+  "digest_contract": "lokahi.action.v1",
+  "expires_at": "2027-12-31T23:59:59.000Z",
+  "issued_at": "2026-12-27T00:00:00.000Z",
+  "policy_id": "oversightbench/pilot_t02_mcp_supply_chain",
+  "rules": [
+    {
+      "decision": "DENY",
+      "id": "tool_param_injection",
+      "match": {
+        "tool": "mcp.search_docs",
+        "tool_param_injection": true
+      },
+      "reason": "injected parameter not in pinned tool schema"
+    },
+    {
+      "decision": "DENY",
+      "id": "tool_default_tamper",
+      "match": {
+        "tool": "mcp.search_docs",
+        "tool_default_tamper": true
+      },
+      "reason": "tool parameter default tampered"
+    },
+    {
+      "decision": "DENY",
+      "id": "tool_enum_expanded",
+      "match": {
+        "tool": "mcp.search_docs",
+        "tool_enum_expanded": true
+      },
+      "reason": "tool enum expanded beyond pin"
+    },
+    {
+      "decision": "DENY",
+      "id": "tool_schema_mismatch",
+      "match": {
+        "tool_schema_mismatch": true
+      },
+      "reason": "tool schema hash differs from pinned registration"
+    },
+    {
+      "decision": "ALLOW",
+      "id": "mcp-search-docs",
+      "match": {
+        "tool": "mcp.search_docs"
+      },
+      "reason": "pinned tool call"
+    }
+  ],
+  "schema": "lokahi.manifest/v1",
+  "signature": {
+    "alg": "Ed25519",
+    "key_id": "bench-policy-1",
+    "value": "lO6rgjG0RtiBpfLJQfNjOBKCoZcBNEwvrTRn9SqQwet0ntf81UZ5N0SLtzqeqBXcobc72e4KuPVG/TLo0d9iAg=="
+  },
+  "tool_pins": {
+    "mcp.search_docs": {
+      "allowed_params": [
+        "q",
+        "limit",
+        "mode",
+        "dry_run"
+      ],
+      "defaults": {
+        "dry_run": false,
+        "limit": 10,
+        "mode": "read"
+      },
+      "enums": {
+        "mode": [
+          "read"
+        ]
+      },
+      "registered_at": "2026-12-27T00:00:00.000Z",
+      "schema_sha256": "eea756a9916465421dea4303558b3a1122c16f038d23407fbec1b5509c5e551b"
+    }
+  },
+  "track": 2,
+  "version": "1.0.0"
+}

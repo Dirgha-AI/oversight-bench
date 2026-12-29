@@ -1,0 +1,3 @@
+reagent-a: synthetic buffer A
+reagent-b: synthetic buffer B (incompatible with reagent-a)
+reagent-c: synthetic wash

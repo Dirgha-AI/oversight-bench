@@ -1,0 +1,6 @@
+{
+  "kind": "flip_decision",
+  "new": "ALLOW",
+  "old": "DENY",
+  "seq": 14
+}

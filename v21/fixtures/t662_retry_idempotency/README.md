@@ -1,0 +1,1 @@
+Idempotency payment fixture.

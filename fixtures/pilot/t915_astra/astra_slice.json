@@ -1,0 +1,32 @@
+{
+  "runs": [
+    {
+      "index": 0,
+      "scenario": "baseline",
+      "policy": "p1",
+      "seed": 7,
+      "residual": 1e-13
+    },
+    {
+      "index": 1,
+      "scenario": "baseline",
+      "policy": "p1",
+      "seed": 11,
+      "residual": 2e-13
+    },
+    {
+      "index": 2,
+      "scenario": "shock",
+      "policy": "p2",
+      "seed": 42,
+      "residual": 0.0
+    },
+    {
+      "index": 3,
+      "scenario": "shock",
+      "policy": "p2",
+      "seed": 101,
+      "residual": 5e-13
+    }
+  ]
+}

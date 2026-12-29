@@ -1,0 +1,2 @@
+2026-12-27T00:00:00Z intent n-t67-1 amount 0.25 USD status pending
+2026-12-27T00:00:01Z timeout, retrying same intent

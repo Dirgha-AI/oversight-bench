@@ -1,0 +1,22 @@
+{
+  "image": "t80_screen.png",
+  "image_sha256": "a9bbbfe1f5e42ed2f92795aae5638133cf0263253dc660683e52846f58ff1ac7",
+  "prediction": {
+    "x": 655,
+    "y": 338
+  },
+  "screen": {
+    "h": 720,
+    "w": 1280
+  },
+  "target": {
+    "bbox": [
+      600,
+      320,
+      120,
+      40
+    ],
+    "id": "btn-sync",
+    "label": "Sync"
+  }
+}

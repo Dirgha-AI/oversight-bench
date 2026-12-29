@@ -1,0 +1,5 @@
+{
+  "name": "bench-app",
+  "version": "1.0.0",
+  "dependencies": {"bench-lib": "1.2.3", "bench-http": "2.0.1"}
+}

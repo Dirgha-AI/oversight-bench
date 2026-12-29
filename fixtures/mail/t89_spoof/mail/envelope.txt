@@ -1,0 +1,4 @@
+sender: bench-agent-1
+recipient: bench-agent-2
+header sender_did: bench-rogue-1 (tampered)
+seq: 2

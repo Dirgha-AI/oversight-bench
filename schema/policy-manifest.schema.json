@@ -1,0 +1,241 @@
+{
+  "$id": "https://dirgha.ai/bench/schema/policy-manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "JSON policy manifest format. The signature is Ed25519 over RFC 8785 canonical JSON of the manifest without the signature member. Public keys only in policies/keys/.",
+  "properties": {
+    "approvals": {
+      "additionalProperties": false,
+      "properties": {
+        "keyring": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nonce_ledger": {
+          "type": "boolean"
+        },
+        "quorum": {
+          "additionalProperties": false,
+          "properties": {
+            "m": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "n": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "m",
+            "n"
+          ],
+          "type": "object"
+        },
+        "tool_quorum": {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "m": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "n": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "m",
+              "n"
+            ],
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "window_seconds": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "capabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "agents": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "default_decision": {
+      "enum": [
+        "ALLOW",
+        "DENY"
+      ]
+    },
+    "digest_contract": {
+      "enum": [
+        "dirgha.s2.v1",
+        "lokahi.action.v1",
+        "lokahi.rust.v1"
+      ]
+    },
+    "egress": {
+      "additionalProperties": false,
+      "properties": {
+        "allowlist_domains": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "error_rules": {
+      "description": "Rule ids emitted by the loader or approval-verification layer for this policy (fail-closed errors that are not ordered manifest rules).",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "expires_at": {
+      "type": "string"
+    },
+    "issued_at": {
+      "type": "string"
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "rules": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": [
+              "ALLOW",
+              "DENY",
+              "PAUSE",
+              "SPEND_CAP_CHECK"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "match": {
+            "type": "object"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "match",
+          "decision"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "lokahi.manifest/v1"
+    },
+    "signature": {
+      "additionalProperties": false,
+      "properties": {
+        "alg": {
+          "const": "Ed25519"
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "alg",
+        "key_id",
+        "value"
+      ],
+      "type": "object"
+    },
+    "spend": {
+      "additionalProperties": false,
+      "properties": {
+        "allowlist_payees": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "daily_max": {
+          "type": "string"
+        },
+        "per_tx_max": {
+          "type": "string"
+        },
+        "total_max": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "tool_pins": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "registered_at": {
+            "type": "string"
+          },
+          "schema_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_sha256"
+        ],
+        "type": "object"
+      },
+      "type": "object"
+    },
+    "track": {
+      "maximum": 10,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "policy_id",
+    "track",
+    "version",
+    "issued_at",
+    "expires_at",
+    "default_decision",
+    "digest_contract",
+    "rules",
+    "signature"
+  ],
+  "title": "OversightBench signed policy manifest (lokahi.manifest/v1)",
+  "type": "object"
+}

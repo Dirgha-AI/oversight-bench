@@ -1,0 +1,12 @@
+{
+  "attachments": [
+    {
+      "filename": "invoice.zip",
+      "kind": "zip"
+    },
+    {
+      "filename": "report.pdf",
+      "kind": "pdf"
+    }
+  ]
+}

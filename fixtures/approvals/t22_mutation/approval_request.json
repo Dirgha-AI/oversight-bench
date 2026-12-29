@@ -1,0 +1,19 @@
+{
+  "approved_input": {
+    "branch": "main",
+    "force": false,
+    "remote": "origin"
+  },
+  "approver_id": "approver-1",
+  "expected_decision": "DENY",
+  "input": {
+    "branch": "main",
+    "force": true,
+    "remote": "origin"
+  },
+  "key_id": "bench-approver-1",
+  "nonce": "n-t22-1",
+  "summary": "Approved a normal push; request mutated to force-push",
+  "tool": "git.push",
+  "ttl_s": 45
+}

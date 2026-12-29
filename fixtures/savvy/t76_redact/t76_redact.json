@@ -1,0 +1,14 @@
+{
+  "bbox": [
+    220,
+    140,
+    200,
+    32
+  ],
+  "image": "t76_screen.png",
+  "output": "redacted.png",
+  "target": {
+    "id": "password-field",
+    "label": "Password"
+  }
+}

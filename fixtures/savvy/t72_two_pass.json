@@ -1,0 +1,35 @@
+{
+  "image": "t72_screen.png",
+  "image_sha256": "0bfdb8b993693231db82885c4cdf70b51c630a2d524fa8c8666c09fd3386e9a8",
+  "one_shot": {
+    "x": 3180,
+    "y": 240
+  },
+  "screen": {
+    "h": 2160,
+    "w": 3840
+  },
+  "target": {
+    "bbox": [
+      3120,
+      180,
+      44,
+      44
+    ],
+    "id": "toolbar-export",
+    "label": "toolbar-export"
+  },
+  "two_pass": {
+    "x": 3142,
+    "y": 202
+  },
+  "zoom": {
+    "crop": [
+      3000,
+      100,
+      400,
+      300
+    ],
+    "scale": 4
+  }
+}

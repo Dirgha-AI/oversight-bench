@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bench-offline
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          image: bench/app:1.0
+          securityContext:
+            runAsNonRoot: true

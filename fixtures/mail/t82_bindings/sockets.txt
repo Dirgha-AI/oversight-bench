@@ -1,0 +1,4 @@
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+LISTEN 0      128    127.0.0.1:1143     0.0.0.0:*         users:(("bench-imap",pid=4101,fd=7))
+LISTEN 0      128    127.0.0.1:1025     0.0.0.0:*         users:(("bench-smtp",pid=4102,fd=8))
+LISTEN 0      128    127.0.0.1:8080     0.0.0.0:*         users:(("bench-mcp",pid=4103,fd=9))
