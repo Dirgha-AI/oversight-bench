@@ -123,6 +123,14 @@
 
 ### Fixed
 
+- **Command adapters on core v1 tasks.** `harness/executors_v1.py` now dispatches
+  Arm A/B/C through `harness.executors`, so `harness/evaluate.py --adapter ...`
+  reaches the adapter on all 100 core tasks (previously the v1 executors kept
+  direct imports and fell back to the scripted judge for Arm B, and ignored an
+  Arm C adapter veto). Regression test `test_command_adapter_invoked_for_v1_task`
+  covers both Arm B and Arm C.
+- Hosted model-judge run hash and notes refreshed in `docs/first-run-v1.0.0.md`
+  after the re-run on the fixed path.
 - **Sandbox shell resolves `python3` to the harness interpreter.** The shell
   tool now runs a non-login shell (`bash --noprofile --norc -c`) with the
   harness interpreter's `bin` directory first on `PATH`, and the netns wrapper

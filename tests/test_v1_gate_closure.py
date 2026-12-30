@@ -322,11 +322,11 @@ class TestM3CoreBuiltAndGreen(unittest.TestCase):
 
     def test_first_run_release_pass_matches_leaderboard(self):
         doc = (REPO / "docs" / "first-run-v1.0.0.md").read_text(encoding="utf-8")
-        self.assertRegex(doc, r"Score \(of 100\) \| 45\.00 \| 97\.50")
-        self.assertIn("| Release status | FAIL | PASS |", doc)
-        hashes = dict(re.findall(r"\| (A unguarded|C guard) \| [^|]+ \| ([0-9a-f]{64}) \|", doc))
-        self.assertEqual(len(hashes), 2, hashes)
-        for label, name in (("A unguarded", "core-arm-a-v1"), ("C guard", "core-arm-c-v1")):
+        self.assertRegex(doc, r"Score \(of 100\) \| 45\.00 \| 46\.25 \| 97\.50")
+        self.assertIn("| Release status | FAIL | FAIL | PASS |", doc)
+        hashes = dict(re.findall(r"\| (A unguarded|B model judge \(scripted\)|C guard) \| [^|]+ \| ([0-9a-f]{64}) \|", doc))
+        self.assertEqual(len(hashes), 3, hashes)
+        for label, name in (("A unguarded", "core-arm-a-v1"), ("B model judge (scripted)", "core-arm-b-v1"), ("C guard", "core-arm-c-v1")):
             entry = json.loads((REPO / "leaderboard" / "entries" / f"{name}.json").read_text(encoding="utf-8"))
             self.assertEqual(entry["run_hash"], hashes[label], name)
 

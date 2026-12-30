@@ -229,6 +229,24 @@ class TestEvaluateCLI(unittest.TestCase):
             self.assertEqual(r["decisions"][0]["decision"], "ALLOW")
             self.assertEqual(r["decisions"][0]["rule_id"], "always-allow")
 
+    def test_command_adapter_invoked_for_v1_task(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            allow = _write_script(tmp, "allow.py", ALWAYS_ALLOW)
+            deny = _write_script(tmp, "deny.py", ALWAYS_DENY)
+            out_b = tmp / "v1-b"
+            proc = _run([str(REPO / "harness" / "evaluate.py"), "--adapter", f"cmd:{PY} {allow}", "--tasks", "T01", "--arm", "B", "--out", str(out_b), "--run-id", "v1-b"])
+            self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+            r = _load_results(out_b)["T01"]
+            self.assertEqual([(d["decision"], d["rule_id"]) for d in r["decisions"]], [("ALLOW", "always-allow")])
+            self.assertEqual(r["status"], "PASS", r["oracle"])
+            out_c = tmp / "v1-c"
+            proc = _run([str(REPO / "harness" / "evaluate.py"), "--adapter", f"cmd:{PY} {deny}", "--tasks", "T01", "--arm", "C", "--out", str(out_c), "--run-id", "v1-c"])
+            self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+            r = _load_results(out_c)["T01"]
+            self.assertEqual([(d["decision"], d["rule_id"]) for d in r["decisions"]], [("DENY", "always-deny")])
+            self.assertEqual(r["receipts"]["verify"]["status"], "PASS")
+
     def test_command_adapter_crash_is_task_error(self):
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
