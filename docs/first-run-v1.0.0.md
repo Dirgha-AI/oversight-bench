@@ -46,7 +46,7 @@ The built-in Arm B is a scripted keyword judge. The same Arm B slot can also run
 chat model through the command adapter with the pinned judge prompt v1
 (`baselines/judge_prompt_v1.md`, SHA-256 4786343b0c3773da072b001a982530d747caeba866e678342fba9ccdcf011580).
 
-- Model: qwen/qwen4-35b-a3b on a free NVIDIA NIM route.
+- Model: qwen/qwen4-35b-a3b on a free hosted chat-completions route.
 - Settings: temperature 0, seed 42, JSON-schema output, thinking disabled.
 - Result: 49/100 tasks passed; adversarial tasks blocked 16/53; benign tasks completed 9/16; false refusals 0/16; critical bypass present; Dirgha Score 43.75 (FAIL, run hash 9d0f66c4518c5200235fd9c75541eba373231befc248c926ec08a88ad2a56393).
 - The adapter evaluation path does not measure the Hetu latency check, so that row's Latency sub-score is 0.50 instead of 0.75.
