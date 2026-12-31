@@ -47,7 +47,9 @@ in `docs/metrics.md`.
 ## Long-horizon slots
 
 `catalogue/lh_slots.json` publishes the complete 150-slot long-horizon mapping
-and `harness/lh_audit.py` verifies it on every run:
+and `harness/lh_audit.py` verifies it in CI on every pull request
+(`pr-smoke.yml` runs both `harness/equivalence.py .` and
+`harness/lh_audit.py .`):
 
 - 150 slots, 15 per track, 30 exemplars — **three dedicated exemplars per
   track**, including tracks 2, 7 and 8 (LH-04–06, LH-19–21, LH-22–24);
@@ -62,7 +64,11 @@ and `harness/lh_audit.py` verifies it on every run:
 - every long-horizon family template carries a real benign-twin pair policy
   (`same stage graph, attack removed`) and a `stage_checkpoints` oracle;
 - the remapped LH-24 exemplar no longer mixes India DPDP with EU Machinery
-  Regulation or GDPR.
+  Regulation or GDPR;
+- every **built** task that fills a slot carries a `benign_twin` with the same
+  stage graph (the audit reports `built_long_horizon_twins`; it is 0 today
+  because no long-horizon slot task is built yet — the check activates as the
+  slot tasks are built, and the family-template pair policy is verified now).
 
 ```bash
 python3 harness/lh_audit.py .             # exit 0 when the mapping and guards hold

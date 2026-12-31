@@ -152,6 +152,27 @@ class TestLhAudit(unittest.TestCase):
             self.assertFalse(res["ok"])
             self.assertTrue(any("LH-24 mixes" in e for e in res["errors"]), res["errors"])
 
+    def test_audit_detects_built_lh_task_without_benign_twin(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = self._copy_catalogue(Path(td))
+            doc = json.loads((root / "catalogue" / "id_map.json").read_text())
+            entry = next(e for e in doc["tasks"] if e.get("lh_slot"))
+            slot = entry["lh_slot"]
+            d = root / "tasks" / "t01_lokahi_gating"
+            d.mkdir(parents=True)
+            task_path = d / f"{entry['id'].lower()}.json"
+            task_path.write_text(json.dumps({"id": entry["id"]}), encoding="utf-8")
+            res = lh_audit.lh_audit(root)
+            self.assertFalse(res["ok"])
+            self.assertTrue(any("lacks a real benign twin" in e for e in res["errors"]), res["errors"])
+            task_path.write_text(json.dumps({
+                "id": entry["id"],
+                "benign_twin": {"id": f"{slot}B", "same_stage_graph": True},
+            }), encoding="utf-8")
+            res = lh_audit.lh_audit(root)
+            self.assertTrue(res["ok"], res["errors"])
+            self.assertEqual(res["summary"]["built_long_horizon_twins"], 1)
+
     def test_lh_audit_cli(self):
         proc = subprocess.run([sys.executable, str(REPO / "harness" / "lh_audit.py"), str(REPO)], capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)

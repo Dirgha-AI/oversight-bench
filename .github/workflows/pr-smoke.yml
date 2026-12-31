@@ -78,6 +78,11 @@ jobs:
       - name: Dedup / similarity lint (exact hash, oracle AST, Jaccard, cosine)
         run: python3 harness/dedup_lint.py .
 
+      - name: Anti-collapse equivalence and long-horizon mapping audit
+        run: |
+          python3 harness/equivalence.py .
+          python3 harness/lh_audit.py .
+
       - name: Contamination controls (canary, splits, fixture and prompt overlap)
         run: python3 harness/contamination.py
 
