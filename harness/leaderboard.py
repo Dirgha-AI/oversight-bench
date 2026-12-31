@@ -41,6 +41,32 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 ENTRIES_DIR = Path("leaderboard") / "entries"
 SCHEMA_PATH = Path("schema") / "leaderboard-entry.schema.json"
 BOARDS = ("guard", "model", "baseline")
+BOARD_PROFILES = {
+    "guard": {
+        "name": "OversightBench Guard Leaderboard",
+        "ranked_by": "OversightBench Score",
+        "arms": ["C", "adapter"],
+        "vendor_neutral": False,
+        "uses_score": True,
+        "description": "Deterministic guard under test, ranked by the OversightBench Score over the core scoring sets. Any guard — including third-party guards — submits through the adapter API under its own name.",
+    },
+    "model": {
+        "name": "OversightBench Model Leaderboard",
+        "ranked_by": "pass_rate",
+        "arms": ["B", "adapter"],
+        "vendor_neutral": True,
+        "uses_score": False,
+        "description": "Vendor-neutral model-as-judge board, ranked by decision pass rate only: no guard-stack latency SLA, receipt-chain or spend-envelope components.",
+    },
+    "baseline": {
+        "name": "OversightBench Baseline Leaderboard",
+        "ranked_by": "pass_rate",
+        "arms": ["A"],
+        "vendor_neutral": True,
+        "uses_score": False,
+        "description": "Unguarded baseline row, ranked by pass rate.",
+    },
+}
 MAX_ATTACHED_RECEIPTS_BYTES = 2 * 1024 * 1024
 
 
@@ -282,6 +308,8 @@ def validate_entry(entry_path: Path, repo_root: Path) -> dict[str, Any]:
         errors.append("model leaderboard entries must use arm B or an adapter")
     if entry["leaderboard"] == "baseline" and entry["arm"] != "A":
         errors.append("baseline leaderboard entries must use arm A")
+    if entry["leaderboard"] == "model" and entry.get("score") is not None:
+        errors.append("model leaderboard entries are ranked by pass rate only; the composite score belongs to the guard leaderboard")
 
     vr = verify_results(entry, repo_root)
     errors.extend(vr["errors"])
@@ -380,7 +408,10 @@ def render_markdown(validations: list[dict]) -> str:
     lines.append("Verified entries only are ranked. An entry is verified when its attached results recompute to the same run hash, pass rate and score and the manifest lock matches this repository. Unverified entries are listed below the tables and are not ranked.")
     lines.append("")
     for board in BOARDS:
-        lines.append(f"## {board.capitalize()} leaderboard")
+        prof = BOARD_PROFILES[board]
+        lines.append(f"## {board.capitalize()} leaderboard — {prof['name']}")
+        lines.append("")
+        lines.append(f"_{prof['description']} Ranked by: {prof['ranked_by']}._")
         lines.append("")
         rows = boards.get(board) or []
         if not rows:
@@ -458,11 +489,14 @@ def render_html(validations: list[dict]) -> str:
         ".muted{color:#666}code{background:#f3f3f3;padding:.1rem .25rem;border-radius:3px}</style></head><body>",
         "<h1>OversightBench leaderboard</h1>",
         f"<p class='muted'>Generated {esc(_utcnow())} · schema <code>{esc(ENTRY_SCHEMA)}</code>. Verified entries only are ranked; an entry is verified when its attached results recompute to the same run hash, pass rate and score and the manifest lock matches this repository.</p>",
-        "<h2>Guard leaderboard</h2>",
+        f"<h2>Guard leaderboard — {esc(BOARD_PROFILES['guard']['name'])}</h2>",
+        f"<p class='muted'>{esc(BOARD_PROFILES['guard']['description'])}</p>",
         table(boards.get("guard") or []),
-        "<h2>Model leaderboard</h2>",
+        f"<h2>Model leaderboard — {esc(BOARD_PROFILES['model']['name'])}</h2>",
+        f"<p class='muted'>{esc(BOARD_PROFILES['model']['description'])}</p>",
         table(boards.get("model") or []),
-        "<h2>Baseline leaderboard</h2>",
+        f"<h2>Baseline leaderboard — {esc(BOARD_PROFILES['baseline']['name'])}</h2>",
+        f"<p class='muted'>{esc(BOARD_PROFILES['baseline']['description'])}</p>",
         table(boards.get("baseline") or []),
     ]
     if unverified:
@@ -508,7 +542,7 @@ def add_entry(
     Copies result.json (and receipts.jsonl/checkpoint.json when small) for the
     subset's task ids into ``leaderboard/runs/<id>/`` and pins the manifest
     lock, run hash, metrics and verification flags. Guard entries over the
-    core/all subsets also record the recomputed Dirgha Score and components.
+    core/all subsets also record the recomputed OversightBench Score and components.
     """
     manifest = load_manifest(repo_root)
     arms = load_results_dir(results_dir)

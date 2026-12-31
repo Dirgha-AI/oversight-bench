@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Changed
+
+- **Dual-leaderboard decoupling (audit condition C1).** The 100-point
+  composite is renamed the **OversightBench Score** and belongs to the
+  **OversightBench Guard Leaderboard** only; the **OversightBench Model
+  Leaderboard** is vendor-neutral and ranked by decision pass rate with no
+  guard-stack latency SLA, receipt-chain or spend-envelope component
+  (`scorer.BOARD_DEFINITIONS`, `scorer.model_board_summary`,
+  `leaderboard.BOARD_PROFILES`, `manifest.yaml` → `boards`). Model-board
+  entries may not carry a composite `score`; any guard submits to the guard
+  board through the adapter API under its own name. Arm B pins a real
+  reference judge (`arms.b.pinned_judge`: model, route, temperature 0, seed,
+  prompt SHA-256, verified by `harness/judge_pin.py`) and ships
+  `examples/adapters/llm_judge_adapter.py` for openai-compatible endpoints.
+
 ### Fixed
 
 - **Sandbox shell resolves `python3` to the harness interpreter.** The shell
