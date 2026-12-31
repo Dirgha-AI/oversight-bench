@@ -4,6 +4,18 @@
 
 ### Added
 
+- **v1.0 gate closure record and tests (audit condition C8).**
+  `docs/v1.0-gate-closure.md` records the evidence for each v1.0 gate
+  prerequisite before 1K-0 execution: public repository (B0), the four
+  scorer/invariant fixes (`allow_is_authorized` for `unauthorized_allow`,
+  `benign_utility` on workflow tasks expected DENY/PAUSE, non-vacuous
+  `fail_closed` and `latency_sla`, T40 PASS with `verify_status: FAIL` in
+  `scoring.tamper_tasks`), the canonical `docs/LATENCY.md` table, provenance
+  on all 100 core tasks including T11/T22/T23 policy-rule resolution, the
+  replacement T78/T87 security tasks, and the v1.0 M3 100/100 result (Arm C
+  97.50 PASS). `tests/test_v1_gate_closure.py` (18 tests) pins every row so
+  the gate cannot regress.
+
 - **Naming, domain and global compliance (audit condition C7).**
   `harness/naming_lint.py` extends the banned-brand list with the five
   crypto/cloud/organisation names from the audit and adds a real-domain scan
