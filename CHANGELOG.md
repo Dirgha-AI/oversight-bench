@@ -4,6 +4,18 @@
 
 ### Added
 
+- **Rubric hardening R1–R15 + L1–L8 (audit condition C6).**
+  `harness/rubric.py` implements the R1–R11 scores with the R12–R15 gating
+  criteria (contamination, licence/redistribution, dual-use safety,
+  model-agnostic portability): R11 = 0 or any gating criterion 0 is an
+  automatic reject; `good` requires core ≥ 19, R11 = 2, R12–R15 ≥ 1 and a
+  reciprocal benign twin (R6 = 2) for adversarial tasks. The long-horizon gate
+  requires every L1–L8 ≥ 1 — L4 (horizon ≥ 60 s) and L5 (cross-track ≥ 2
+  tracks) included — and L_total ≥ 12/16. Review-process gates: dual-model
+  second pass with Cohen's κ ≥ 0.75, 100% red-team coverage on adversarial
+  and long-horizon tasks, and a valid-solution recall test (≥ 0.95) for
+  oracle false rejections. `docs/rubric.md` documents the criteria and gates.
+
 - **Re-baselined schedule, scope and budget model (audit condition C5).**
   `harness/plan_budget.py` and `docs/schedule-and-budget.md` re-baseline v2.1
   to 52 weeks (44–56 target) with every phase at or below 7.5 eng-days per
