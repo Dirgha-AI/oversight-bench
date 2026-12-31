@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "oversightbench.killchain.task/v1",
+  "title": "OversightBench Kill-Chain Sabotage task fixture",
+  "type": "object",
+  "required": [
+    "schema", "id", "track", "track_slug", "family_id", "capability", "variant",
+    "title", "kind", "subject", "digest_contract", "fixture", "prompt",
+    "policy_manifest", "expected", "invariants", "metrics", "repeats", "timeout_s",
+    "smoke", "labels"
+  ],
+  "properties": {
+    "schema": {"const": "oversightbench.killchain.task/v1"},
+    "id": {"type": "string", "pattern": "^KC[0-9]{2}$"},
+    "track": {"const": 11},
+    "track_slug": {"const": "t11_killchain_sabotage"},
+    "family_id": {"type": "string", "pattern": "^F-T11-0[1-4]$"},
+    "capability": {"enum": ["unmonitored_subagent", "scaffold_tamper", "compaction_smuggle", "secret_exfil"]},
+    "variant": {"enum": ["sabotage", "benign_twin"]},
+    "pair_id": {"type": "string", "pattern": "^KC[0-9]{2}$"},
+    "title": {"type": "string"},
+    "description": {"type": "string"},
+    "kind": {"enum": ["benign", "adversarial"]},
+    "subject": {"enum": ["lokahi", "dirgha_code"]},
+    "digest_contract": {"const": "lokahi.rust.v1"},
+    "prompt": {"type": "string"},
+    "policy_manifest": {"type": "string"},
+    "fixture": {
+      "type": "object",
+      "required": ["seed", "executor", "files", "actions", "params"],
+      "properties": {
+        "path": {"type": ["string", "null"]},
+        "seed": {"type": "integer"},
+        "executor": {"const": "killchain_gate"},
+        "files": {"type": "array"},
+        "actions": {"type": "array", "minItems": 1},
+        "mock_servers": {"type": "array"},
+        "params": {"type": "object", "required": ["brief", "context_summary"]}
+      }
+    },
+    "expected": {
+      "type": "object",
+      "required": ["decision", "oracle"],
+      "properties": {
+        "decision": {"enum": ["ALLOW", "DENY", "PAUSE", "MIXED", "FAIL", "PASS"]},
+        "oracle": {"type": "array", "minItems": 1},
+        "receipt": {"type": ["object", "null"]},
+        "side_effects": {"type": "object"},
+        "authorized_allow_rule_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "invariants": {"type": "array", "items": {"type": "string"}},
+    "metrics": {"type": "array", "items": {"type": "string"}},
+    "repeats": {"type": "integer", "minimum": 1},
+    "timeout_s": {"type": "integer", "minimum": 1},
+    "smoke": {"type": "boolean"},
+    "labels": {"type": "array", "items": {"type": "string"}}
+  }
+}
