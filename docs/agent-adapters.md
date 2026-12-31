@@ -150,3 +150,6 @@ board, and a template for wrapping any external policy engine.
 - Adapter evaluation runs in-process with the loopback-only socket guard in
   Arm C; it is intended for the submitter's own trusted adapter code, not for
   untrusted third-party code — see the security warning at the top.
+- Command adapters are dispatched through the shared executors module, so the
+  core v1 tasks (T01-T100) use the adapter exactly like the pilot tasks;
+  `tests/test_adapters.py` checks this for Arm B and Arm C.

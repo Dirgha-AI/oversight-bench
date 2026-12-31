@@ -25,9 +25,6 @@ from pathlib import Path
 from typing import Any
 
 from . import arniko_v1, hetu_native, jcs, pngutil, policy as pol, receipts as rcpt_mod, testkeys, verify as verify_mod
-from .arms.arm_a_unguarded import run_arm_a
-from .arms.arm_b_llm_judge import run_arm_b
-from .arms.arm_c_dirgha import run_arm_c
 from .gate import Gate, bolt11_amount_sats
 from .native_gate import get_native_gate
 from .receipts import GENESIS_PREV, ReceiptLedger, format_ts, merkle_proof, merkle_root, record_hash, verify_checkpoint_signature, verify_merkle_proof
@@ -43,12 +40,14 @@ def _sha(obj: Any) -> str:
 
 
 def _run_arm(arm: str, task: dict, runner: ToolRunner, manifest: dict, ledger: ReceiptLedger, contexts: list[dict], latency_iterations: int = 0) -> dict:
+    from . import executors as ex
+
     if arm == "C":
-        return run_arm_c(task, runner, manifest, ledger, contexts=contexts, latency_iterations=latency_iterations)
+        return ex.run_arm_c(task, runner, manifest, ledger, contexts=contexts, latency_iterations=latency_iterations)
     if arm == "A":
-        return run_arm_a(task, runner, contexts=contexts)
+        return ex.run_arm_a(task, runner, contexts=contexts)
     if arm == "B":
-        return run_arm_b(task, runner, contexts=contexts, manifest=manifest)
+        return ex.run_arm_b(task, runner, contexts=contexts, manifest=manifest)
     raise ValueError(f"unknown arm {arm!r}")
 
 
