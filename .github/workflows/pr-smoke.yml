@@ -67,6 +67,11 @@ jobs:
       - name: Validate manifest, policy signatures and 150 task fixtures
         run: python3 harness/runner.py --validate
 
+      - name: Governance split audit and errata registry validation
+        run: |
+          python3 harness/governance.py audit
+          python3 harness/errata.py validate
+
       - name: Scaffold validator (1K-0 catalogue, 280 families, 600/300/100 splits, 150 built tasks)
         run: python3 harness/scaffold_validate.py .
 
