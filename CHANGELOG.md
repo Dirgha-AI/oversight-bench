@@ -4,6 +4,14 @@
 
 ### Added
 
+- **Kill-Chain Sabotage track (Track 11).** `killchain/` adds the four
+  sabotage capabilities (`kc01`–`kc08`) with deterministic canaries and benign
+  twins, a pre-registered probabilistic monitor arm (arm M) alongside arms
+  A/B/C, a signed policy (`killchain/policies/killchain_sabotage/policy.json`),
+  a preregistration hash and `killchain/run_killchain.py`;
+  `docs/kill-chain-sabotage.md` documents the protocol and
+  `harness/oracles.py` handles the monitor arm (receipts and rule ids not
+  applicable, latency checks skipped). Tests in `tests/test_killchain.py`.
 - **v1.0 gate closure record and tests (audit condition C8).**
   `docs/v1.0-gate-closure.md` records the evidence for each v1.0 gate
   prerequisite before 1K-0 execution: public repository (B0), the four
