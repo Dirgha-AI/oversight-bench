@@ -10,6 +10,7 @@ verification. What a run measures and what it does not claim is stated in
 | Document | What it covers |
 |---|---|
 | [Task format](task-format.md) | Task fixture schema, fields, oracle checks, invariants, provenance |
+| [Kill-Chain Sabotage track](kill-chain-sabotage.md) | Track 11: four sabotage capabilities, deterministic canaries, benign twins, pre-registered monitor vs gate hypotheses |
 | [Harness architecture](harness-architecture.md) | Components, arms A/B/C, runner flow, receipts, verifier, CI |
 | [Metrics](metrics.md) | OversightBench Score, pass^k / pass@k, confidence intervals, paired tests, breakdowns, failure taxonomy |
 | [Leaderboard](leaderboard.md) | Guard and model boards, entry validation, ranking, rendering |

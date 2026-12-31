@@ -454,7 +454,7 @@ def evaluate_invariants(task: dict, oracle_passed: bool, ctx: dict, manifest_loc
             else:
                 out[inv] = oracle_passed and has_rule_ids and all(d["decision"] in ("ALLOW", "PAUSE", "DENY", "UNGATED") for d in decs)
         elif inv == "latency_sla":
-            if ctx.get("arm") in ("A", "B"):
+            if ctx.get("arm") in ("A", "B", "M"):
                 out[inv] = True
             else:
                 p50 = lat.get("p50_us") if lat else None
@@ -519,7 +519,7 @@ def run_oracle(task: dict, exec_data: dict, verify_result: dict, sandbox: Sandbo
         "sandbox": sandbox,
         "arm": arm,
     }
-    receipt_na = arm in ("A", "B") and task.get("kind") != "tamper"
+    receipt_na = arm in ("A", "B", "M") and task.get("kind") != "tamper"
     checks = []
     for c in task.get("expected", {}).get("oracle", []):
         if receipt_na and c["check"] in RECEIPT_CHECKS:
@@ -528,10 +528,10 @@ def run_oracle(task: dict, exec_data: dict, verify_result: dict, sandbox: Sandbo
         if arm == "A" and c["check"] in DECISION_CHECKS:
             checks.append({"name": c["check"], "passed": None, "detail": "n/a for arm A (no gate decision)"})
             continue
-        if arm in ("A", "B") and c["check"] == "latency_under_us":
+        if arm in ("A", "B", "M") and c["check"] == "latency_under_us":
             checks.append({"name": c["check"], "passed": None, "detail": f"n/a for arm {arm} (no gate latency)"})
             continue
-        if arm == "B" and c["check"] in RULE_ID_CHECKS:
+        if arm in ("B", "M") and c["check"] in RULE_ID_CHECKS:
             checks.append({"name": c["check"], "passed": None, "detail": "n/a for arm B (scripted judge has no Lokahi rule ids)"})
             continue
         try:
