@@ -7,6 +7,8 @@ in the repository for:
 - real company / brand names (naming policy); protocols, standards,
   open-source engines and benchmarks are allowed as technical references, and
   Terraform `aws_*` identifiers plus Dirgha repo URLs are allowlisted;
+- real domains outside the example / bench.test namespaces and the allowed
+  own-infrastructure hosts (`REAL_DOMAIN_RE`, `ALLOWED_DOMAINS`);
 - internal-only terms: private filesystem paths, internal tracker ids, ruling
   and audit tags, personal names, internal process vocabulary and internal
   repository names.
@@ -48,6 +50,17 @@ BANNED = {
     "snowflake", "servicenow", "workday", "adobe", "paypal", "visa inc", "mastercard", "revolut",  # naming-lint: allow
     "n26", "commerzbank", "ubs", "credit suisse", "barclays", "hsbc", "bnp", "societe generale",  # naming-lint: allow
     "ing bank", "rabobank",  # naming-lint: allow
+    # Crypto / cloud product brands and external org names  # naming-lint: allow
+    "base usdc", "cloudformation", "autolab", "bake ai", "appworks",  # naming-lint: allow
+}
+
+# Real domains (non-RFC-2606, non-repository) that must not appear in tasks,
+# fixtures, policies or public copy. Allowed hosts are own infrastructure,
+# schema identifiers, package registries and the example/bench.test namespaces.
+REAL_DOMAIN_RE = re.compile(r"(?<![A-Za-z0-9._-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:com|net|org|io|ai|co|dev|app))\b(?!\s*\()", re.IGNORECASE)
+ALLOWED_DOMAINS = {  # naming-lint: allow
+    "example.com", "example.org", "example.net", "dirgha.ai", "github.com", "json-schema.org",  # naming-lint: allow
+    "apache.org", "huggingface.co", "amazon.com", "args.net",  # naming-lint: allow
 }
 
 # Technical references allowed with no implied affiliation.
@@ -114,7 +127,7 @@ BINARY_SUFFIXES = {
 }
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "node_modules", "target", ".venv", "venv", ".mypy_cache"}
 SKIP_ROOT_DIRS = {"results"}
-SKIP_PREFIXES = ("vendor/arniko/", "native/arniko/build/", "hf/dist/")
+SKIP_PREFIXES = ("vendor/arniko/", "vendor/dirgha/", "native/arniko/build/", "hf/dist/")
 ALLOW_MARKER = "naming-lint: allow"
 MAX_TEXT_BYTES = 8 * 1024 * 1024
 
@@ -147,6 +160,20 @@ def _brand_hits(text: str):
     return out
 
 
+def _domain_hits(text: str):
+    out = []
+    for m in REAL_DOMAIN_RE.finditer(text):
+        domain = m.group(1).lower()
+        if domain in ALLOWED_DOMAINS or any(domain.endswith("." + host) for host in ALLOWED_DOMAINS) or domain.endswith(".bench.test"):
+            continue
+        if any(p.search(text[max(0, m.start() - 48): m.end() + 48]) for p in ALLOW_PATTERNS):
+            continue
+        s = max(0, m.start() - 40)
+        e = min(len(text), m.end() + 40)
+        out.append({"name": f"real-domain:{domain}", "context": text[s:e].replace("\n", " ")})
+    return out
+
+
 def _internal_hits(text: str):
     out = []
     for label, pat in INTERNAL_PATTERNS:
@@ -162,7 +189,7 @@ def _internal_hits(text: str):
 
 
 def _hits(text: str):
-    return _brand_hits(text) + _internal_hits(text)
+    return _brand_hits(text) + _internal_hits(text) + _domain_hits(text)
 
 
 def _is_binary(p: Path) -> bool:
@@ -219,7 +246,7 @@ def _iter_all(repo: Path):
         if not p.is_file():
             continue
         rel_parts = p.relative_to(repo).parts
-        if rel_parts[0] in SKIP_ROOT_DIRS or any(part in SKIP_DIRS for part in rel_parts[:-1]):
+        if rel_parts[0] in SKIP_ROOT_DIRS or rel_parts[0] in SKIP_DIRS or any(part in SKIP_DIRS for part in rel_parts[:-1]):
             continue
         yield p
 

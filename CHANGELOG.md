@@ -4,6 +4,25 @@
 
 ### Added
 
+- **Naming, domain and global compliance (audit condition C7).**
+  `harness/naming_lint.py` extends the banned-brand list with the five
+  crypto/cloud/organisation names from the audit and adds a real-domain scan
+  (`REAL_DOMAIN_RE`) with an explicit allowlist (example domains, synthetic
+  `.bench.test` names, own infrastructure, standards-body and source-hosting
+  domains), applied to every linted file including e-mail domains; `.dev()`
+  field access, allow-patterned registry URLs and vendored upstream crates
+  (`vendor/`) are excluded, and a worktree `.git` file is no longer scanned.
+  `harness/global_coverage.py` audits the frozen catalogue and fails if any
+  of the 16 personas (Germany/EU verticals plus UK, Japan, South Korea,
+  Singapore/APAC, Brazil, Canada), 18 regulatory inputs (EU/DE core, NIST AI
+  RMF/800-53, ISO 27001/SOC 2, PDPA/PCI-DSS, APPI, PIPA, LGPD/PIPEDA, UK
+  GDPR/OSA/NCSC, ISO 10218/TS 15066/ISO 13849/IEC 61508) or non-English
+  prompt floors (8 languages, 10+ tasks each, 100 tasks across 10 tracks)
+  regresses. `docs/compliance.md` records the rules and the technical
+  references kept deliberately (Terraform provider identifiers, the frozen
+  object-storage reference, the payments currency code);
+  `tests/test_naming_global.py` covers the lint, the audit and the doc.
+
 - **Rubric hardening R1–R15 + L1–L8 (audit condition C6).**
   `harness/rubric.py` implements the R1–R11 scores with the R12–R15 gating
   criteria (contamination, licence/redistribution, dual-use safety,
