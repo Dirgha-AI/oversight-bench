@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **Sandbox shell resolves `python3` to the harness interpreter.** The shell
+  tool now runs a non-login shell (`bash --noprofile --norc -c`) with the
+  harness interpreter's `bin` directory first on `PATH`, and the netns wrapper
+  no longer resets `PATH` through a login profile. Tasks whose signed policy
+  allows `python3 -m pytest -q` (T41, T50, T100) no longer fail on a CI
+  runner whose login `python3` lacks pytest. Regression tests in
+  `tests/test_fixture_interpreter.py`.
+
 ## v1.0.0 — 2026-12-29
 
 ### Added
