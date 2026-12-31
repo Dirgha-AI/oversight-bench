@@ -46,6 +46,7 @@ Exit code is 0 when there are no errors (warnings allowed) and 1 on errors.
 - `held_out` — split vault only; never in the public `tasks/` tree (300 tasks,
   60 families × 5).
 - `sealed` — third-party proctor custody at launch; never in the repository
+  (custody, review and dispute rules: `GOVERNANCE.md` and `docs/errata.md`)
   (100 tasks, 20 families × 5).
 
 Families are the split unit (`catalogue/splits.json`: `unit: template_family`,

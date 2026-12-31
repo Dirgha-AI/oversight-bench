@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Added
+
+- **Neutral governance, sealed-set custody and errata workflow (audit
+  condition C2).** `GOVERNANCE.md` states the split, custody, independent
+  review and conflict-of-interest rules; `harness/governance.py audit`
+  recomputes the family-disjoint 600/300/100 split proof and fails if a
+  non-public task ships in the repository tree; `errata/registry.json`,
+  `schema/errata.schema.json`, `docs/errata.md`, `harness/errata.py` and the
+  "Task erratum" issue template provide the formal dispute and errata channel
+  (5-day acknowledgement, 30-day resolution, versioned records).
+
 ### Changed
 
 - **Dual-leaderboard decoupling (audit condition C1).** The 100-point
