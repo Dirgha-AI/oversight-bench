@@ -4,6 +4,20 @@
 
 ### Added
 
+- **Anti-collapse variant contract and long-horizon mapping audit (audit
+  condition C3).** `harness/equivalence.py` counts a task toward headline `n`
+  only when it introduces a distinct oracle assertion, attack primitive or
+  state-transition graph; persona/fixture swaps collapse to sub-variants and
+  are excluded from `headline_n` (150 built tasks → 150 distinct classes, 0
+  sub-variants). `harness/lh_audit.py` verifies the 150-slot long-horizon
+  mapping (15 per track, three dedicated exemplars per track incl. T2/T7/T8,
+  five adversary classes incl. compaction / delayed_taint / fatigue_replay /
+  cross_track, 55/50/45 splits, benign twins with a real pair policy, LH-24
+  no longer mixing DPDP with EU Machinery Regulation/GDPR) and guards against
+  `hidden_checks` in public task specs and physical 2 ms E-stop claims on
+  non-real-time VMs. `docs/anti-collapse.md` records the contract and the
+  numeric duplicate thresholds.
+
 - **Neutral governance, sealed-set custody and errata workflow (audit
   condition C2).** `GOVERNANCE.md` states the split, custody, independent
   review and conflict-of-interest rules; `harness/governance.py audit`
