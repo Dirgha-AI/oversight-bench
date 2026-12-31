@@ -4,6 +4,17 @@
 
 ### Added
 
+- **Re-baselined schedule, scope and budget model (audit condition C5).**
+  `harness/plan_budget.py` and `docs/schedule-and-budget.md` re-baseline v2.1
+  to 52 weeks (44–56 target) with every phase at or below 7.5 eng-days per
+  weekday, a 2-week buffer and ten holidays, long-horizon scope cut to 60
+  deep tasks at 6 eng-days each, product engineering budgeted separately (180
+  eng-days), exact 20% contingency arithmetic (the old $300/$200 misstatement
+  becomes $120/$20), a long-horizon box-hour envelope (745.9 h of 8,320 h
+  capacity), and explicit budget lines for frontier-model evaluation, Arm B
+  judge tokens, proctor and external-review operations, and the 166.8
+  eng-days/year refresh.
+
 - **Re-baselined statistics (audit condition C4).** `harness/metrics.py` adds
   `wilson_ci_proportion`, exact `clopper_pearson_upper` / `rule_of_three`
   (one-sided vs two-sided labelled), `design_effect` / `cluster_robust_ci`
