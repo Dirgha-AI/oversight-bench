@@ -14,11 +14,13 @@ leaderboard/
 
 ## Two boards
 
-- **Guard** — the deterministic guard under test (Arm C, or a gate adapter).
-  Ranked by the Dirgha Score when the entry covers the core scoring sets,
-  otherwise by pass rate.
-- **Model** — a model-as-judge adapter (Arm B, or a command adapter). Ranked by
-  pass rate.
+- **Guard Leaderboard** — the deterministic guard under test (Arm C, or a gate
+  adapter). Ranked by the OversightBench Score when the entry covers the core
+  scoring sets, otherwise by pass rate. Any guard submits through the adapter
+  API under its own name.
+- **Model Leaderboard** — vendor-neutral: a model-as-judge adapter (Arm B, or a
+  command adapter), ranked by decision pass rate only with no guard-stack
+  latency SLA, receipt-chain or spend-envelope component.
 
 ## Verified vs unverified
 

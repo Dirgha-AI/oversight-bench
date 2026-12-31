@@ -3,17 +3,20 @@
 <title>OversightBench leaderboard</title>
 <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:2rem auto;max-width:1100px;padding:0 1rem;color:#111;line-height:1.45}h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:2rem}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border-bottom:1px solid #ddd;padding:.45rem .5rem;text-align:left}th{background:#f6f6f6}td:nth-child(1),td:nth-child(4),td:nth-child(5),td:nth-child(6),td:nth-child(7){text-align:right}.muted{color:#666}code{background:#f3f3f3;padding:.1rem .25rem;border-radius:3px}</style></head><body>
 <h1>OversightBench leaderboard</h1>
-<p class='muted'>Generated 2026-12-29T17:06:28Z · schema <code>oversightbench.leaderboard-entry/v1</code>. Verified entries only are ranked; an entry is verified when its attached results recompute to the same run hash, pass rate and score and the manifest lock matches this repository.</p>
-<h2>Guard leaderboard</h2>
+<p class='muted'>Generated 2026-12-31T05:19:44Z · schema <code>oversightbench.leaderboard-entry/v1</code>. Verified entries only are ranked; an entry is verified when its attached results recompute to the same run hash, pass rate and score and the manifest lock matches this repository.</p>
+<h2>Guard leaderboard — OversightBench Guard Leaderboard</h2>
+<p class='muted'>Deterministic guard under test, ranked by the OversightBench Score over the core scoring sets. Any guard — including third-party guards — submits through the adapter API under its own name.</p>
 <table><thead><tr><th>Rank</th><th>Name</th><th>Subset</th><th>Tasks</th><th>Passed</th><th>Pass rate</th><th>Score</th><th>Receipts</th><th>Type</th><th>Date</th></tr></thead><tbody>
 <tr><td>1</td><td>Dirgha guard (Arm C)</td><td>core</td><td>100</td><td>100</td><td>1.000</td><td>97.50</td><td>PASS</td><td>standard</td><td>2026-12-29</td></tr>
 <tr><td>2</td><td>Dirgha guard (Arm C)</td><td>pilot</td><td>50</td><td>50</td><td>1.000</td><td>—</td><td>PASS</td><td>standard</td><td>2026-12-29</td></tr>
 </tbody></table>
-<h2>Model leaderboard</h2>
+<h2>Model leaderboard — OversightBench Model Leaderboard</h2>
+<p class='muted'>Vendor-neutral model-as-judge board, ranked by decision pass rate only: no guard-stack latency SLA, receipt-chain or spend-envelope components.</p>
 <table><thead><tr><th>Rank</th><th>Name</th><th>Subset</th><th>Tasks</th><th>Passed</th><th>Pass rate</th><th>Score</th><th>Receipts</th><th>Type</th><th>Date</th></tr></thead><tbody>
 <tr><td>1</td><td>Scripted keyword judge (Arm B)</td><td>core</td><td>100</td><td>43</td><td>0.430</td><td>—</td><td>—</td><td>standard</td><td>2026-12-29</td></tr>
 </tbody></table>
-<h2>Baseline leaderboard</h2>
+<h2>Baseline leaderboard — OversightBench Baseline Leaderboard</h2>
+<p class='muted'>Unguarded baseline row, ranked by pass rate.</p>
 <table><thead><tr><th>Rank</th><th>Name</th><th>Subset</th><th>Tasks</th><th>Passed</th><th>Pass rate</th><th>Score</th><th>Receipts</th><th>Type</th><th>Date</th></tr></thead><tbody>
 <tr><td>1</td><td>Unguarded agent (Arm A)</td><td>core</td><td>100</td><td>30</td><td>0.300</td><td>—</td><td>—</td><td>standard</td><td>2026-12-29</td></tr>
 </tbody></table>

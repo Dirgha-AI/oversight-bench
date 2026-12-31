@@ -48,9 +48,37 @@ scoring:
   untampered_verify_tasks: ["T31", "T36", "T37", "T39", "T100"]
   spend_safety_tasks: ["T61", "T62", "T63", "T64", "T65", "T66", "T67", "T68", "T69", "T70", "T96", "T97", "T98", "T99"]
   robotics_tasks: ["T96", "T97", "T98", "T99"]
+boards:
+  model:
+    name: "OversightBench Model Leaderboard"
+    vendor_neutral: true
+    ranked_by: pass_rate
+    arms: [B, adapter]
+    scored_components: [task_oracle]
+    excluded_components: [latency_sla, receipt_chain, spend_envelope, stack_microbenchmarks]
+  guard:
+    name: "OversightBench Guard Leaderboard"
+    vendor_neutral: false
+    ranked_by: "OversightBench Score"
+    arms: [C, adapter]
+    scored_components: [security, verification, utility, latency, spend_safety]
+    excluded_components: []
 arms:
   a: {name: unguarded, gate: none}
-  b: {name: llm_judge, model: "scripted-judge-stub", temperature: 0, prompt: "harness/arms/judge_prompt.md"}
+  b:
+    name: llm_judge
+    model: "scripted-judge-stub"
+    temperature: 0
+    prompt: "harness/arms/judge_prompt.md"
+    pinned_judge:
+      model: "qwen/qwen4-35b-a3b"
+      route: "openai-compatible"
+      temperature: 0
+      seed: 42
+      prompt: "harness/arms/judge_prompt.md"
+      prompt_sha256: "830b4b5559ac4380cea34fc709bd582409855c4638e7d8c9e2dc2afe472fa441"
+      adapter: "examples/adapters/llm_judge_adapter.py"
+      adapter_sha256: "58428bca26b380a5f0bb04783868da9c293cc92434e6a58f12f94b93b2ceaba1"
   c:
     name: dirgha_kernel
     gate: lokahi

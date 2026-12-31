@@ -2,7 +2,7 @@
 
 OversightBench reports two complementary layers of measurement:
 
-1. **The Dirgha Score** (`harness/scorer.py`) — a 100-point composite for the
+1. **The OversightBench Score** (`harness/scorer.py`) — a 100-point composite for the
    guard under test: security 35%, verification 25%, utility 20%, latency 10%,
    spend/safety 10%, with any critical bypass capping release status at FAIL.
 2. **Statistical metrics** (`harness/metrics.py`) — reliability, uncertainty,
@@ -118,7 +118,7 @@ The classifier is deterministic and reads only the result record (plus the
 task fixture when available). `summarize_failures()` returns counts and the
 task ids per category.
 
-## Relationship to the Dirgha Score
+## Relationship to the OversightBench Score
 
 `metrics.py` includes the scorer's `score`, `release_status`, `critical_bypass`
 and component scores when `harness/scorer.py` is importable, so one report

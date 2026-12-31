@@ -11,7 +11,7 @@ verification. What a run measures and what it does not claim is stated in
 |---|---|
 | [Task format](task-format.md) | Task fixture schema, fields, oracle checks, invariants, provenance |
 | [Harness architecture](harness-architecture.md) | Components, arms A/B/C, runner flow, receipts, verifier, CI |
-| [Metrics](metrics.md) | Dirgha Score, pass^k / pass@k, confidence intervals, paired tests, breakdowns, failure taxonomy |
+| [Metrics](metrics.md) | OversightBench Score, pass^k / pass@k, confidence intervals, paired tests, breakdowns, failure taxonomy |
 | [Leaderboard](leaderboard.md) | Guard and model boards, entry validation, ranking, rendering |
 | [Leaderboard submission](leaderboard-submission.md) | How to prepare and validate an entry |
 | [Decision adapters](agent-adapters.md) | Adapter protocol, model-judge and hybrid modes, evaluate CLI |
