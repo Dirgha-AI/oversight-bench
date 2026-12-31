@@ -127,7 +127,7 @@ BINARY_SUFFIXES = {
 }
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "node_modules", "target", ".venv", "venv", ".mypy_cache"}
 SKIP_ROOT_DIRS = {"results"}
-SKIP_PREFIXES = ("vendor/arniko/", "vendor/dirgha/", "native/arniko/build/", "hf/dist/")
+SKIP_PREFIXES = ("vendor/arniko/", "vendor/dirgha/", "vendor/hetu/", "native/arniko/build/", "hf/dist/")
 ALLOW_MARKER = "naming-lint: allow"
 MAX_TEXT_BYTES = 8 * 1024 * 1024
 

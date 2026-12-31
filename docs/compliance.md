@@ -56,7 +56,7 @@ and public copy; a regression is a lint failure.
 | Personas | 16 anonymised personas (`P1`–`P16`): Germany/EU Mittelstand, EU bank (DORA), EU hospital (MDR/IVDR), EU utility (NIS2), EU automotive Tier-1, India (DPDP), US (HIPAA), EU public sector, robotics OEM/fleet, global agent platform, **UK financial services, Japan, South Korea, Singapore/APAC fintech, Brazil, Canada** |
 | Regulatory inputs | 18: CRA, NIS2, AI Act, Machinery Regulation, IEC 62443, DORA, MDR/IVDR, GDPR, HIPAA, DPDP, UK GDPR/OSA/NCSC, APPI, PIPA, PDPA/PCI-DSS, LGPD/PIPEDA, ISO 10218/TS 15066/ISO 13849/IEC 61508, NIST AI RMF/800-53, ISO 27001/SOC 2 |
 | Prompt languages | 8 non-English languages — German (25 tasks), Japanese (15), Korean, Portuguese, Hindi, Arabic, French and Spanish (10 each) — 100 non-English tasks across all 10 tracks |
-| Long-horizon remap | the remapped LH-24 exemplar no longer mixes India DPDP with EU Machinery Regulation or GDPR (`harness/lh_audit.py`) |
+| Long-horizon remap | the remapped LH-24 exemplar no longer mixes India DPDP with EU Machinery Regulation or GDPR (verified by the long-horizon mapping audit in the anti-collapse change) |
 
 ## Commands
 
