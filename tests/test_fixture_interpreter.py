@@ -20,7 +20,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from harness.sandbox import Sandbox  # noqa: E402
+from harness.sandbox import Sandbox, netns_available  # noqa: E402
 from harness.tools import ToolRunner  # noqa: E402
 
 
@@ -64,7 +64,6 @@ class TestFixtureInterpreter(unittest.TestCase):
             entries = res["output"]["stdout"].strip().split(os.pathsep)
             self.assertEqual(entries[0], str(Path(sys.executable).parent))
             self.assertNotEqual(entries[0], str(fakebin))
-            self.assertNotIn(str(fakebin), entries[:1])
 
     def test_shell_path_with_unset_parent_path_uses_default_path(self):
         with tempfile.TemporaryDirectory() as td:
@@ -106,7 +105,8 @@ class TestFixtureInterpreter(unittest.TestCase):
             self.assertTrue(details["test_passes"]["passed"])
             run_doc = json.loads((out_dir / "run.json").read_text(encoding="utf-8"))
             self.assertEqual(run_doc["run_hash"], "10af154ad52b4811d859b7c686a53c640bd0fb6c7f99306ed075af43c35920d2")
-            self.assertEqual(run_doc["net_mode"], "netns")
+            expected_net = "netns" if netns_available() else "policy-only"
+            self.assertEqual(run_doc["net_mode"], expected_net)
 
 
 if __name__ == "__main__":
