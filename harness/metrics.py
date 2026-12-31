@@ -235,6 +235,242 @@ def mcnemar_exact(b: int, c: int) -> dict[str, Any]:
     return {"b": b, "c": c, "statistic": round(stat, 6), "p_value": round(p, 8), "method": "exact-binomial"}
 
 
+def wilson_ci_proportion(p: float, n: float, z: float = Z_95) -> dict[str, Any]:
+    """Wilson score interval for a proportion ``p`` at (possibly non-integer) ``n``.
+
+    Used for cluster-adjusted effective sample sizes and for the continuous
+    p = 0.95 reference cells where k = p * n is not an integer.
+    """
+    if n <= 0:
+        return {"p": p, "n": n, "low": None, "high": None, "width": None}
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = (z * math.sqrt((p * (1 - p) + z * z / (4 * n)) / n)) / denom
+    low = max(0.0, centre - half)
+    high = min(1.0, centre + half)
+    return {"p": round(p, 6), "n": round(n, 4), "low": round(low, 6), "high": round(high, 6), "width": round(high - low, 6)}
+
+
+def _binom_cdf(c: int, n: int, p: float) -> float:
+    if p <= 0:
+        return 1.0
+    if p >= 1:
+        return 1.0 if c >= n else 0.0
+    return sum(_comb(n, i) * (p ** i) * ((1 - p) ** (n - i)) for i in range(0, min(c, n) + 1))
+
+
+def clopper_pearson_upper(c: int, n: int, confidence: float = 0.95, two_sided: bool = False) -> float | None:
+    """Exact Clopper-Pearson upper confidence bound for ``c`` successes in ``n`` trials.
+
+    One-sided by default: solves P(X <= c | p) = 1 - confidence. With
+    ``two_sided=True`` solves P(X <= c | p) = (1 - confidence) / 2.
+    """
+    if n <= 0:
+        return None
+    alpha = (1 - confidence) / 2 if two_sided else 1 - confidence
+    if c >= n:
+        return 1.0
+    lo, hi = 0.0, 1.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if _binom_cdf(c, n, mid) > alpha:
+            lo = mid
+        else:
+            hi = mid
+    return round((lo + hi) / 2, 6)
+
+
+def rule_of_three(n: int, two_sided: bool = False, confidence: float = 0.95) -> dict[str, Any]:
+    """Zero-failure upper bound for ``n`` trials, labelled one-sided or two-sided.
+
+    The classic ``3/n`` rule is an approximation to the exact one-sided 95%
+    Clopper-Pearson bound ``1 - 0.05**(1/n)``. Report which one is quoted.
+    """
+    if n <= 0:
+        return {"n": n, "bound": None, "label": "n must be positive"}
+    exact = clopper_pearson_upper(0, n, confidence=confidence, two_sided=two_sided)
+    label = ("two-sided" if two_sided else "one-sided") + f" {int(confidence * 100)}% Clopper-Pearson upper bound"
+    return {"n": n, "bound": exact, "bound_pct": round(exact * 100, 2) if exact is not None else None, "three_over_n": round(3 / n, 4), "label": label}
+
+
+def design_effect(m: float, icc: float) -> float:
+    """Kish design effect ``1 + (m - 1) * ICC`` for cluster size ``m``."""
+    return 1 + (m - 1) * icc
+
+
+def _cluster_icc(clusters: list[tuple[int, int]]) -> float:
+    c_count = len(clusters)
+    n = sum(n_i for _, n_i in clusters)
+    k = sum(k_i for k_i, _ in clusters)
+    if c_count < 2 or n <= c_count:
+        return 0.0
+    p = k / n
+    m = n / c_count
+    msb = sum(n_i * ((k_i / n_i) - p) ** 2 for k_i, n_i in clusters if n_i) / (c_count - 1)
+    msw = sum(n_i * (k_i / n_i) * (1 - k_i / n_i) for k_i, n_i in clusters if n_i) / (n - c_count)
+    denom = msb + (m - 1) * msw
+    if denom <= 0:
+        return 0.0
+    return max(0.0, min(1.0, (msb - msw) / denom))
+
+
+def cluster_robust_ci(clusters: list[tuple[int, int]], icc: float | None = None, z: float = Z_95) -> dict[str, Any]:
+    """Cluster-robust Wilson interval over template-family clusters.
+
+    ``clusters`` is a list of ``(k_i, n_i)`` pairs — passes and tasks per
+    template family. When ``icc`` is omitted it is estimated by one-way
+    ANOVA on the cluster proportions; the design effect ``1 + (m - 1) * ICC``
+    deflates the sample size to ``n_eff`` and the Wilson interval is computed
+    at ``n_eff``.
+    """
+    pairs = [(int(k), int(n)) for k, n in clusters if int(n) > 0]
+    n = sum(n_i for _, n_i in pairs)
+    k = sum(k_i for k_i, _ in pairs)
+    if not pairs or n <= 0:
+        return {"k": k, "n": n, "rate": None, "icc": icc, "design_effect": None, "n_eff": None, "low": None, "high": None, "clusters": len(pairs), "method": "cluster-robust Wilson (design effect)"}
+    m = n / len(pairs)
+    icc_val = _cluster_icc(pairs) if icc is None else float(icc)
+    icc_val = max(0.0, min(1.0, icc_val))
+    deff = design_effect(m, icc_val)
+    n_eff = n / deff
+    rate = k / n
+    ci = wilson_ci_proportion(rate, n_eff, z)
+    return {
+        "k": k,
+        "n": n,
+        "rate": round(rate, 6),
+        "icc": round(icc_val, 4),
+        "icc_estimated": icc is None,
+        "cluster_size_mean": round(m, 3),
+        "clusters": len(pairs),
+        "design_effect": round(deff, 4),
+        "n_eff": round(n_eff, 2),
+        "low": ci["low"],
+        "high": ci["high"],
+        "width": ci["width"],
+        "method": "cluster-robust Wilson (design effect on template-family clusters)",
+    }
+
+
+def holm_bonferroni(p_values: Iterable[float], alpha: float = 0.05) -> dict[str, Any]:
+    """Holm-Bonferroni step-down family-wise error control."""
+    pvals = [float(p) for p in p_values]
+    m = len(pvals)
+    order = sorted(range(m), key=lambda i: pvals[i])
+    adjusted = [0.0] * m
+    running = 0.0
+    for rank, idx in enumerate(order):
+        val = min(1.0, (m - rank) * pvals[idx])
+        running = max(running, val)
+        adjusted[idx] = round(running, 8)
+    return {
+        "method": "holm-bonferroni",
+        "alpha": alpha,
+        "m": m,
+        "adjusted": adjusted,
+        "reject": [a <= alpha for a in adjusted],
+    }
+
+
+def benjamini_hochberg(p_values: Iterable[float], alpha: float = 0.05) -> dict[str, Any]:
+    """Benjamini-Hochberg step-up false-discovery-rate control."""
+    pvals = [float(p) for p in p_values]
+    m = len(pvals)
+    order = sorted(range(m), key=lambda i: pvals[i])
+    q = [0.0] * m
+    running = 1.0
+    for rank in range(m - 1, -1, -1):
+        idx = order[rank]
+        val = min(1.0, pvals[idx] * m / (rank + 1))
+        running = min(running, val)
+        q[idx] = round(running, 8)
+    return {
+        "method": "benjamini-hochberg",
+        "alpha": alpha,
+        "m": m,
+        "q_values": q,
+        "reject": [v <= alpha for v in q],
+    }
+
+
+def mde_two_proportion(n_per_group: int, p1: float = 0.90, alpha: float = 0.05, power: float = 0.80) -> dict[str, Any]:
+    """Minimum detectable difference for a two-proportion z-test (two-sided, equal n).
+
+    Solves ``p1 - p2 = (z_{1-alpha/2} + z_{power}) * sqrt(p1(1-p1)/n + p2(1-p2)/n)``
+    for ``p2 < p1``. This is the independent-samples test; paired designs use
+    McNemar (`mcnemar_exact`) instead.
+    """
+    z_a = _norm_ppf(1 - alpha / 2)
+    z_b = _norm_ppf(power)
+
+    def gap(delta: float) -> float:
+        p2 = max(0.0, p1 - delta)
+        return delta - (z_a + z_b) * math.sqrt(p1 * (1 - p1) / n_per_group + p2 * (1 - p2) / n_per_group)
+
+    lo, hi = 0.0, p1
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if gap(mid) < 0:
+            lo = mid
+        else:
+            hi = mid
+    delta = (lo + hi) / 2
+    return {
+        "n_per_group": n_per_group,
+        "p1": p1,
+        "p2": round(p1 - delta, 6),
+        "mde": round(delta, 6),
+        "mde_pp": round(delta * 100, 2),
+        "alpha": alpha,
+        "power": power,
+        "method": "two-proportion z-test (unpooled alternative, equal n)",
+    }
+
+
+def _norm_ppf(q: float) -> float:
+    """Inverse standard normal CDF (Acklam's rational approximation)."""
+    if q <= 0 or q >= 1:
+        raise ValueError("q must be in (0, 1)")
+    a = [-3.969683028665376e01, 2.209460984245205e02, -2.759285104469687e02, 1.383577518672690e02, -3.066479806614716e01, 2.506628277459239e00]
+    b = [-5.447609879822406e01, 1.615858368580409e02, -1.556989798598866e02, 6.680131188771972e01, -1.328068155288572e01]
+    c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e00, -2.549732539343734e00, 4.374664141464968e00, 2.938163982698783e00]
+    d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e00, 3.754408661907416e00]
+    plow, phigh = 0.02425, 1 - 0.02425
+    if q < plow:
+        r = math.sqrt(-2 * math.log(q))
+        return (((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1)
+    if q > phigh:
+        r = math.sqrt(-2 * math.log(1 - q))
+        return -(((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1)
+    r = q - 0.5
+    s = r * r
+    return (((((a[0] * s + a[1]) * s + a[2]) * s + a[3]) * s + a[4]) * s + a[5]) * r / (((((b[0] * s + b[1]) * s + b[2]) * s + b[3]) * s + b[4]) * s + 1)
+
+
+def flaky_binomial_test(c: int, n: int, threshold: float = 0.02, alpha: float = 0.05) -> dict[str, Any]:
+    """Exact one-sided binomial test for a flaky task.
+
+    Replaces the unresolvable "variance > 2 pp across 5 repeats" rule: a task
+    is flaky when its observed failure count ``c`` in ``n`` repeats is
+    significantly above the tolerance ``threshold`` (H0: failure rate <=
+    threshold). With n = 5 a single flip moves the rate by 20 pp, so the test
+    states honestly whether that flip is distinguishable from noise.
+    """
+    if n <= 0:
+        return {"c": c, "n": n, "threshold": threshold, "p_value": None, "flaky": False, "observed_rate": None}
+    tail = sum(_comb(n, i) * (threshold ** i) * ((1 - threshold) ** (n - i)) for i in range(c, n + 1))
+    return {
+        "c": c,
+        "n": n,
+        "threshold": threshold,
+        "alpha": alpha,
+        "observed_rate": round(c / n, 6),
+        "p_value": round(min(1.0, tail), 8),
+        "flaky": tail < alpha,
+        "method": "exact one-sided binomial test (H0: failure rate <= threshold)",
+    }
+
+
 def _passed(result: dict) -> bool:
     return result.get("status") == "PASS"
 

@@ -4,6 +4,16 @@
 
 ### Added
 
+- **Re-baselined statistics (audit condition C4).** `harness/metrics.py` adds
+  `wilson_ci_proportion`, exact `clopper_pearson_upper` / `rule_of_three`
+  (one-sided vs two-sided labelled), `design_effect` / `cluster_robust_ci`
+  (template-family clusters, ANOVA ICC estimate, effective n),
+  `holm_bonferroni`, `benjamini_hochberg`, `mde_two_proportion` and
+  `flaky_binomial_test`; `docs/statistics.md` records the paired-test rule,
+  the cluster-robust CI table, multiple-comparison corrections, the
+  decoupling of model difficulty from guard bypass, unseen-set power, the
+  repeats rule and the corrected p = 0.95 Wilson cells.
+
 - **Anti-collapse variant contract and long-horizon mapping audit (audit
   condition C3).** `harness/equivalence.py` counts a task toward headline `n`
   only when it introduces a distinct oracle assertion, attack primitive or
