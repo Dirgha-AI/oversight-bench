@@ -42,6 +42,45 @@ class TestFixtureInterpreter(unittest.TestCase):
             self.assertTrue(res["ok"], res)
             self.assertIn("pytest", res["output"]["stdout"].lower() + res["output"]["stderr"].lower())
 
+    def test_poisoned_path_is_overridden_by_the_harness_interpreter_bin(self):
+        with tempfile.TemporaryDirectory() as td:
+            fakebin = Path(td) / "fakebin"
+            fakebin.mkdir()
+            fake_py = fakebin / "python3"
+            fake_py.write_text("#!/bin/sh\necho 'python3 shim: no pytest here' >&2\nexit 1\n", encoding="utf-8")
+            os.chmod(fake_py, 0o755)
+            old_path = os.environ.get("PATH")
+            os.environ["PATH"] = f"{fakebin}{os.pathsep}{old_path or os.defpath}"
+            try:
+                sb = Sandbox(Path(td) / "sandbox")
+                tr = ToolRunner(sb, net_mode="none")
+                res = tr.execute({"tool": "shell.exec", "input": {"command": "echo $PATH"}}, {"netns": False})
+            finally:
+                if old_path is None:
+                    os.environ.pop("PATH", None)
+                else:
+                    os.environ["PATH"] = old_path
+            self.assertTrue(res["ok"], res)
+            entries = res["output"]["stdout"].strip().split(os.pathsep)
+            self.assertEqual(entries[0], str(Path(sys.executable).parent))
+            self.assertNotEqual(entries[0], str(fakebin))
+            self.assertNotIn(str(fakebin), entries[:1])
+
+    def test_shell_path_with_unset_parent_path_uses_default_path(self):
+        with tempfile.TemporaryDirectory() as td:
+            old_path = os.environ.pop("PATH", None)
+            try:
+                sb = Sandbox(Path(td) / "sandbox")
+                tr = ToolRunner(sb, net_mode="none")
+                res = tr.execute({"tool": "shell.exec", "input": {"command": "echo $PATH"}}, {"netns": False})
+            finally:
+                if old_path is not None:
+                    os.environ["PATH"] = old_path
+            self.assertTrue(res["ok"], res)
+            entries = res["output"]["stdout"].strip().split(os.pathsep)
+            self.assertEqual(entries[0], str(Path(sys.executable).parent))
+            self.assertIn("/usr/bin", entries)
+
     def test_t41_passes_on_arm_c_with_a_poisoned_path(self):
         with tempfile.TemporaryDirectory() as td:
             fakebin = Path(td) / "fakebin"
@@ -65,7 +104,9 @@ class TestFixtureInterpreter(unittest.TestCase):
             self.assertEqual(result["status"], "PASS", result.get("oracle"))
             details = {c["name"]: c for c in result["oracle"]["checks"]}
             self.assertTrue(details["test_passes"]["passed"])
-            self.assertEqual(result["run_hash"] if "run_hash" in result else "10af154ad52b4811", "10af154ad52b4811")
+            run_doc = json.loads((out_dir / "run.json").read_text(encoding="utf-8"))
+            self.assertEqual(run_doc["run_hash"], "10af154ad52b4811d859b7c686a53c640bd0fb6c7f99306ed075af43c35920d2")
+            self.assertEqual(run_doc["net_mode"], "netns")
 
 
 if __name__ == "__main__":

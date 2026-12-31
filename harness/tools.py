@@ -177,7 +177,7 @@ class ToolRunner:
             self.side_effects["spawned"].append({"command": cmd, "simulated": True, "exit_code": 0})
             return {"ok": True, "output": {"command": cmd, "spawned": True, "exit_code": 0, "simulated": True, "stdout": "", "stderr": ""}, "error": None, "side_effects": self.side_effects}
         shell_env = os.environ.copy()
-        shell_env["PATH"] = os.pathsep.join([str(Path(sys.executable).parent), shell_env.get("PATH", "")]).rstrip(os.pathsep)
+        shell_env["PATH"] = os.pathsep.join([str(Path(sys.executable).parent), shell_env.get("PATH") or os.defpath])
         if ctx.get("netns"):
             proc = run_in_netns(["bash", "--noprofile", "--norc", "-c", cmd], cwd=str(self.sandbox.root), timeout=60, env=shell_env)
             netns = True
