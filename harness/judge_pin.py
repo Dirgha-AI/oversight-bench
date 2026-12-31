@@ -28,7 +28,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 JUDGE_PIN_SCHEMA = "oversightbench.judge-pin/v1"
-REQUIRED_FIELDS = ("model", "route", "temperature", "seed", "prompt", "prompt_sha256")
+REQUIRED_FIELDS = ("model", "route", "temperature", "seed", "prompt", "prompt_sha256", "adapter", "adapter_sha256")
 
 
 def _sha256_file(path: Path) -> str:
@@ -80,8 +80,14 @@ def verify_pinned_judge(repo_root: str | Path | None = None, manifest_path: str 
                     f"pinned judge prompt hash mismatch: manifest {str(pin.get('prompt_sha256'))[:16]}… != file {actual[:16]}…"
                 )
     adapter_rel = pin.get("adapter")
-    if adapter_rel and not (root / str(adapter_rel)).exists():
-        errors.append(f"pinned judge adapter not found: {adapter_rel}")
+    if adapter_rel:
+        adapter_path = root / str(adapter_rel)
+        if not adapter_path.exists():
+            errors.append(f"pinned judge adapter not found: {adapter_rel}")
+        elif pin.get("adapter_sha256") != _sha256_file(adapter_path):
+            errors.append(
+                f"pinned judge adapter hash mismatch: manifest {str(pin.get('adapter_sha256'))[:16]}… != file {_sha256_file(adapter_path)[:16]}…"
+            )
     return {"ok": not errors, "schema": JUDGE_PIN_SCHEMA, "pin": pin, "errors": errors}
 
 

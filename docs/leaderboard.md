@@ -19,10 +19,12 @@ and guard behaviour are never conflated in one ranking.
 - **Model Leaderboard — vendor-neutral.** Ranked by pass rate over the task
   oracle; no guard-stack latency SLA, receipt-chain, spend-envelope or
   microbenchmark component enters the ranking. The pinned Arm B judge
-  (model id, route, temperature 0, seed and prompt SHA-256 in
-  `manifest.yaml` → `arms.b.pinned_judge`, checked by `harness/judge_pin.py`)
-  is the reference row; `examples/adapters/llm_judge_adapter.py` speaks the
-  command-adapter protocol against an openai-compatible endpoint. Any model
+  (model id, route, temperature 0, seed, prompt SHA-256 and adapter SHA-256
+  in `manifest.yaml` → `arms.b.pinned_judge`, checked by
+  `harness/judge_pin.py`) is the reference row;
+  `examples/adapters/llm_judge_adapter.py` speaks the command-adapter
+  protocol against an openai-compatible endpoint and resolves the task's
+  signed policy manifest from the task index on each `task` message. Any model
   or judge can submit through the same adapter API without adopting the
   reference guard stack.
 - **Guard Leaderboard — open to third-party guards.** Ranked by the

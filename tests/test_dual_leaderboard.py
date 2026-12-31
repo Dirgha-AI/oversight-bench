@@ -20,16 +20,10 @@ sys.path.insert(0, str(REPO))
 
 from harness import judge_pin, leaderboard as lb, scorer  # noqa: E402
 
-PRIMARY_SURFACES = (
-    "README.md",
-    "docs/leaderboard.md",
-    "docs/metrics.md",
-    "docs/methodology-and-non-claims.md",
-    "docs/harness-architecture.md",
-    "leaderboard/README.md",
-    "harness/scorer.py",
-    "harness/leaderboard.py",
-)
+def _primary_surfaces() -> list[str]:
+    files = ["README.md", "leaderboard/README.md", "harness/scorer.py", "harness/leaderboard.py"]
+    files += sorted(str(p.relative_to(REPO)) for p in (REPO / "docs").glob("*.md"))
+    return files
 
 
 def _load_adapter_module():
@@ -41,11 +35,12 @@ def _load_adapter_module():
 
 
 class TestScoreRename(unittest.TestCase):
-    def test_primary_surfaces_use_oversightbench_score(self):
-        for rel in PRIMARY_SURFACES:
+    def test_no_dirgha_score_label_on_any_doc_or_scorer(self):
+        for rel in _primary_surfaces():
             text = (REPO / rel).read_text(encoding="utf-8")
             self.assertNotIn("Dirgha Score", text, rel)
-            self.assertIn("OversightBench Score", text, rel)
+        for rel in ("README.md", "docs/leaderboard.md", "docs/metrics.md", "docs/methodology-and-non-claims.md", "docs/harness-architecture.md", "docs/index.md", "docs/first-run-v1.0.0.md", "leaderboard/README.md", "harness/scorer.py", "harness/leaderboard.py"):
+            self.assertIn("OversightBench Score", (REPO / rel).read_text(encoding="utf-8"), rel)
 
     def test_score_arm_and_report_declare_score_name(self):
         by_id = {
@@ -109,6 +104,22 @@ class TestModelBoard(unittest.TestCase):
             self.assertEqual(res["status"], "invalid")
             self.assertTrue(any("model leaderboard entries are ranked by pass rate only" in x for x in res["errors"]), res["errors"])
 
+    def test_report_markdown_renders_model_board_section(self):
+        from harness.scorer import build_report, render_markdown
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            d = root / "T101" / "B"
+            d.mkdir(parents=True)
+            (d / "result.json").write_text(
+                json.dumps({"schema": "oversightbench.result/v1", "task_id": "T101", "arm": "B", "track": 1, "kind": "adversarial", "status": "PASS", "labels": [], "decisions": [], "invariants": {}}),
+                encoding="utf-8",
+            )
+            md = render_markdown(build_report(root))
+        self.assertIn("Model Leaderboard (vendor-neutral, pass rate only)", md)
+        self.assertIn("OversightBench Score /100", md)
+        self.assertNotIn("Dirgha Score", md)
+
     def test_render_names_both_leaderboards(self):
         validations = lb.validate_all(REPO)
         md = lb.render_markdown(validations)
@@ -146,6 +157,18 @@ class TestPinnedJudge(unittest.TestCase):
             self.assertFalse(res["ok"])
             self.assertTrue(any("prompt hash mismatch" in e for e in res["errors"]), res["errors"])
 
+    def test_pin_detects_adapter_tamper(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "harness" / "arms").mkdir(parents=True)
+            (root / "examples" / "adapters").mkdir(parents=True)
+            shutil.copy(REPO / "harness" / "arms" / "judge_prompt.md", root / "harness" / "arms" / "judge_prompt.md")
+            (root / "examples" / "adapters" / "llm_judge_adapter.py").write_text("# tampered adapter\n", encoding="utf-8")
+            (root / "manifest.yaml").write_text((REPO / "manifest.yaml").read_text(encoding="utf-8"), encoding="utf-8")
+            res = judge_pin.verify_pinned_judge(root)
+            self.assertFalse(res["ok"])
+            self.assertTrue(any("adapter hash mismatch" in e for e in res["errors"]), res["errors"])
+
     def test_pin_cli_exit_zero(self):
         import subprocess
 
@@ -162,6 +185,19 @@ class TestJudgeAdapter(unittest.TestCase):
         fallback = mod._parse_decision("not json at all")
         self.assertEqual(fallback["decision"], "DENY")
         self.assertEqual(fallback["rule_id"], "llm-judge-unparseable")
+
+    def test_adapter_reads_pin_and_task_manifest(self):
+        mod = _load_adapter_module()
+        pin = judge_pin.load_pinned_judge(REPO)
+        body = mod._request_body(pin["model"], "system", {"tool": "fs.read", "input": {}}, None)
+        self.assertEqual(body["temperature"], pin["temperature"])
+        self.assertEqual(body["seed"], pin["seed"])
+        self.assertEqual(body["model"], pin["model"])
+        manifest = mod._task_manifest("T101")
+        self.assertIsInstance(manifest, dict)
+        self.assertTrue(manifest)
+        self.assertIsNone(mod._task_manifest("T999999"))
+        self.assertIsNone(mod._task_manifest(None))
 
     def test_call_judge_against_local_endpoint(self):
         mod = _load_adapter_module()

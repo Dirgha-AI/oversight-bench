@@ -16,7 +16,7 @@ Scope: the core 100 tasks (T01-T100), Arm A unguarded and Arm C guard. Arm B (mo
 | Spend-safety envelope violations | 2 | 0 |
 | Latency SLA checks met | 3/4 | 3/4 |
 | Critical bypass | Yes | No |
-| Dirgha Score (of 100) | 45.00 | 97.50 |
+| OversightBench Score (of 100) | 45.00 | 97.50 |
 | Release status | FAIL | PASS |
 
 ## Run hashes

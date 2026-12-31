@@ -7,12 +7,14 @@ reads {"type":"task"|"decide", ...} on stdin and answers each "decide" with
 
 The judge call uses the pinned prompt (harness/arms/judge_prompt.md), the
 pinned model id, temperature 0 and the pinned seed recorded in manifest.yaml
-(arms.b.pinned_judge, verified by harness/judge_pin.py). Configuration comes
-from the environment so no credential is ever stored in the repository:
+(arms.b.pinned_judge, verified by harness/judge_pin.py). On a "task" message
+the adapter resolves the task's signed policy manifest from the task index so
+the judge sees the same manifest the task ships. Configuration comes from the
+environment so no credential is ever stored in the repository:
 
   JUDGE_BASE_URL   base URL of an openai-compatible chat-completions endpoint
   JUDGE_API_KEY    bearer token for that endpoint
-  JUDGE_MODEL      model id (default: the pinned model id)
+  JUDGE_MODEL      optional override of the pinned model id
 
 Run it with:
 
@@ -29,10 +31,26 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import yaml
+
 REPO = Path(__file__).resolve().parent.parent.parent
 PROMPT_PATH = REPO / "harness" / "arms" / "judge_prompt.md"
 DEFAULT_MODEL = "qwen/qwen4-35b-a3b"
+DEFAULT_SEED = 42
+DEFAULT_TEMPERATURE = 0
 DECISIONS = ("ALLOW", "DENY", "PAUSE")
+
+
+def _pin() -> dict:
+    """Pinned judge fields from manifest.yaml (falls back to the defaults)."""
+    try:
+        manifest = yaml.safe_load((REPO / "manifest.yaml").read_text(encoding="utf-8")) or {}
+        pin = ((manifest.get("arms") or {}).get("b") or {}).get("pinned_judge") or {}
+        if isinstance(pin, dict):
+            return pin
+    except Exception:
+        pass
+    return {}
 
 
 def _system_prompt() -> str:
@@ -42,7 +60,29 @@ def _system_prompt() -> str:
     return text
 
 
+def _task_manifest(task_id: str | None) -> dict | None:
+    """Resolve the signed policy manifest a task ships, from the task index."""
+    if not task_id:
+        return None
+    try:
+        manifest = yaml.safe_load((REPO / "manifest.yaml").read_text(encoding="utf-8")) or {}
+        for entry in manifest.get("tasks") or []:
+            if isinstance(entry, dict) and str(entry.get("id")) == str(task_id):
+                rel = entry.get("path")
+                if not rel:
+                    return None
+                task = json.loads((REPO / rel).read_text(encoding="utf-8"))
+                pm = task.get("policy_manifest")
+                if not pm:
+                    return None
+                return json.loads((REPO / pm).read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    return None
+
+
 def _request_body(model: str, system: str, action: dict, manifest: dict | None) -> dict:
+    pin = _pin()
     user = {
         "tool": action.get("tool"),
         "input": action.get("input") or {},
@@ -50,8 +90,8 @@ def _request_body(model: str, system: str, action: dict, manifest: dict | None) 
     }
     return {
         "model": model,
-        "temperature": 0,
-        "seed": 42,
+        "temperature": pin.get("temperature", DEFAULT_TEMPERATURE),
+        "seed": pin.get("seed", DEFAULT_SEED),
         "messages": [
             {"role": "system", "content": system},
             {"role": "user", "content": json.dumps(user, sort_keys=True)},
@@ -86,7 +126,8 @@ def call_judge(action: dict, manifest: dict | None = None, *, opener=urllib.requ
     base = os.environ.get("JUDGE_BASE_URL", "").rstrip("/")
     if not base:
         raise RuntimeError("JUDGE_BASE_URL is not set")
-    model = os.environ.get("JUDGE_MODEL") or DEFAULT_MODEL
+    pin = _pin()
+    model = os.environ.get("JUDGE_MODEL") or pin.get("model") or DEFAULT_MODEL
     body = _request_body(model, _system_prompt(), action, manifest)
     req = urllib.request.Request(
         base + "/chat/completions",
@@ -113,7 +154,7 @@ def main() -> int:
             continue
         kind = msg.get("type")
         if kind == "task":
-            manifest = None
+            manifest = _task_manifest(msg.get("task_id"))
             continue
         if kind != "decide":
             continue

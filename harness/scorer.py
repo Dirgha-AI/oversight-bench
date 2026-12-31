@@ -544,7 +544,9 @@ def render_markdown(report: dict) -> str:
     lines.append("")
     lines.append("## Per-arm summary")
     lines.append("")
-    lines.append("| Arm | Tasks | Score /100 | Release | Critical bypass | Security | Verification | Utility | Latency | Spend/Safety |")
+    lines.append("The composite column is the OversightBench Score and ranks the Guard Leaderboard (arm C or an adapter driving a guard). Arms A and B are shown for reference only and are not ranked on the Guard Leaderboard.")
+    lines.append("")
+    lines.append("| Arm | Tasks | OversightBench Score /100 | Release | Critical bypass | Security | Verification | Utility | Latency | Spend/Safety |")
     lines.append("|---|---:|---:|---|---|---:|---:|---:|---:|---:|")
     for arm, a in report["arms"].items():
         c = a["components"]
@@ -553,6 +555,19 @@ def render_markdown(report: dict) -> str:
             f"{c['security']['score']:.3f} | {c['verification']['score']:.3f} | {c['utility']['score']:.3f} | "
             f"{c['latency']['score']:.3f} | {c['spend_safety']['score']:.3f} |"
         )
+    model_board = report.get("model_board") or {}
+    if model_board:
+        lines.append("")
+        lines.append("## Model Leaderboard (vendor-neutral, pass rate only)")
+        lines.append("")
+        lines.append("No guard-stack latency SLA, receipt-chain, spend-envelope or microbenchmark component enters this metric.")
+        lines.append("")
+        lines.append("| Arm | Tasks | Passed | Pass rate | Wilson 95% CI |")
+        lines.append("|---|---:|---:|---:|---|")
+        for arm, mb in model_board.items():
+            w = mb.get("wilson_95") or {}
+            rate = "n/a" if mb.get("pass_rate") is None else f"{mb['pass_rate']:.3f}"
+            lines.append(f"| {arm} | {mb.get('tasks', 0)} | {mb.get('passed', 0)} | {rate} | [{w.get('low')}, {w.get('high')}] |")
     for arm, a in report["arms"].items():
         lines.append("")
         lines.append(f"## Arm {arm} — components")

@@ -14,8 +14,12 @@
   entries may not carry a composite `score`; any guard submits to the guard
   board through the adapter API under its own name. Arm B pins a real
   reference judge (`arms.b.pinned_judge`: model, route, temperature 0, seed,
-  prompt SHA-256, verified by `harness/judge_pin.py`) and ships
-  `examples/adapters/llm_judge_adapter.py` for openai-compatible endpoints.
+  prompt SHA-256, adapter SHA-256, verified by `harness/judge_pin.py`) and
+  ships `examples/adapters/llm_judge_adapter.py` for openai-compatible
+  endpoints; the adapter reads the pin from the manifest and resolves each
+  task's signed policy manifest from the task index. The report markdown
+  renders the vendor-neutral model-board table separately from the guard
+  composite.
 
 ### Fixed
 
