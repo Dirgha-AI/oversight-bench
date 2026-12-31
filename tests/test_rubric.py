@@ -108,6 +108,34 @@ class TestLongHorizonGate(unittest.TestCase):
         self.assertEqual(res["missing"], ["L7"])
 
 
+class TestLongHorizonVerdictGate(unittest.TestCase):
+    def test_long_horizon_without_lh_block_is_rejected(self):
+        res = rubric.rubric_verdict(_scores(), kind="long_horizon")
+        self.assertEqual(res["verdict"], "reject")
+        self.assertTrue(any("requires L1" in r for r in res["reasons"]), res["reasons"])
+        self.assertNotIn("lh", res)
+
+    def test_long_horizon_with_failing_lh_gate_is_not_good(self):
+        res = rubric.rubric_verdict(_scores(), kind="long_horizon", lh_scores=_lh(L4=0))
+        self.assertEqual(res["verdict"], "revise")
+        self.assertFalse(res["lh"]["ok"])
+        self.assertTrue(any("lh gate" in r for r in res["reasons"]), res["reasons"])
+
+    def test_long_horizon_with_passing_lh_gate_is_good(self):
+        res = rubric.rubric_verdict(_scores(), kind="long_horizon", lh_scores=_lh())
+        self.assertEqual(res["verdict"], "good")
+        self.assertTrue(res["lh"]["ok"])
+
+    def test_cli_long_horizon_without_lh_block_exits_nonzero(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "scores.json"
+            p.write_text(json.dumps({"scores": _scores()}), encoding="utf-8")
+            proc = subprocess.run([sys.executable, str(REPO / "harness" / "rubric.py"), "--scores", str(p), "--kind", "long_horizon", "--json"], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+            out = json.loads(proc.stdout)
+            self.assertEqual(out["verdict"], "reject")
+
+
 class TestReviewGates(unittest.TestCase):
     def test_cohen_kappa_perfect_and_chance(self):
         self.assertEqual(rubric.cohen_kappa([2, 2, 1, 0], [2, 2, 1, 0])["kappa"], 1.0)

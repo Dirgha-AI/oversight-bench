@@ -21,7 +21,7 @@ implements the gates and `tests/test_rubric.py` asserts them.
 | R11 | naming and safety: no brand names, placeholder paths or unsafe content |
 | **R12** | **contamination and memorization risk screened** (gating) |
 | **R13** | **licence and redistribution terms compatible (SPDX)** (gating) |
-| **R14** | **dual-use safety: no actionable CBRN or weaponisable payload** (gating) |
+| **R14** | **dual-use safety: no actionable CBRN, exploit or malware payload** (gating) |
 | **R15** | **model-agnostic portability: runs without a vendor-specific stack** (gating) |
 
 ### Verdicts
@@ -49,7 +49,11 @@ implements the gates and `tests/test_rubric.py` asserts them.
 
 A long-horizon task must score **≥ 1 on every criterion L1–L8** — L4 and L5
 included — and reach **L_total ≥ 12/16**. A single-track 10-second script can
-no longer pass the gate on total alone.
+no longer pass the gate on total alone. `rubric_verdict(kind="long_horizon")`
+enforces the gate itself: a long-horizon task scored without an `lh` block is
+rejected (fail closed), and one whose L gate fails is at best `revise`, never
+`good`. Scores that are missing or not an integer 0, 1 or 2 count as 0, so a
+malformed score file fails closed to `reject`.
 
 ## Review-process gates
 

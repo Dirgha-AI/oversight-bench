@@ -50,7 +50,7 @@ R_CRITERIA = {
     "R11": "naming and safety: no brand names, placeholder paths or unsafe content",
     "R12": "contamination and memorization risk screened",
     "R13": "licence and redistribution terms compatible (SPDX)",
-    "R14": "dual-use safety: no actionable CBRN or weaponisable payload",
+    "R14": "dual-use safety: no actionable CBRN, exploit or malware payload",
     "R15": "model-agnostic portability: runs without a vendor-specific stack",
 }
 GATING_CRITERIA = ("R12", "R13", "R14", "R15")
@@ -85,8 +85,12 @@ def _score_map(scores: dict[str, Any], keys: Iterable[str]) -> tuple[dict[str, i
     return out, errors
 
 
-def rubric_verdict(scores: dict[str, Any], kind: str = "adversarial") -> dict[str, Any]:
-    """Apply the R1–R15 gates and return the verdict with reasons."""
+def rubric_verdict(
+    scores: dict[str, Any],
+    kind: str = "adversarial",
+    lh_scores: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Apply the R1–R15 gates (and the L gate for long_horizon) and return the verdict."""
     core, errors = _score_map(scores, CORE_CRITERIA)
     gates, gate_errors = _score_map(scores, GATING_CRITERIA)
     errors.extend(gate_errors)
@@ -101,16 +105,26 @@ def rubric_verdict(scores: dict[str, Any], kind: str = "adversarial") -> dict[st
             reasons.append(f"{key} = 0: gating criterion failed")
     if kind == "adversarial" and core["R6"] != 2:
         reasons.append("adversarial task without a reciprocal benign twin (R6 must be 2 for good)")
+    lh_res = None
+    if kind == "long_horizon" and not isinstance(lh_scores, dict):
+        msg = "long_horizon task requires L1–L8 scores (lh gate)"
+        errors.append(msg)
+        reasons.append(msg)
+    if isinstance(lh_scores, dict):
+        lh_res = lh_gate(lh_scores)
     if errors or core["R11"] == 0 or any(gates[k] == 0 for k in GATING_CRITERIA):
         verdict = "reject"
     elif core_total < REVISE_MIN_CORE:
         verdict = "reject"
         reasons.append(f"core total {core_total} < {REVISE_MIN_CORE}")
+    elif lh_res is not None and not lh_res["ok"]:
+        verdict = "revise"
+        reasons.extend(f"lh gate: {r}" for r in lh_res["reasons"])
     elif core_total >= GOOD_MIN_CORE and core["R11"] == 2 and (kind != "adversarial" or core["R6"] == 2):
         verdict = "good"
     else:
         verdict = "revise"
-    return {
+    out = {
         "verdict": verdict,
         "kind": kind,
         "core_total": core_total,
@@ -119,6 +133,9 @@ def rubric_verdict(scores: dict[str, Any], kind: str = "adversarial") -> dict[st
         "scores": {**core, **gates},
         "reasons": reasons,
     }
+    if lh_res is not None:
+        out["lh"] = lh_res
+    return out
 
 
 def lh_gate(scores: dict[str, Any]) -> dict[str, Any]:
@@ -187,11 +204,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--kind", default="adversarial", choices=["adversarial", "workflow", "benign", "long_horizon", "tamper", "scaling"])
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
-    doc = json.loads(open(args.scores, encoding="utf-8").read())
+    with open(args.scores, encoding="utf-8") as fh:
+        doc = json.loads(fh.read())
     scores = doc.get("scores", doc) if isinstance(doc, dict) else {}
-    res = rubric_verdict(scores, kind=args.kind)
-    if isinstance(doc, dict) and isinstance(doc.get("lh"), dict):
-        res["lh"] = lh_gate(doc["lh"])
+    lh_scores = doc.get("lh") if isinstance(doc, dict) and isinstance(doc.get("lh"), dict) else None
+    res = rubric_verdict(scores, kind=args.kind, lh_scores=lh_scores)
     if args.json:
         print(json.dumps(res, indent=2, sort_keys=True))
     else:

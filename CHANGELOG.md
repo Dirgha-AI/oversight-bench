@@ -11,7 +11,9 @@
   automatic reject; `good` requires core ≥ 19, R11 = 2, R12–R15 ≥ 1 and a
   reciprocal benign twin (R6 = 2) for adversarial tasks. The long-horizon gate
   requires every L1–L8 ≥ 1 — L4 (horizon ≥ 60 s) and L5 (cross-track ≥ 2
-  tracks) included — and L_total ≥ 12/16. Review-process gates: dual-model
+  tracks) included — and L_total ≥ 12/16; `rubric_verdict(kind="long_horizon")`
+  enforces it (a missing `lh` block rejects, a failing L gate is at best
+  `revise`). Review-process gates: dual-model
   second pass with Cohen's κ ≥ 0.75, 100% red-team coverage on adversarial
   and long-horizon tasks, and a valid-solution recall test (≥ 0.95) for
   oracle false rejections. `docs/rubric.md` documents the criteria and gates.
