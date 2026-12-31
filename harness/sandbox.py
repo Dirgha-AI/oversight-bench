@@ -183,14 +183,15 @@ def netns_available() -> bool:
         return False
 
 
-def run_in_netns(argv: list[str], cwd: str | None = None, timeout: int = 120) -> subprocess.CompletedProcess:
+def run_in_netns(argv: list[str], cwd: str | None = None, timeout: int = 120, env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
     script = 'ip link set lo up 2>/dev/null || true; exec "$@"'
     return subprocess.run(
-        ["unshare", "-rn", "--", "bash", "-lc", script, "bash", *argv],
+        ["unshare", "-rn", "--", "bash", "--noprofile", "--norc", "-c", script, "bash", *argv],
         cwd=cwd,
         capture_output=True,
         text=True,
         timeout=timeout,
+        env=env,
     )
 
 
