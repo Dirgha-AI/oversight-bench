@@ -34,8 +34,9 @@ holidays.
 
 ## Compute envelope
 
-Long-horizon runs: 60 tasks, mean 25.9 min wall-clock, 3 arms, 5 adversarial
-seeds and 3 benign-twin seeds.
+Long-horizon runs: 60 tasks, mean 25.9 min wall-clock (mean of the 30
+long-horizon exemplar durations, 1,553.3 s), 3 arms, 5 adversarial seeds and
+3 benign-twin seeds.
 
 | Item | Box-hours |
 |---|---:|
@@ -46,11 +47,17 @@ seeds and 3 benign-twin seeds.
 | Capacity (4 boxes × 8 h × 260 weekdays) | 8,320 |
 | Utilisation | 9.0% |
 
+Capacity counts all 260 weekdays; the 10 buffer and 10 holiday weekdays are
+non-run days, so the effective capacity is slightly lower and the 9.0%
+utilisation is conservative.
+
 ## Budget
 
-Contingency is **exactly 20% of its subtotal** (the original blueprint
-mis-stated 20% as $300 on $600 = 50% and $200 on $100 = 200%; the corrected
-arithmetic is $120 and $20).
+Contingency is **exactly 20% of its subtotal**: $1,020 on the $5,100 base
+subtotal (total $6,120) and $440 on the $2,200 lean subtotal (total $2,640).
+The original blueprint mis-stated 20% as $300 on a $600 compute line (= 50%)
+and $200 on a $100 line (= 200%); 20% of that compute line alone is $120 and
+$20, but the contingency base is the full subtotal, not one line.
 
 | Line | Base (USD) | Lean (USD) |
 |---|---:|---:|
@@ -67,5 +74,7 @@ arithmetic is $120 and $20).
 - **Proctor and external review** covers neutral custody of the sealed set at
   launch and two independent external reviewers (`GOVERNANCE.md`).
 - **Annual refresh:** 30 held-out tasks per quarter = 120 tasks per year at
-  1.39 eng-days each = **166.8 eng-days per year**, budgeted separately from
-  the launch programme.
+  the 1.39 eng-days per-task refresh allowance = **166.8 eng-days per year**,
+  budgeted separately from the launch programme; its compute and judge tokens
+  are covered by the rerun overhead and the annual refresh allowance is
+  eng-days only.

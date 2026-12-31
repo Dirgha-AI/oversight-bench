@@ -9,8 +9,9 @@
   to 52 weeks (44–56 target) with every phase at or below 7.5 eng-days per
   weekday, a 2-week buffer and ten holidays, long-horizon scope cut to 60
   deep tasks at 6 eng-days each, product engineering budgeted separately (180
-  eng-days), exact 20% contingency arithmetic (the old $300/$200 misstatement
-  becomes $120/$20), a long-horizon box-hour envelope (745.9 h of 8,320 h
+  eng-days), exact 20% contingency arithmetic on the full subtotal
+  ($1,020/$440; totals $6,120/$2,640, fixing the old $300/$200 misstatement),
+  a long-horizon box-hour envelope (745.9 h of 8,320 h
   capacity), and explicit budget lines for frontier-model evaluation, Arm B
   judge tokens, proctor and external-review operations, and the 166.8
   eng-days/year refresh.

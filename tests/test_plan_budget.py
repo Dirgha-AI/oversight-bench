@@ -65,6 +65,14 @@ class TestContingency(unittest.TestCase):
         self.assertEqual(pb.contingency(100)["contingency_usd"], 20.0)
         self.assertEqual(pb.contingency(600)["total_usd"], 720.0)
         self.assertEqual(pb.contingency(100)["total_usd"], 120.0)
+        self.assertEqual(pb.contingency(5100)["contingency_usd"], 1020.0)
+        self.assertEqual(pb.contingency(5100)["total_usd"], 6120.0)
+        self.assertEqual(pb.contingency(2200)["contingency_usd"], 440.0)
+        self.assertEqual(pb.contingency(2200)["total_usd"], 2640.0)
+        doc = (REPO / "docs" / "schedule-and-budget.md").read_text(encoding="utf-8")
+        self.assertIn("$1,020 on the $5,100 base", doc)
+        self.assertIn("$440 on the $2,200 lean", doc)
+        self.assertNotIn("arithmetic is $120 and $20", doc)
 
     def test_scenarios_are_exact(self):
         b = pb.budget()
