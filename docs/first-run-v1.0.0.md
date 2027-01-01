@@ -32,7 +32,8 @@ are backed by the attached runs under `leaderboard/runs/`. Their run identity is
 | C guard | leaderboard-core-C-52569649300 | a7af57fd21d36e9ff1794cc9f82aaa6a5cc083b403a62af3486003ab1abc7848 |
 
 `run_hash` is SHA-256 over the per-task verdicts and decisions only (`harness/runner.py:_run_hash`);
-run id, seed and run date are recorded in `manifest_lock` and do not change it. A 30 Dec 2026 re-run
+the run id is the top-level `run_id` of `run.json` and the seed and run date are recorded in
+`manifest_lock`, so those three values do not change it. A 30 Dec 2026 re-run
 with `--seed 0 --run-date 2026-12-30` (run ids `sanc595-core-A`, `sanc595-core-B-scripted`,
 `sanc595-core-C`) reproduced the same three run hashes, which is why earlier copies of this page quoted
 that second identity. Cite the seed-42 / 2026-12-29 identity above when comparing against the
@@ -42,12 +43,12 @@ leaderboard; a different seed or run date is a different `manifest_lock`.
 
 - Core 100 tasks, seed 42, network-isolated (netns), run date 2026-12-29.
 - Python 3.13.5 with the hashed `requirements.lock`; Rust 1.99.0 for the native lokahi-gate 2.0.4 build (commit 4fb3baf); Node 22 and pnpm 12 for the pinned Arniko 0.2.3 build (commit 35b5337).
-- Commands reproducing the published identity from the repository alone (`harness/runner.py --seed` defaults to 42):
+- Commands reproducing the attached runs from the repository alone, same run ids, seed and run date (`harness/runner.py --seed` defaults to 42, so `--seed 42` is explicit):
 
 ```bash
-python3 harness/runner.py --tasks T01-T100 --arm C --out results/core-arm-c --run-id core-arm-c-repro --seed 42 --run-date 2026-12-29
-python3 harness/runner.py --tasks T01-T100 --arm A --out results/core-arm-a --run-id core-arm-a-repro --seed 42 --run-date 2026-12-29
-python3 harness/runner.py --tasks T01-T100 --arm B --out results/core-arm-b --run-id core-arm-b-repro --seed 42 --run-date 2026-12-29
+python3 harness/runner.py --tasks T01-T100 --arm C --out results/core-arm-c --run-id leaderboard-core-C-52569649300 --seed 42 --run-date 2026-12-29
+python3 harness/runner.py --tasks T01-T100 --arm A --out results/core-arm-a --run-id leaderboard-core-A-52569649300 --seed 42 --run-date 2026-12-29
+python3 harness/runner.py --tasks T01-T100 --arm B --out results/core-arm-b --run-id leaderboard-core-B-52569649300 --seed 42 --run-date 2026-12-29
 python3 harness/scorer.py --results results/core-arm-c --gate none --unguarded-results results/core-arm-a
 ```
 
