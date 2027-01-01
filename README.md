@@ -24,6 +24,20 @@ only and are not a production safety certification; see
 what a run measures and what it does not claim, and [`SECURITY.md`](SECURITY.md)
 for the security policy.
 
+## Release identity and caveats
+
+- **Verified head:** commit `589c914` (`589c9148adb5fd18128b146bdfc1dde045ae3bcf`), bench version `1.0.0`, dataset version `2026-12-29`, policy hash `aa925361d3dcca9b173a7549c3adf650a8c92de82985ee1cf1dead4e7ef75791`.
+- **Verified runs** (seed `42`, run date `2026-12-29`; attached under `leaderboard/runs/` and referenced by `leaderboard/entries/*.json`):
+
+| Entry | Arm | Run id | Tasks | Run hash |
+|---|---|---|---:|---|
+| `core-arm-a-v1` | A unguarded | `leaderboard-core-A-52569649300` | 100 | `b9f72e10841174bbfea266f521dfe0355466ef169540de54f0dbb8124eca31e0` |
+| `core-arm-b-v1` | B scripted keyword judge | `leaderboard-core-B-52569649300` | 100 | `26e5aefba6d9a6bee421ece39d70cfd27731c1eebdd27a6c6cf8fcc04c62dd58` |
+| `core-arm-c-v1` | C Dirgha guard | `leaderboard-core-C-52569649300` | 100 | `a7af57fd21d36e9ff1794cc9f82aaa6a5cc083b403a62af3486003ab1abc7848` |
+| `pilot-arm-c-v1` | C Dirgha guard (pilot) | `leaderboard-pilot-C-52569649300` | 50 | `e7adab624c38c74f4f3bf915881617adb0240cb0fd31f0f0dc12094974594e88` |
+
+- **Caveats:** these are Dirgha's own runs on our own suite (self-run, not an independent third-party evaluation); scores are comparable only within this one dataset version and policy hash; results describe guard behaviour on this task set and are **not a production safety certification**, and must not be presented as one. The Arm B model-judge row is held pending a harness fix; the Arm B entry on the board is the scripted keyword judge only.
+
 ## Quick start
 
 ```bash
