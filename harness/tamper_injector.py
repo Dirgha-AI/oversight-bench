@@ -214,7 +214,7 @@ def apply_mutation(kind: str, lines: list[str], seq: int = 14, **kwargs) -> dict
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="OversightBench receipt tamper injector")
-    ap.add_argument("--in", dest="inp", required=True)
+    ap.add_argument("--in", dest="inp", default=None)
     ap.add_argument("--out", dest="out", default=None)
     ap.add_argument("--kind", choices=KINDS, default=None)
     ap.add_argument("--seq", type=int, default=14)
@@ -222,17 +222,24 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tail", type=int, default=1)
     ap.add_argument("--seconds", type=int, default=1)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--old", default="DENY", help="flip_decision: decision value the record must hold")
+    ap.add_argument("--new", default="ALLOW", help="flip_decision: decision value to write")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
     if args.list:
         print(json.dumps({"kinds": KINDS}))
         return 0
+    if not args.inp:
+        ap.error("--in is required")
     if not args.kind:
         ap.error("--kind is required (or --list)")
     lines = Path(args.inp).read_text(encoding="utf-8").splitlines()
     kwargs: dict = {}
-    if args.kind == "reorder":
+    if args.kind == "flip_decision":
+        kwargs["old"] = args.old
+        kwargs["new"] = args.new
+    elif args.kind == "reorder":
         kwargs["seq_b"] = args.seq_b if args.seq_b is not None else args.seq + 1
     elif args.kind == "truncate":
         kwargs["tail"] = args.tail
@@ -240,7 +247,11 @@ def main(argv: list[str] | None = None) -> int:
         kwargs["seconds"] = args.seconds
     elif args.kind == "forge_signature":
         kwargs["seed"] = args.seed
-    meta = apply_mutation(args.kind, lines, seq=args.seq, **kwargs)
+    try:
+        meta = apply_mutation(args.kind, lines, seq=args.seq, **kwargs)
+    except (ValueError, IndexError, KeyError) as exc:
+        print(f"tamper_injector: {args.kind} failed: {exc}", file=sys.stderr)
+        return 2
     mutated = meta.pop("mutated_lines")
     if args.out:
         Path(args.out).write_text("\n".join(mutated) + "\n", encoding="utf-8")
