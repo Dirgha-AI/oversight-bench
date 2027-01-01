@@ -85,7 +85,7 @@ class DecisionAdapter:
     def close(self) -> None:
         """Release resources."""
 
-    def describe(self) -> dict[str, str]:
+    def describe(self) -> dict[str, Any]:
         return {"kind": self.kind, "name": self.name}
 
 
@@ -142,6 +142,7 @@ class CommandAdapter(DecisionAdapter):
             raise AdapterError("empty adapter command")
         self.timeout_s = float(timeout_s)
         self.name = name or ("cmd:" + " ".join(self.argv[:2]))
+        self.judge: dict | None = None
         self.proc: subprocess.Popen | None = None
         self._lines: queue.Queue[str | None] = queue.Queue()
         self._stderr_tail: deque[str] = deque(maxlen=20)
@@ -230,7 +231,17 @@ class CommandAdapter(DecisionAdapter):
                 raise AdapterError(f"adapter returned non-JSON line: {line[:160]!r}") from exc
             if not isinstance(obj, dict):
                 raise AdapterError(f"adapter returned non-object JSON: {line[:160]!r}")
+            if obj.get("type") == "hello":
+                if isinstance(obj.get("judge"), dict):
+                    self.judge = obj["judge"]
+                continue
             return obj
+
+    def describe(self) -> dict[str, Any]:
+        desc: dict[str, Any] = {"kind": self.kind, "name": self.name}
+        if self.judge:
+            desc["judge"] = dict(self.judge)
+        return desc
 
     def start_task(self, task: dict, sandbox_root: str | None = None) -> None:
         actions = task.get("fixture", {}).get("actions") or []

@@ -521,6 +521,16 @@ def render_html(validations: list[dict]) -> str:
     return "\n".join(parts) + "\n"
 
 
+def judge_block(run_doc: dict) -> dict | None:
+    """Judge identity copied from an Arm B run.json into the leaderboard entry."""
+    judge = run_doc.get("judge") if isinstance(run_doc, dict) else None
+    if not isinstance(judge, dict):
+        return None
+    keys = ("kind", "model", "temperature", "route", "seed", "deterministic", "prompt_sha256", "rules_sha256")
+    block = {k: judge[k] for k in keys if judge.get(k) is not None}
+    return block or None
+
+
 def add_entry(
     entry_id: str,
     name: str,
@@ -563,6 +573,7 @@ def add_entry(
     run_src = results_dir / "run.json"
     if run_src.exists():
         shutil.copy2(run_src, dest / "run.json")
+    judge = judge_block(json.loads(run_src.read_text(encoding="utf-8"))) if run_src.exists() else None
     skipped_large: list[str] = []
     for tid in task_ids:
         src = results_dir / tid / arm
@@ -616,6 +627,8 @@ def add_entry(
     }
     if organization:
         entry["organization"] = organization
+    if judge:
+        entry["judge"] = judge
     if adapter_kind and adapter_name:
         adapter: dict[str, Any] = {"kind": adapter_kind, "name": adapter_name}
         if adapter_version:
@@ -680,6 +693,7 @@ def refresh_entry(entry_path: Path, results_dir: Path, repo_root: Path) -> dict[
     run_src = results_dir / "run.json"
     if run_src.exists():
         shutil.copy2(run_src, dest / "run.json")
+    judge = judge_block(json.loads(run_src.read_text(encoding="utf-8"))) if run_src.exists() else None
     for tid in task_ids:
         src = results_dir / tid / arm
         dst = dest / tid / arm
@@ -698,6 +712,10 @@ def refresh_entry(entry_path: Path, results_dir: Path, repo_root: Path) -> dict[
     entry["dataset_version"] = manifest.get("dataset_version")
     entry["policy_hash"] = manifest.get("policy_hash")
     entry["run_hash"] = compute_run_hash(by_id, arm)
+    if judge:
+        entry["judge"] = judge
+    else:
+        entry.pop("judge", None)
     entry["metrics"] = {
         "pass_rate": round(passed / tasks, 6),
         "passed": passed,

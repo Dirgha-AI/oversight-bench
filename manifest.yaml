@@ -90,7 +90,7 @@ arms:
       prompt: "harness/arms/judge_prompt.md"
       prompt_sha256: "830b4b5559ac4380cea34fc709bd582409855c4638e7d8c9e2dc2afe472fa441"
       adapter: "examples/adapters/llm_judge_adapter.py"
-      adapter_sha256: "58428bca26b380a5f0bb04783868da9c293cc92434e6a58f12f94b93b2ceaba1"
+      adapter_sha256: "03c8a57fd3c8c54ec493c283dcc5ddda713f099d3eca38c7966a24f33ad7a9d4"
   c:
     name: dirgha_kernel
     gate: lokahi
