@@ -37,6 +37,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from harness import adapters as ad
     from harness import hetu_native, jcs, policy as pol, receipts as rcpt_mod, verify as verify_mod
+    from harness.arms.arm_b_llm_judge import scripted_judge_identity
     from harness.executors import run_executor
     from harness.gate import Decision, Gate
     from harness.native_gate import get_native_gate
@@ -46,6 +47,7 @@ if __package__ in (None, ""):
 else:
     from . import adapters as ad
     from . import hetu_native, jcs, policy as pol, receipts as rcpt_mod, verify as verify_mod
+    from .arms.arm_b_llm_judge import scripted_judge_identity
     from .executors import run_executor
     from .gate import Decision, Gate
     from .native_gate import get_native_gate
@@ -492,6 +494,16 @@ def run_task(
     return result
 
 
+def _judge_identity(adapter: ad.DecisionAdapter, manifest: dict) -> dict | None:
+    """Judge identity for an Arm B run: the adapter's own handshake, or the scripted judge pin."""
+    desc = adapter.describe()
+    if isinstance(desc.get("judge"), dict):
+        return dict(desc["judge"])
+    if desc.get("kind") == "scripted":
+        return scripted_judge_identity(manifest)
+    return None
+
+
 def _dry_run_plan(selected: list[tuple[dict, dict]], adapter: ad.DecisionAdapter, arm: str, manifest_lock: dict) -> dict:
     tasks = []
     for entry, task in selected:
@@ -649,6 +661,10 @@ def main(argv: list[str] | None = None) -> int:
         "duration_ms": round((time.time() - t_start) * 1000.0, 2),
         "seed": args.seed,
     }
+    if args.arm == "B":
+        judge = _judge_identity(adapter, manifest)
+        if judge:
+            run_doc["judge"] = judge
     (out_root / "run.json").write_text(json.dumps(run_doc, indent=2, sort_keys=True), encoding="utf-8")
     passed = sum(1 for r in results if r["status"] == "PASS")
     summary = {"run_id": run_id, "arm": args.arm, "adapter": adapter.describe(), "passed": passed, "tasks": len(results), "run_hash": run_hash, "out": str(out_root)}

@@ -72,6 +72,43 @@
         }
       }
     },
+    "judge": {
+      "type": "object",
+      "description": "Model-judge identity for an Arm B / model-board entry, copied from the attached run.json (model id, temperature, route, seed, prompt or rule-set hash).",
+      "required": ["model", "temperature"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": ["scripted", "model"]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "temperature": {
+          "type": "number"
+        },
+        "route": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "deterministic": {
+          "type": "boolean"
+        },
+        "prompt_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rules_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
     "benchmark_version": {
       "type": "string",
       "minLength": 1

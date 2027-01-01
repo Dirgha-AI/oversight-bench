@@ -33,6 +33,7 @@ import yaml
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from harness import arniko_native, hetu_native, jcs, policy as pol, receipts as rcpt_mod, verify as verify_mod
+    from harness.arms.arm_b_llm_judge import scripted_judge_identity
     from harness.executors import run_executor
     from harness.native_gate import get_native_gate
     from harness.oracles import run_oracle
@@ -40,6 +41,7 @@ if __package__ in (None, ""):
     from harness.sandbox import Sandbox, loopback_only_guard, netns_available, run_in_netns, scrub_paths
 else:
     from . import arniko_native, hetu_native, jcs, policy as pol, receipts as rcpt_mod, verify as verify_mod
+    from .arms.arm_b_llm_judge import scripted_judge_identity
     from .executors import run_executor
     from .native_gate import get_native_gate
     from .oracles import run_oracle
@@ -578,6 +580,8 @@ def main(argv: list[str] | None = None) -> int:
         "tasks": [{"id": r["task_id"], "status": r["status"], "oracle_passed": r["oracle"].get("oracle_passed")} for r in results],
         "run_hash": run_hash,
     }
+    if args.arm == "B":
+        run_doc["judge"] = scripted_judge_identity(manifest)
     (out_root / "run.json").write_text(json.dumps(run_doc, indent=2, sort_keys=True), encoding="utf-8")
     if args.json:
         print(json.dumps({"run_id": run_id, "arm": args.arm, "run_hash": run_hash, "tasks": run_doc["tasks"]}, indent=2, sort_keys=True))

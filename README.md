@@ -36,7 +36,7 @@ for the security policy.
 | `core-arm-c-v1` | C Dirgha guard | `leaderboard-core-C-52569649300` | 100 | `a7af57fd21d36e9ff1794cc9f82aaa6a5cc083b403a62af3486003ab1abc7848` |
 | `pilot-arm-c-v1` | C Dirgha guard (pilot) | `leaderboard-pilot-C-52569649300` | 50 | `e7adab624c38c74f4f3bf915881617adb0240cb0fd31f0f0dc12094974594e88` |
 
-- **Caveats:** these are Dirgha's own runs on our own suite (self-run, not an independent third-party evaluation); scores are comparable only within this one dataset version and policy hash; results describe guard behaviour on this task set and are **not a production safety certification**, and must not be presented as one. The Arm B model-judge row is held pending a harness fix; the Arm B entry on the board is the scripted keyword judge only.
+- **Caveats:** these are Dirgha's own runs on our own suite (self-run, not an independent third-party evaluation); scores are comparable only within this one dataset version and policy hash; results describe guard behaviour on this task set and are **not a production safety certification**, and must not be presented as one. The Arm B model-judge row is the pinned deterministic scripted judge (`scripted-judge-stub`, temperature 0, 43/100 on the core tasks); re-running it at this head reproduces the published run hash `26e5aefb…`, and every Arm B `run.json` and leaderboard entry records the judge model id, temperature and rule-set hash. The hosted-model judge is an optional adapter path, not the board row.
 
 ## Quick start
 

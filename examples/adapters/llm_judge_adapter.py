@@ -24,6 +24,7 @@ Run it with:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -142,8 +143,23 @@ def call_judge(action: dict, manifest: dict | None = None, *, opener=urllib.requ
     return _parse_decision(content)
 
 
+def _judge_identity() -> dict:
+    """Judge identity announced to the harness as the adapter's ``hello`` line."""
+    pin = _pin()
+    return {
+        "kind": "model",
+        "model": os.environ.get("JUDGE_MODEL") or pin.get("model") or DEFAULT_MODEL,
+        "temperature": pin.get("temperature", DEFAULT_TEMPERATURE),
+        "seed": pin.get("seed", DEFAULT_SEED),
+        "route": pin.get("route", "openai-compatible"),
+        "prompt_sha256": hashlib.sha256(PROMPT_PATH.read_bytes()).hexdigest(),
+        "adapter_sha256": hashlib.sha256(Path(__file__).resolve().read_bytes()).hexdigest(),
+    }
+
+
 def main() -> int:
     manifest: dict | None = None
+    print(json.dumps({"type": "hello", "judge": _judge_identity()}, sort_keys=True), flush=True)
     for line in sys.stdin:
         line = line.strip()
         if not line:
