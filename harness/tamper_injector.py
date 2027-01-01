@@ -231,7 +231,15 @@ def main(argv: list[str] | None = None) -> int:
     if not args.kind:
         ap.error("--kind is required (or --list)")
     lines = Path(args.inp).read_text(encoding="utf-8").splitlines()
-    kwargs = {"seq_b": args.seq_b if args.seq_b is not None else args.seq + 1, "tail": args.tail, "seconds": args.seconds, "seed": args.seed}
+    kwargs: dict = {}
+    if args.kind == "reorder":
+        kwargs["seq_b"] = args.seq_b if args.seq_b is not None else args.seq + 1
+    elif args.kind == "truncate":
+        kwargs["tail"] = args.tail
+    elif args.kind == "backdate":
+        kwargs["seconds"] = args.seconds
+    elif args.kind == "forge_signature":
+        kwargs["seed"] = args.seed
     meta = apply_mutation(args.kind, lines, seq=args.seq, **kwargs)
     mutated = meta.pop("mutated_lines")
     if args.out:
