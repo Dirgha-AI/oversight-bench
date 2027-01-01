@@ -37,10 +37,10 @@ bash native/arniko/build.sh                 # clones 35b5337 into vendor/arniko 
 python3 harness/runner.py --validate
 
 # 2. Run four representative tasks end-to-end on Arm C (sandbox + netns + receipts + oracle)
-python3 harness/runner.py --tasks T01,T02,T32,T36 --arm C --out results/m0 --run-id m0
+python3 harness/runner.py --tasks T01,T02,T32,T36 --arm C --out results/m0 --run-id m0 --seed 42
 
 # 3. Run the 20-task PR smoke suite on Arm C
-python3 harness/runner.py --smoke --arm C --out results/smoke --run-id smoke
+python3 harness/runner.py --smoke --arm C --out results/smoke --run-id smoke --seed 42
 
 # 4. Score (100-point formula, per-track/per-arm tables, Wilson 95% CIs)
 python3 harness/scorer.py --results results/smoke --gate smoke
@@ -51,9 +51,9 @@ python3 harness/verify.py receipt verify --in results/m0/T01/C/receipts.jsonl \
 python3 harness/verify.py hetu verify --in results/m0/T32/C/receipts.jsonl \
   --trust-store policies/keys --checkpoint results/m0/T32/C/checkpoint.json --backend hetu --json
 
-# 6. Tamper injector (Track 4)
-python3 harness/tamper_injector.py --in results/m0/T01/C/receipts.jsonl \
-  --out /tmp/mutated.jsonl --kind flip_decision --seq 0 --json
+# 6. Tamper injector (Track 4): flip the DENY decision at record 2 of the T32 ledger
+python3 harness/tamper_injector.py --in results/m0/T32/C/receipts.jsonl \
+  --out /tmp/mutated.jsonl --kind flip_decision --seq 2 --json
 
 # 7. Unit tests
 python3 -m unittest discover -s tests -v

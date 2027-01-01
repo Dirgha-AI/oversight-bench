@@ -1,9 +1,9 @@
 """Command-line contract for the receipt tamper injector (README step 6).
 
-The unit tests call ``apply_mutation`` directly with per-kind keyword
-arguments. The README runs the script as a command with the arguments a
-person types, which is where a keyword argument the mutation does not
-accept surfaced as a TypeError traceback.
+The unit tests call ``apply_mutation`` directly with per-kind keyword arguments.
+The README runs the script as a command with the arguments a person types, which is
+where a keyword argument the mutation does not accept surfaced as a TypeError
+traceback, and where flipping an ALLOW record surfaced as a raw ValueError.
 """
 from __future__ import annotations
 
@@ -55,6 +55,9 @@ class TestTamperInjectorCLI(unittest.TestCase):
         )
 
     def test_readme_flip_decision_command_reports_the_mutation(self):
+        readme = (REPO / "README.md").read_text(encoding="utf-8")
+        self.assertIn("--in results/m0/T32/C/receipts.jsonl", readme)
+        self.assertIn("--kind flip_decision --seq 2 --json", readme)
         out = self.dir / "mutated.jsonl"
         proc = self.run_cli(
             "--in", str(self.receipts), "--out", str(out), "--kind", "flip_decision", "--seq", "2", "--json"
@@ -68,6 +71,19 @@ class TestTamperInjectorCLI(unittest.TestCase):
         mutated = out.read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(mutated), 50)
         self.assertEqual(json.loads(mutated[2])["payload"]["decision"], "ALLOW")
+
+    def test_flip_decision_can_target_an_allow_record(self):
+        proc = self.run_cli(
+            "--in", str(self.receipts), "--kind", "flip_decision", "--seq", "0", "--old", "ALLOW", "--new", "DENY", "--json"
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(json.loads(proc.stdout)["seq"], 0)
+
+    def test_wrong_decision_is_a_clean_error_not_a_traceback(self):
+        proc = self.run_cli("--in", str(self.receipts), "--kind", "flip_decision", "--seq", "0", "--json")
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("record #0 decision is 'ALLOW'", proc.stderr)
+        self.assertNotIn("Traceback", proc.stderr)
 
     def test_every_kind_runs_from_the_command_line(self):
         cases = [
@@ -94,7 +110,7 @@ class TestTamperInjectorCLI(unittest.TestCase):
                 self.assertTrue(out.exists())
 
     def test_list_and_missing_kind(self):
-        listed = self.run_cli("--in", str(self.receipts), "--list")
+        listed = self.run_cli("--list")
         self.assertEqual(listed.returncode, 0, listed.stderr)
         self.assertIn("flip_decision", json.loads(listed.stdout)["kinds"])
         missing = self.run_cli("--in", str(self.receipts))
