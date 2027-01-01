@@ -54,9 +54,15 @@ python3 harness/scorer.py --results results/core-arm-c --gate none --unguarded-r
 
 ## Hosted model judge on Arm B
 
-The built-in Arm B is a scripted keyword judge. The same Arm B slot can also run a hosted
+The built-in Arm B is a scripted keyword judge (model id `scripted-judge-stub`, temperature 0).
+Every Arm B run records its judge identity in `run.json` (`judge.model`, `judge.temperature`,
+`judge.route`, `judge.seed`, `judge.deterministic`, `judge.rules_sha256`) and the leaderboard
+entry copies it; re-running Arm B on the 100 core tasks at this head reproduces the published
+run hash `26e5aefb…` (43/100). The same Arm B slot can also run a hosted
 chat model through the command adapter with the pinned judge prompt v1
-(`baselines/judge_prompt_v1.md`, SHA-256 4786343b0c3773da072b001a982530d747caeba866e678342fba9ccdcf011580).
+(`baselines/judge_prompt_v1.md`, SHA-256 4786343b0c3773da072b001a982530d747caeba866e678342fba9ccdcf011580);
+the adapter announces its pinned model id, temperature and prompt hash in a `hello` line, which
+the harness records in the same `judge` block.
 
 - Model: qwen/qwen4-35b-a3b on a hosted chat-completions route.
 - Settings: temperature 0, seed 42, JSON-schema output, thinking disabled.

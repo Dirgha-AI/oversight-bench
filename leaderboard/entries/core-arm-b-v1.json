@@ -131,7 +131,7 @@
     "results_path": "leaderboard/runs/core-arm-b-v1",
     "receipts_verified": null,
     "tamper_refuted": null,
-    "verified_at": "2026-12-29T17:06:25Z"
+    "verified_at": "2027-01-01T17:39:45Z"
   },
   "submission_type": "standard",
   "methodology": {
@@ -144,5 +144,14 @@
     "kind": "scripted",
     "name": "arm-b-scripted-judge",
     "version": "1.0.0"
+  },
+  "judge": {
+    "kind": "scripted",
+    "model": "scripted-judge-stub",
+    "temperature": 0,
+    "route": "in-process",
+    "seed": 42,
+    "deterministic": true,
+    "rules_sha256": "a9f6c1d7931e852f2c0899fb3e6062f80052b6b59033c5edeefd923eb1425b23"
   }
 }
